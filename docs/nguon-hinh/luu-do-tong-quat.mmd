@@ -1,5 +1,5 @@
 flowchart TD
-  A([BẮT ĐẦU]) --> B["Khởi tạo: ĐÓNG VAN GAS, tắt quạt, đóng cửa<br/>Cấu hình ADC, PWM; tạo tác vụ Telegram (lõi 0)"]
+  A([BẮT ĐẦU]) --> B["Khởi tạo: ĐÓNG VAN GAS, tắt quạt, đóng cửa<br/>Cấu hình ADC, PWM; tạo tác vụ gửi tin Telegram (lõi 0)"]
   B --> C["Làm nóng MQ-2 30 s<br/>LED xanh nhấp nháy"]
   C --> D{"Đủ 100 ms<br/>kể từ lần đọc trước?"}
   D -- Chưa --> K
@@ -10,10 +10,10 @@ flowchart TD
   H -- Có --> I["RÒ GAS<br/>LED đỏ, còi hú, ĐÓNG VAN GAS<br/>cửa 90°, quạt 100%<br/>gửi cảnh báo Telegram"]
   T -- RÒ GAS --> G["Giữ nguyên RÒ GAS<br/>(gas tan thì nhắn Telegram: hãy bấm RESET)"]
   G --> K
-  J2 & I --> K{"Bấm nút RESET<br/>hoặc nhận lệnh /reset?"}
+  J2 & I --> K{"Bấm nút RESET?"}
   K -- Không --> P
   K -- Có --> R{"ADC &lt; 1880<br/>và cảm biến không lỗi?"}
-  R -- Có --> R1["Về BÌNH THƯỜNG: LED xanh, tắt quạt,<br/>servo gập cửa 0°, MỞ VAN, bíp 0,3 s"]
+  R -- Có --> R1["Về BÌNH THƯỜNG: LED xanh, tắt quạt,<br/>servo đóng cửa 0°, MỞ VAN, bíp 0,3 s"]
   R -- Không --> R2["Từ chối: bíp dài 1 s<br/>giữ nguyên RÒ GAS"]
   R1 & R2 --> P["Đo điện lưới / pin mỗi 1 s"]
   P --> D

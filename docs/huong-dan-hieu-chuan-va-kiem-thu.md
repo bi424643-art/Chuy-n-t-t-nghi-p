@@ -53,7 +53,7 @@ Công thức sai số tương đối: ε = |X_đo − X_chuẩn| / X_chuẩn × 
 | Từ lúc đổi trạng thái đến lúc nhận tin Telegram | Đồng hồ điện thoại | ... s |
 | Phát hiện lỗi khi rút dây AO | Theo thiết kế: 3 s | ... s |
 
-### 3.3 Nguồn dự phòng, khóa van và cảnh báo từ xa
+### 3.3 Nguồn dự phòng, khóa van và tin nhắn cảnh báo
 
 | Kịch bản | Kết quả mong đợi | Đạt? |
 |---|---|---|
@@ -62,7 +62,5 @@ Công thức sai số tương đối: ε = |X_đo − X_chuẩn| / X_chuẩn × 
 | Ngắt Wi-Fi rồi tạo cảnh báo | Còi, quạt, van vẫn hoạt động; có mạng lại thì nhận đủ tin | |
 | Gas tan nhưng chưa bấm RESET | Vẫn LED đỏ, van đóng, quạt chạy; nhận tin "Nồng độ đã xuống dưới ngưỡng" | |
 | Bấm nút RESET sau khi gas tan | LED xanh, quạt tắt, cửa đóng, van mở; nhận tin "Đã RESET" | |
-| Gửi /tatcoi khi đang rò gas | Còi tắt, đèn đỏ và quạt vẫn giữ | |
-| Bấm nút RESET hoặc gửi /reset khi còn gas | Còi bíp dài 1 s, không reset; bot báo "Chưa thể reset" | |
-| Người lạ nhắn bot | Bot từ chối | |
+| Bấm nút RESET khi còn gas | Còi bíp dài 1 s, không reset; bot báo "Chưa thể reset" | |
 | Rút toàn bộ nguồn | Van tự đóng (van thường đóng) | |

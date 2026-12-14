@@ -167,13 +167,13 @@ async function suaDoanVan(file) {
   // =================================================================== 1. TIEU DE
   pres.addSection({ title: "Mở đầu" });
   let s = pres.addSlide({ masterName: "TIEU_DE", sectionTitle: "Mở đầu" });
-  s.addText("Hệ thống cảnh báo rò rỉ khí gas nhà bếp có cảnh báo từ xa, tự động khóa van và nguồn dự phòng", { placeholder: "title" });
+  s.addText("Hệ thống cảnh báo rò rỉ khí gas và tự động khóa van khu vực nhà bếp", { placeholder: "title" });
   s.addText("Ứng dụng vi điều khiển ESP32", { placeholder: "body" });
   chu(s, [{ text: "Sinh viên thực hiện: ……………………………", options: { breakLine: true } },
           { text: "Mã số sinh viên: ……………………………", options: { breakLine: true } },
           { text: "Giảng viên hướng dẫn: ……………………………" }],
      { x: 0.6, y: 3.95, w: 8.8, h: 1.0, fontSize: 15, color: "CBD2D9", paraSpaceAfter: 4 });
-  s.addNotes("Giới thiệu tên đề tài. Hệ thống dùng ESP32 và cảm biến MQ-2 để phát hiện rò rỉ gas, tự cảnh báo và thông gió tại chỗ, cảnh báo và điều khiển từ xa qua Telegram, tự động khóa van gas bằng van điện từ 12V thường đóng, và có nguồn dự phòng UPS để chạy khi mất điện.");
+  s.addNotes("Giới thiệu tên đề tài. Hệ thống dùng ESP32 và cảm biến MQ-2 để phát hiện rò rỉ gas, tự cảnh báo và thông gió tại chỗ, tự động khóa van gas bằng van điện từ 12V thường đóng, có nguồn dự phòng UPS để chạy khi mất điện, và gửi tin nhắn cảnh báo về điện thoại qua Telegram.");
 
   // =================================================================== 2. LY DO
   s = noiDung("Lý do chọn đề tài", "Mở đầu");
@@ -191,7 +191,7 @@ async function suaDoanVan(file) {
     { h: "Tính cấp thiết" },
     { p: "Bếp gia đình cần một hệ thống phát hiện rò rỉ sớm, tự thông gió, tự cô lập nguồn gas, báo cho chủ nhà khi vắng nhà và vẫn chạy khi mất điện lưới. Đề tài hướng tới một hệ thống đáp ứng đủ các yêu cầu đó với chi phí phù hợp hộ gia đình." },
   ], { x: 5.1, y: 1.0, w: 4.4, h: 4.1, fontSize: 13 });
-  s.addNotes("Trình bày thực trạng, cơ chế gây nổ của LPG, rồi đi qua từng hạn chế. Các hạn chế thường gặp (không báo từ xa, không khóa van, mất điện thì tắt) là những điểm đề tài tập trung giải quyết.");
+  s.addNotes("Trình bày thực trạng, cơ chế gây nổ của LPG, rồi đi qua từng hạn chế. Các hạn chế thường gặp (không báo về điện thoại, không khóa van, mất điện thì tắt) là những điểm đề tài tập trung giải quyết.");
 
   // =================================================================== 3. MUC TIEU
   s = noiDung("Mục tiêu đề tài", "Mở đầu");
@@ -202,11 +202,11 @@ async function suaDoanVan(file) {
     { b: ["Thu nhận và xử lý tín hiệu:", " đọc điện áp ngõ ra MQ-2 bằng ADC 12-bit, lọc nhiễu bằng trung bình trượt, so với một ngưỡng hiệu chuẩn thực nghiệm để phân 2 trạng thái: bình thường và rò gas."] },
     { b: ["Cảnh báo và thông gió tại chỗ:", " điều khiển LED xanh, đỏ, còi báo, servo MG90S mở cửa sổ 90° và quạt hút qua mạch cầu H L298N."] },
     { b: ["Tự động khóa van gas:", " dùng van điện từ 12V thường đóng điều khiển qua relay; van đóng khi rò gas, khi lỗi cảm biến, khi mất điện hoàn toàn và chỉ mở lại khi người dùng bấm nút RESET."] },
-    { b: ["Cảnh báo và điều khiển từ xa:", " gửi tin nhắn Telegram khi đổi trạng thái, mất điện, pin yếu; nhận lệnh xem trạng thái, tắt còi, reset hệ thống."] },
+    { b: ["Gửi cảnh báo về điện thoại:", " nhắn tin Telegram cho chủ nhà khi phát hiện rò gas, khi mất điện và khi pin yếu."] },
     { b: ["Nguồn dự phòng:", " mạch UPS 12V với 3 pin 18650, ESP32 giám sát điện lưới và dung lượng pin, báo pin yếu khi còn dưới 20%."] },
     { b: ["Độ tin cậy:", " phân tích nhiễu, sai số ADC, độ trễ; xây dựng cơ chế phát hiện lỗi cảm biến và hạn chế báo động giả."] },
   ], { x: 0.5, y: 1.0, w: 9.0, h: 4.15, fontSize: 13 });
-  s.addNotes("Đi lần lượt sáu mục tiêu cụ thể: thu nhận tín hiệu, cảnh báo và thông gió tại chỗ, khóa van, báo từ xa, nguồn dự phòng và độ tin cậy.");
+  s.addNotes("Đi lần lượt sáu mục tiêu cụ thể: thu nhận tín hiệu, cảnh báo và thông gió tại chỗ, khóa van, gửi cảnh báo về điện thoại, nguồn dự phòng và độ tin cậy.");
 
   // =================================================================== 4. DOI TUONG: KHU VUC BEP DUNG GAS LPG
   s = noiDung("Đối tượng nghiên cứu: khu vực bếp dùng gas LPG", "Mở đầu");
@@ -246,16 +246,16 @@ async function suaDoanVan(file) {
     { b: "Cảnh báo tại chỗ bằng LED và còi; servo MG90S mở cửa sổ; quạt hút DC 12V qua mạch cầu H L298N." },
     { b: "Van điện từ 12V thường đóng điều khiển qua relay." },
     { b: "Nguồn dự phòng: mạch UPS 12V dùng pin Li-ion 18650." },
-    { b: "Cảnh báo và nhận lệnh từ xa qua Telegram Bot." },
+    { b: "Gửi tin nhắn cảnh báo qua Telegram." },
   ], { x: 0.7, y: 1.2, w: 3.95, h: 3.05, fontSize: 14 });
   vb(s, [
     { h: "Giới hạn" },
     { b: "Mô hình thu nhỏ khu vực bếp gia đình, có mạng Wi-Fi." },
     { b: "So sánh giá trị ADC với một ngưỡng hiệu chuẩn trên mô hình, chia 2 trạng thái bình thường và rò gas; không đo nồng độ ppm tuyệt đối." },
-    { b: "Cảnh báo từ xa chỉ hoạt động khi có Wi-Fi và Internet." },
+    { b: "Tin nhắn cảnh báo chỉ gửi được khi có Wi-Fi và Internet." },
     { b: "Quạt hút, relay trong mô hình là loại thông thường, chưa đạt chuẩn chống cháy nổ." },
   ], { x: 5.35, y: 1.2, w: 3.95, h: 3.05, fontSize: 14 });
-  s.addNotes("Nêu rõ giới hạn của mô hình để hội đồng nắm phạm vi: không đo ppm, cần Wi-Fi cho phần báo từ xa, linh kiện chấp hành chưa đạt chuẩn chống cháy nổ.");
+  s.addNotes("Nêu rõ giới hạn của mô hình để hội đồng nắm phạm vi: không đo ppm, cần Wi-Fi để gửi tin nhắn cảnh báo, linh kiện chấp hành chưa đạt chuẩn chống cháy nổ.");
 
   // =================================================================== 6. CO SO LY THUYET - MQ-2
   pres.addSection({ title: "Cơ sở lý thuyết" });
@@ -323,28 +323,6 @@ async function suaDoanVan(file) {
   ], { x: 6.35, y: 1.15, w: 3.0, h: 3.85, fontSize: 12.5 });
   s.addNotes("Nhấn mạnh lý do chọn van thường đóng: mọi sự cố làm mất điện cuộn van đều dẫn đến khóa gas. Phân biệt van tác động trực tiếp và gián tiếp để giải thích yêu cầu chọn van.");
 
-  // =================================================================== 10. CO SO LY THUYET - TELEGRAM
-  s = noiDung("Cơ sở lý thuyết: cảnh báo từ xa qua Telegram Bot", "Cơ sở lý thuyết");
-  vb(s, [
-    { h: "Telegram Bot API" },
-    { p: "Người dùng tạo bot qua tài khoản BotFather và nhận một mã token bí mật. Thiết bị gửi yêu cầu HTTPS tới máy chủ api.telegram.org kèm token để gửi và nhận tin nhắn." },
-    { b: ["sendMessage:", " gửi tin nhắn tới một chat_id, ở đây là tài khoản Telegram của chủ nhà."] },
-    { b: ["getUpdates:", " hỏi máy chủ các tin nhắn mới. ESP32 hỏi định kỳ 2 s một lần nên không cần IP tĩnh hay mở cổng trên router."] },
-    { h: "Bảo mật" },
-    { b: "Kết nối mã hóa TLS; ESP32 kiểm tra chứng chỉ gốc của máy chủ Telegram." },
-    { b: "Bot chỉ thực hiện lệnh khi chat_id người gửi trùng với chat_id đã cấu hình." },
-    { b: "Token và mật khẩu Wi-Fi để trong tệp riêng, không đưa lên kho mã nguồn." },
-  ], { x: 0.5, y: 1.0, w: 4.5, h: 4.15, fontSize: 12.5 });
-  chu(s, "So sánh các phương án báo từ xa", { x: 5.25, y: 1.0, w: 4.25, h: 0.3, fontSize: 13.5, bold: true, color: H.accent1 });
-  bang(s, [
-    ["Phương án", "Ưu điểm", "Nhược điểm"],
-    ["Telegram Bot", "Miễn phí, có thông báo đẩy trên điện thoại, không cần viết ứng dụng", "Cần Wi-Fi và Internet"],
-    ["Blynk", "Có sẵn giao diện nút, đồ thị", "Gói miễn phí giới hạn, phụ thuộc máy chủ Blynk"],
-    ["MQTT", "Nhẹ, phù hợp hệ nhiều thiết bị", "Cần máy chủ broker và ứng dụng riêng"],
-    ["SMS (module SIM)", "Không cần Wi-Fi", "Thêm module SIM800L, tốn phí mỗi tin nhắn"],
-  ], { cam: [1], dam0: true, bang: { x: 5.25, y: 1.38, w: 4.25, colW: [1.2, 1.75, 1.3], rowH: [0.32, 0.8, 0.6, 0.6, 0.6], fontSize: 11 } });
-  s.addNotes("Giải thích vì sao chọn Telegram: miễn phí, không phải viết ứng dụng điện thoại, có thông báo đẩy. Nhược điểm chung của các phương án qua Internet là phụ thuộc mạng, nên mọi xử lý an toàn vẫn chạy tại chỗ.");
-
   // =================================================================== 12. SO DO KHOI
   pres.addSection({ title: "Thiết kế hệ thống" });
   s = noiDung("Sơ đồ khối hệ thống", "Thiết kế hệ thống");
@@ -365,28 +343,28 @@ async function suaDoanVan(file) {
     khoiSD(0.6, 3.5, 2.3, 0.7, "KHỐI GIÁM SÁT NGUỒN", "(điện lưới, điện áp pin)", true, "sd-giam-sat");
     khoiSD(3.85, 1.4, 2.3, 2.8, "KHỐI XỬ LÝ\nTRUNG TÂM", "(ESP32)", false, "sd-esp32");
     khoiSD(7.1, 1.4, 2.4, 1.2, "KHỐI CHẤP HÀNH", "(LED, còi, servo mở cửa,\nquạt hút, van điện từ 12V)", false, "sd-chap-hanh");
-    khoiSD(7.1, 3.0, 2.4, 1.2, "KHỐI CẢNH BÁO TỪ XA", "(Wi-Fi, Telegram Bot,\nđiện thoại chủ nhà)", true, "sd-tu-xa");
+    khoiSD(7.1, 3.0, 2.4, 1.2, "KHỐI GỬI CẢNH BÁO", "(Wi-Fi, Telegram,\nđiện thoại chủ nhà)", true, "sd-tu-xa");
     khoiSD(3.85, 4.45, 2.3, 0.6, "KHỐI NGUỒN", "(adapter 12V, UPS, LM2596)", true, "sd-nguon");
     ML(2.9, 1.75, 3.85, 1.75); ML(2.9, 2.8, 3.85, 2.8); ML(2.9, 3.85, 3.85, 3.85);
     ML(6.15, 2.0, 7.1, 2.0);
-    ML(6.15, 3.45, 7.1, 3.45); ML(7.1, 3.75, 6.15, 3.75);
+    ML(6.15, 3.6, 7.1, 3.6);
     ML(5.0, 4.45, 5.0, 4.2);
   }
-  s.addNotes("Hệ thống gồm khối cảm biến, khối xử lý trung tâm và khối chấp hành, cùng các khối: nút RESET để đưa hệ thống về bình thường, giám sát nguồn để biết mất điện lưới và mức pin, khối cảnh báo từ xa qua Telegram (mũi tên hai chiều vì vừa gửi cảnh báo vừa nhận lệnh), và khối nguồn có UPS. Khối chấp hành có thêm van điện từ 12V thường đóng. Sơ đồ khối chi tiết có số chân: docs/hinh/so-do-khoi.png.");
+  s.addNotes("Hệ thống gồm khối cảm biến, khối xử lý trung tâm và khối chấp hành, cùng các khối: nút RESET để đưa hệ thống về bình thường, giám sát nguồn để biết mất điện lưới và mức pin, khối gửi cảnh báo qua Telegram, và khối nguồn có UPS. Khối chấp hành có thêm van điện từ 12V thường đóng. Sơ đồ khối chi tiết có số chân: docs/hinh/so-do-khoi.png.");
 
   // =================================================================== 13. CHUC NANG CAC KHOI
   s = noiDung("Chức năng các khối", "Thiết kế hệ thống");
   bang(s, [
     ["Khối", "Thành phần", "Chức năng"],
     ["Cảm biến", "MQ-2, cầu chia 10 kΩ/20 kΩ, tụ 100 nF", "Đổi nồng độ khí thành điện áp, hạ về dưới 3,3 V, lọc nhiễu"],
-    ["Xử lý trung tâm", "ESP32 DevKit V1", "Lõi 1: đọc cảm biến, xét trạng thái, điều khiển; lõi 0: Telegram"],
+    ["Xử lý trung tâm", "ESP32 DevKit V1", "Lõi 1: đọc cảm biến, xét trạng thái, điều khiển; lõi 0: gửi tin Telegram"],
     ["Nhập lệnh", "Nút RESET (GPIO32)", "Về bình thường khi ADC < 1880: tắt quạt, đóng cửa, mở van"],
     ["Cảnh báo tại chỗ", "LED xanh, đỏ; còi 5V qua S8050", "Xanh: bình thường; đỏ và còi hú: rò gas"],
     ["Thông gió", "Servo MG90S; quạt 12V qua L298N", "Mở cửa sổ 90°, hút gas ra ngoài với tốc độ tối đa"],
     ["Cô lập nguồn gas", "Relay 5V, van điện từ 12V thường đóng, 1N4007", "Đóng van khi rò gas, lỗi cảm biến hoặc mất hết nguồn"],
     ["Giám sát nguồn", "Cầu chia 47 kΩ/10 kΩ vào GPIO35, GPIO39", "Phát hiện mất điện lưới, đo điện áp và phần trăm pin"],
     ["Nguồn", "Adapter 12V-2A, UPS 3 × 18650, LM2596", "12 V cho quạt, van; 5 V cho ESP32, cảm biến, servo, relay"],
-    ["Cảnh báo từ xa", "Router Wi-Fi, Telegram Bot", "Gửi cảnh báo về điện thoại, nhận lệnh từ chủ nhà"],
+    ["Gửi cảnh báo", "Router Wi-Fi, Telegram", "Nhắn tin báo rò gas, mất điện, pin yếu về điện thoại"],
   ], { dam0: true, bang: { colW: [1.75, 3.0, 4.25], rowH: 0.39, fontSize: 12 } });
   s.addNotes("Đi lần lượt từng khối theo sơ đồ khối.");
 
@@ -510,7 +488,7 @@ async function suaDoanVan(file) {
   M(9.45, 2.355, 3.6, 2.355);
   // vong lap ben trai: BINH THUONG quay ve doc ADC
   D(1.0, 4.775, 0.6, 4.775); D(0.6, 4.775, 0.6, 2.355); M(0.6, 2.355, 1.0, 2.355);
-  s.addNotes("Khi cấp nguồn, chương trình đóng van trước tiên và chờ MQ-2 làm nóng 30 s. Sau đó cứ 100 ms đọc ADC một lần và lọc trung bình trượt 10 mẫu. Nếu hệ thống đang bình thường thì so với ngưỡng 2000 và kiểm tra lỗi cảm biến: vượt ngưỡng hoặc cảm biến lỗi liên tục 3 s thì chuyển sang rò gas, bật đèn đỏ, còi, mở cửa, bật quạt, đóng van và gửi Telegram. Không vượt thì giữ đèn xanh, van mở. Khi đang rò gas, hệ thống giữ nguyên dù gas đã tan, chỉ trở về bình thường khi người dùng bấm RESET (nút hoặc lệnh /reset) lúc ADC đã dưới 1880 và cảm biến không lỗi. Sau mỗi lượt, chương trình quay lại đọc ADC; vòng lặp không dùng delay().");
+  s.addNotes("Khi cấp nguồn, chương trình đóng van trước tiên và chờ MQ-2 làm nóng 30 s. Sau đó cứ 100 ms đọc ADC một lần và lọc trung bình trượt 10 mẫu. Nếu hệ thống đang bình thường thì so với ngưỡng 2000 và kiểm tra lỗi cảm biến: vượt ngưỡng hoặc cảm biến lỗi liên tục 3 s thì chuyển sang rò gas, bật đèn đỏ, còi, mở cửa, bật quạt, đóng van và gửi Telegram. Không vượt thì giữ đèn xanh, van mở. Khi đang rò gas, hệ thống giữ nguyên dù gas đã tan, chỉ trở về bình thường khi người dùng bấm RESET (nút nhấn) lúc ADC đã dưới 1880 và cảm biến không lỗi. Sau mỗi lượt, chương trình quay lại đọc ADC; vòng lặp không dùng delay().");
 
   // =================================================================== 20. BANG TRANG THAI
   s = noiDung("Các trạng thái hoạt động và đáp ứng đầu ra", "Thuật toán điều khiển");
@@ -539,7 +517,7 @@ async function suaDoanVan(file) {
     { b: "Relay hút, van gas mở lại." },
     { b: "Còi bíp ngắn 0,3 s; Telegram gửi tin \"Đã RESET\"." },
     { h: "Phần cứng" },
-    { p: "Nút nhấn thường hở giữa GPIO32 và GND, điện trở 10 kΩ kéo lên 3,3 V (bật thêm kéo lên nội), chống dội 40 ms. Lệnh /reset trên Telegram cho kết quả giống nút." },
+    { p: "Nút nhấn thường hở giữa GPIO32 và GND, điện trở 10 kΩ kéo lên 3,3 V (bật thêm kéo lên nội), chống dội 40 ms." },
   ], { x: 0.5, y: 1.0, w: 4.2, h: 4.15, fontSize: 12.5 });
   chu(s, "Kết quả khi bấm RESET", { x: 4.95, y: 1.0, w: 4.55, h: 0.3, fontSize: 13.5, bold: true, color: H.accent1 });
   bang(s, [
@@ -550,7 +528,7 @@ async function suaDoanVan(file) {
     ["Đang BÌNH THƯỜNG", "Vẫn BÌNH THƯỜNG; bíp ngắn xác nhận"],
   ], { cam: [2, 3], dam0: true, bang: { x: 4.95, y: 1.38, w: 4.55, colW: [1.85, 2.7], rowH: [0.34, 0.6, 0.6, 0.5, 0.5], fontSize: 11.5 } });
   the(s, 4.95, 4.2, 4.55, 0.9, { nen: CAM, ten: "the-reset-an-toan" });
-  chu(s, "Khi còn gas, quạt và cửa sổ đang thoát khí, mở van lúc này sẽ cấp thêm gas, nên RESET chỉ chạy khi nồng độ đã xuống dưới ngưỡng. Muốn tắt còi trước thì gửi /tatcoi.",
+  chu(s, "Khi còn gas, quạt và cửa sổ đang thoát khí, mở van lúc này sẽ cấp thêm gas, nên RESET chỉ chạy khi nồng độ đã xuống dưới ngưỡng.",
      { x: 5.07, y: 4.2, w: 4.35, h: 0.9, fontSize: 11.5, valign: "middle" });
   s.addNotes("Nút RESET là thao tác duy nhất của người dùng tại chỗ. Bấm một lần là đèn xanh, quạt tắt, cửa đóng, van mở. Điều kiện an toàn được giữ: hệ thống chỉ reset khi nồng độ đã dưới ngưỡng trừ vùng trễ và cảm biến không lỗi.");
 
@@ -639,16 +617,16 @@ async function suaDoanVan(file) {
   vb(s, [
     { h: "Kết quả đạt được" },
     { b: "Giám sát MQ-2 qua ADC 12-bit, lọc trung bình trượt, định thời bằng millis(); 1 ngưỡng và 2 trạng thái (xanh, đỏ) dễ vận hành. Cảnh báo bằng LED và còi, mở cửa sổ bằng servo, hút khí bằng quạt qua L298N." },
-    { b: "Cảnh báo và điều khiển từ xa qua Telegram: báo đổi trạng thái, mất điện, pin yếu; nhận lệnh xem trạng thái, tắt còi, reset; chỉ nhận lệnh từ chat ID của chủ nhà." },
+    { b: "Gửi tin nhắn Telegram về điện thoại khi phát hiện rò gas, mất điện, pin yếu." },
     { b: "Tự động khóa van gas bằng van điện từ 12V thường đóng, có cơ chế chốt: van chỉ mở lại khi gas đã dưới ngưỡng và người dùng bấm nút RESET." },
     { b: "Nguồn dự phòng UPS 3 × 18650, giám sát điện lưới và dung lượng pin, báo pin yếu." },
-    { b: "Tăng độ tin cậy bằng vùng trễ, xác nhận lỗi cảm biến, tách Wi-Fi và Telegram sang lõi riêng." },
+    { b: "Tăng độ tin cậy bằng vùng trễ, xác nhận lỗi cảm biến, tách phần gửi tin nhắn sang lõi riêng." },
   ], { x: 0.5, y: 1.0, w: 5.5, h: 4.15, fontSize: 12.5 });
   the(s, 6.25, 1.0, 3.25, 4.1, { ten: "the-han-che" });
   vb(s, [
     { h: "Hạn chế" },
     { b: "Phân mức theo ADC, chưa quy đổi ra nồng độ ppm." },
-    { b: "Báo từ xa phụ thuộc Wi-Fi và Internet của gia đình." },
+    { b: "Tin nhắn cảnh báo phụ thuộc Wi-Fi và Internet của gia đình." },
     { b: "Quạt, relay trong mô hình chưa đạt chuẩn chống cháy nổ." },
     { b: "Proteus không mô phỏng được Wi-Fi và Telegram." },
     { b: "Thời gian chạy pin hiện là số tính toán, cần đo kiểm chứng." },

@@ -1,20 +1,20 @@
 /*
  * ===========================================================================
  *  HE THONG GIAM SAT RO RI KHI GAS NHA BEP
- *  Canh bao tai cho + thong gio tu dong + khoa van gas + canh bao tu xa
+ *  Canh bao tai cho + thong gio tu dong + khoa van gas + gui canh bao qua
  *  Telegram + nguon du phong UPS - Vi dieu khien ESP32
  * ===========================================================================
  *  Kien truc phan mem:
  *   - Loi 1 (loop): doc MQ-2 moi 100 ms, loc trung binh truot, xet nguong,
  *     dieu khien LED/coi/servo/quat/van. Hoan toan KHONG dung delay() -> dinh
  *     thoi bang millis(), khong bao gio bi chan.
- *   - Loi 0 (tac vu FreeRTOS): Wi-Fi + Telegram. Mat mang khong anh huong
+ *   - Loi 0 (tac vu FreeRTOS): Wi-Fi + gui tin Telegram. Mat mang khong anh huong
  *     viec bao dong va xu ly tai cho.
  *
  *  Chi 2 trang thai, 1 nguong:
  *   KHOI_DONG --(lam nong 30 s)--> BINH_THUONG --(ADC > NGUONG_RO_GAS
  *                                                 hoac loi cam bien)--> RO_GAS
- *   RO_GAS --(bam nut RESET / gui /reset, ADC < NGUONG - VUNG_TRE)--> BINH_THUONG
+ *   RO_GAS --(bam nut RESET, ADC < NGUONG - VUNG_TRE)--> BINH_THUONG
  *
  *   BINH_THUONG: den xanh, van gas mo, quat tat, cua so dong, coi tat.
  *   RO_GAS:      den do, coi hu, van gas DONG, servo mo cua 90 do, quat 100 %.
@@ -38,7 +38,6 @@ TrangThai   trangThai = TrangThai::KHOI_DONG;
 LyDoBaoDong lyDo = LyDoBaoDong::KHONG;
 uint32_t    thoiDiemKhoiDong = 0;
 
-bool     dangTatCoi = false;         // Tat coi tu xa (/tatcoi), het tac dung khi RESET
 bool     daBaoHetGas = false;        // Da nhan "gas da tan, hay bam RESET" chua
 uint32_t bipXacNhanDen = 0;          // Tieng bip phan hoi khi bam nut
 uint32_t lanNhacLaiCuoi = 0;
@@ -91,7 +90,7 @@ void capNhatTrangThai(uint32_t bayGio) {
 }
 
 // ---------------------------------------------------------------------------
-// RESET (nut GPIO32 hoac lenh /reset): dua he thong ve BINH THUONG.
+// RESET (nut GPIO32): dua he thong ve BINH THUONG.
 // Chi cho phep khi nong do da xuong duoi nguong: luc con gas, quat va cua so
 // dang thoat khi, mo van gas ra luc nay la nguy hiem.
 void resetHeThong(uint32_t bayGio) {
@@ -104,7 +103,6 @@ void resetHeThong(uint32_t bayGio) {
   }
   trangThai = TrangThai::BINH_THUONG;
   lyDo = LyDoBaoDong::KHONG;
-  dangTatCoi = false;
   bipXacNhanDen = bayGio + 300;
   phatSuKien(LoaiSuKien::DA_RESET);
   Serial.println("# RESET: den xanh, quat tat, cua dong, van mo");
@@ -120,18 +118,6 @@ void xuLyNutReset(uint32_t bayGio) {
   if (bayGio - tDoi >= CHONG_DOI_NUT_MS && doc != onDinh) {
     onDinh = doc;
     if (onDinh == LOW) resetHeThong(bayGio);   // Vua bam xuong
-  }
-}
-
-void xuLyLenhTuXa(uint32_t bayGio) {
-  LenhTuXa lenh;
-  while (CanhBaoTuXa::layLenh(lenh)) {
-    if (lenh == LenhTuXa::TAT_COI) {
-      if (trangThai == TrangThai::RO_GAS) dangTatCoi = true;
-      phatSuKien(LoaiSuKien::DA_TAT_COI);
-    } else if (lenh == LenhTuXa::RESET) {
-      resetHeThong(bayGio);
-    }
   }
 }
 
@@ -172,7 +158,7 @@ void dieuKhienDauRa(uint32_t bayGio) {
 
     case TrangThai::RO_GAS:
       chapHanh.datLed(false, true);
-      coi = !dangTatCoi && (bayGio % 500) < 400;   // Hu gan nhu lien tuc
+      coi = (bayGio % 500) < 400;   // Hu gan nhu lien tuc
       chapHanh.datGocCua(GOC_CUA_MO);
       chapHanh.datQuat(QUAT_HUT);
       chapHanh.datVanGas(false);
@@ -191,27 +177,8 @@ void nhacLaiKhiRoGas(uint32_t bayGio) {
   }
 }
 
-void capNhatAnhChupVaLog(uint32_t bayGio) {
-  static uint32_t lanChupCuoi = 0, lanLogCuoi = 0;
-
-  if (bayGio - lanChupCuoi >= 250) {
-    lanChupCuoi = bayGio;
-    AnhChupHeThong a;
-    a.trangThai = trangThai;
-    a.lyDo = lyDo;
-    a.adc = camBien.adcLoc();
-    a.loiCamBien = camBien.dangLoi();
-    a.vanMo = chapHanh.vanDangMo();
-    a.coiDangTat = dangTatCoi;
-    a.tocDoQuat = chapHanh.tocDoQuat();
-    a.gocCua = chapHanh.gocCua();
-    a.coUps = CO_MODULE_UPS;
-    a.coDienLuoi = nguon.coDienLuoi();
-    a.apPin = nguon.dienApPin();
-    a.phanTramPin = nguon.phanTramPin();
-    a.thoiGianChayGiay = bayGio / 1000;
-    CanhBaoTuXa::capNhatAnhChup(a);
-  }
+void ghiLog(uint32_t bayGio) {
+  static uint32_t lanLogCuoi = 0;
 
   // Dong CSV de ve do thi bang Serial Plotter / Excel khi lam bao cao
   if (bayGio - lanLogCuoi >= CHU_KY_GHI_LOG_MS) {
@@ -245,8 +212,7 @@ void loop() {
   if (camBien.capNhat(bayGio)) capNhatTrangThai(bayGio);
   giamSatNguon(bayGio);
   xuLyNutReset(bayGio);
-  xuLyLenhTuXa(bayGio);
   nhacLaiKhiRoGas(bayGio);
   dieuKhienDauRa(bayGio);
-  capNhatAnhChupVaLog(bayGio);
+  ghiLog(bayGio);
 }

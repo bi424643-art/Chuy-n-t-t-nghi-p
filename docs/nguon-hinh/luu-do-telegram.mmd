@@ -1,19 +1,11 @@
 flowchart LR
-  A([Tác vụ Telegram – lõi 0]) --> B["Kết nối Wi-Fi<br/>nạp chứng chỉ gốc api.telegram.org"]
+  A([Tác vụ gửi cảnh báo – lõi 0]) --> B["Kết nối Wi-Fi<br/>nạp chứng chỉ gốc api.telegram.org"]
   B --> C{"Wi-Fi đã<br/>kết nối?"}
   C -- Chưa --> C1["Chờ 0,5 s<br/>thử lại sau mỗi 15 s<br/>(sự kiện vẫn giữ trong hàng đợi)"] --> C
   C -- Rồi --> D{"Hàng đợi sự kiện<br/>còn tin chưa gửi?"}
   D -- Có --> E["Gửi tin nhắn cảnh báo<br/>(sendMessage)"]
   E --> E1{"Gửi thành công?"}
   E1 -- Có --> E2["Xóa sự kiện khỏi hàng đợi"] --> D
-  E1 -- Không --> F
-  D -- Không --> F{"Đủ 2 s kể từ<br/>lần hỏi trước?"}
-  F -- Chưa --> H
-  F -- Rồi --> G["getUpdates: đọc lệnh mới"]
-  G --> G1{"Đúng chat ID<br/>của chủ nhà?"}
-  G1 -- Không --> G2["Từ chối"] --> H
-  G1 -- Có --> G3["/trangthai → trả lời ngay<br/>/tatcoi, /reset → gửi lệnh<br/>sang lõi 1 qua hàng đợi"] --> H
-  H["Nghỉ 100 ms (vTaskDelay)"] --> C
+  E1 -- Không --> H
+  D -- Không --> H["Nghỉ 100 ms (vTaskDelay)"] --> C
   classDef default fill:#FFFFFF,stroke:#1F2A37,color:#1F2A37
-  classDef moi fill:#FFF1E6,stroke:#E8590C,color:#1F2A37
-  class E,G,G3 moi

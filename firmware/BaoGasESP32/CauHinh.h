@@ -71,7 +71,6 @@ constexpr uint8_t PIN_YEU_PHAN_TRAM = 20;
 constexpr uint32_t CHU_KY_DO_NGUON_MS = 1000;
 
 // ======================= CANH BAO TU XA (TELEGRAM) =======================
-constexpr uint32_t CHU_KY_HOI_TELEGRAM_MS = 2000;   // Hoi tin nhan moi moi 2 s
 constexpr uint32_t THU_LAI_WIFI_MS        = 15000;
 constexpr uint32_t NHAC_LAI_RO_GAS_MS     = 60000;  // Dang RO GAS: nhac lai moi 60 s
 
