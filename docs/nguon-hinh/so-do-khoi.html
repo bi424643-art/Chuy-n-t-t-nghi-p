@@ -1,14 +1,15 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
 body{margin:0;background:#fff;font-family:Arial,sans-serif;color:#1F2A37}
 #khung{position:relative;width:1500px;height:860px;background:#fff}
-.b{position:absolute;border:2px solid #1F2A37;border-radius:10px;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:16px;line-height:1.3;padding:6px;box-sizing:border-box}
-.b b{font-size:17px}
+.b{position:absolute;border:2px solid #1F2A37;border-radius:10px;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:19px;line-height:1.25;padding:6px;box-sizing:border-box}
+.b b{font-size:21px}
+.b small{font-size:17px}
 .moi{border-color:#E8590C;background:#FFF1E6}
 .nhom{position:absolute;border:2px dashed #9AA5B1;border-radius:14px}
-.nhom span{position:absolute;top:-13px;left:16px;background:#fff;padding:0 8px;font-weight:bold;font-size:15px;letter-spacing:.5px;color:#52606D}
+.nhom span{position:absolute;top:-13px;left:16px;background:#fff;padding:0 8px;font-weight:bold;font-size:18px;letter-spacing:.5px;color:#52606D}
 .cpu{background:#1F2A37;color:#fff;border-color:#1F2A37}
-.cpu small{color:#CBD2D9}
-.chu{position:absolute;font-size:15px;display:flex;align-items:center;gap:8px}
+.cpu small{color:#CBD2D9;font-size:17px}
+.chu{position:absolute;font-size:18px;display:flex;align-items:center;gap:8px}
 .o{display:inline-block;width:26px;height:16px;border:2px solid;border-radius:4px}
 h1{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:24px;margin:0;letter-spacing:1px}
 </style></head><body><div id="khung">
@@ -18,14 +19,14 @@ h1{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:24px;ma
 <div class="b moi" id="nut" style="left:60px;top:250px;width:270px;height:110px"><b>Nút nhấn</b>Nhấn: tắt còi 2 phút<br>Giữ 3 s: mở lại van gas</div>
 <div class="b moi" id="do" style="left:60px;top:390px;width:270px;height:130px"><b>Giám sát nguồn</b>Có điện lưới? → GPIO35<br>Điện áp pin → GPIO39<br>(cầu chia 47k/10k)</div>
 
-<div class="b cpu" id="esp" style="left:520px;top:210px;width:300px;height:220px"><b style="font-size:21px">ESP32 DevKit V1</b><br><small>Lõi 1 – vòng điều khiển:<br>đọc ADC · lọc · máy trạng thái<br>(millis(), không chặn)</small><br><small>Lõi 0 – tác vụ FreeRTOS:<br>Wi-Fi · Telegram Bot</small></div>
+<div class="b cpu" id="esp" style="left:520px;top:210px;width:300px;height:220px"><b style="font-size:26px">ESP32 DevKit V1</b><br><small>Lõi 1 – vòng điều khiển:<br>đọc ADC · lọc · máy trạng thái<br>(millis(), không chặn)</small><br><small>Lõi 0 – tác vụ FreeRTOS:<br>Wi-Fi · Telegram Bot</small></div>
 
 <div class="nhom" style="left:980px;top:80px;width:490px;height:620px"><span>KHỐI CHẤP HÀNH & CẢNH BÁO TẠI CHỖ</span></div>
 <div class="b" id="led" style="left:1010px;top:105px;width:430px;height:72px"><b>LED Xanh · Vàng · Đỏ</b>hiển thị 5 trạng thái</div>
 <div class="b" id="coi" style="left:1010px;top:197px;width:430px;height:72px"><b>Còi báo 5V</b>qua transistor S8050</div>
 <div class="b" id="sv" style="left:1010px;top:289px;width:430px;height:72px"><b>Servo MG90S</b>mở cửa sổ thoát khí 0° ↔ 90°</div>
 <div class="b" id="qh" style="left:1010px;top:381px;width:430px;height:72px"><b>Mạch cầu H L298N + quạt hút 12V</b>PWM: 67% (cảnh báo) · 100% (nguy hiểm)</div>
-<div class="b moi" id="van" style="left:1010px;top:473px;width:430px;height:90px"><b>Relay + van điện từ gas 12V (thường đóng)</b>mất điện / nguy hiểm → tự khóa gas</div>
+<div class="b moi" id="van" style="left:1010px;top:473px;width:430px;height:90px"><b>Relay + van gas 12V thường đóng</b>mất điện / nguy hiểm → tự khóa gas</div>
 <div class="b moi" id="dt" style="left:1010px;top:600px;width:430px;height:80px"><b>Điện thoại chủ nhà (Telegram)</b>nhận cảnh báo · /trangthai · /tatcoi · /molai</div>
 <div class="b moi" id="tg" style="left:560px;top:600px;width:220px;height:80px"><b>Router Wi-Fi</b>→ api.telegram.org</div>
 
