@@ -368,8 +368,33 @@ async function suaDoanVan(file) {
   // =================================================================== 12. SO DO KHOI
   pres.addSection({ title: "Thiết kế hệ thống" });
   s = noiDung("Sơ đồ khối hệ thống", "Thiết kế hệ thống");
-  await anh(s, "so-do-khoi.png", 0.5, 0.95, 9.0, 4.25, "so-do-khoi");
-  s.addNotes("Khối viền đen kế thừa từ mô hình tham khảo; khối nền cam là phần mở rộng: nút RESET, giám sát nguồn, relay và van gas, khối UPS và đường truyền Telegram. Đường nét đứt là đường cấp nguồn.");
+  {
+    // Ve theo kieu so do khoi cua de tai tham khao: khung trang vien den, chu in hoa dam, mui ten den
+    const khoiSD = (x, y, w, h, ten, phu, moRong, id) => {
+      s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: "FFFFFF" },
+        line: { color: "000000", width: 2, dashType: moRong ? "dash" : "solid" }, objectName: id });
+      s.addText([{ text: ten, options: { bold: true, fontSize: 12, breakLine: true } },
+                 { text: phu, options: { fontSize: 10.5 } }],
+        { x: x + 0.05, y, w: w - 0.1, h, align: "center", valign: "middle", color: "000000", margin: 0, isTextBox: true });
+    };
+    const ML = (x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, { x: Math.min(x1, x2), y: Math.min(y1, y2),
+      w: Math.abs(x2 - x1) || 0.0001, h: Math.abs(y2 - y1) || 0.0001, flipH: x2 < x1, flipV: y2 < y1,
+      line: { color: "000000", width: 2.25, endArrowType: "triangle" } });
+    khoiSD(0.6, 1.4, 2.3, 0.7, "KHỐI CẢM BIẾN", "(MQ-2)", false, "sd-cam-bien");
+    khoiSD(0.6, 2.45, 2.3, 0.7, "KHỐI NHẬP LỆNH", "(nút RESET)", true, "sd-nut");
+    khoiSD(0.6, 3.5, 2.3, 0.7, "KHỐI GIÁM SÁT NGUỒN", "(điện lưới, điện áp pin)", true, "sd-giam-sat");
+    khoiSD(3.85, 1.4, 2.3, 2.8, "KHỐI XỬ LÝ\nTRUNG TÂM", "(ESP32)", false, "sd-esp32");
+    khoiSD(7.1, 1.4, 2.4, 1.2, "KHỐI CHẤP HÀNH", "(LED, còi, servo mở cửa,\nquạt hút, van điện từ 12V)", false, "sd-chap-hanh");
+    khoiSD(7.1, 3.0, 2.4, 1.2, "KHỐI CẢNH BÁO TỪ XA", "(Wi-Fi, Telegram Bot,\nđiện thoại chủ nhà)", true, "sd-tu-xa");
+    khoiSD(3.85, 4.45, 2.3, 0.6, "KHỐI NGUỒN", "(adapter 12V, UPS, LM2596)", true, "sd-nguon");
+    ML(2.9, 1.75, 3.85, 1.75); ML(2.9, 2.8, 3.85, 2.8); ML(2.9, 3.85, 3.85, 3.85);
+    ML(6.15, 2.0, 7.1, 2.0);
+    ML(6.15, 3.45, 7.1, 3.45); ML(7.1, 3.75, 6.15, 3.75);
+    ML(5.0, 4.45, 5.0, 4.2);
+    s.addShape(pres.shapes.LINE, { x: 0.6, y: 1.12, w: 0.45, h: 0, line: { color: "000000", width: 2, dashType: "dash" }, objectName: "sd-chu-thich" });
+    chu(s, "Khối nét đứt: phần mở rộng so với đề tài tham khảo", { x: 1.15, y: 1.0, w: 5.0, h: 0.25, fontSize: 10.5, color: C.accent6, italic: true, margin: 0 });
+  }
+  s.addNotes("Đề tài tham khảo có ba khối: cảm biến, xử lý trung tâm và chấp hành. Đề tài này giữ nguyên ba khối đó và thêm các khối vẽ nét đứt: nút RESET để đưa hệ thống về bình thường, giám sát nguồn để biết mất điện lưới và mức pin, khối cảnh báo từ xa qua Telegram (mũi tên hai chiều vì vừa gửi cảnh báo vừa nhận lệnh), và khối nguồn có UPS. Khối chấp hành có thêm van điện từ 12V thường đóng. Sơ đồ khối chi tiết có số chân: docs/hinh/so-do-khoi.png.");
 
   // =================================================================== 13. CHUC NANG CAC KHOI
   s = noiDung("Chức năng các khối", "Thiết kế hệ thống");
@@ -377,13 +402,13 @@ async function suaDoanVan(file) {
     ["Khối", "Thành phần", "Chức năng"],
     ["Cảm biến", "MQ-2, cầu chia 10 kΩ/20 kΩ, tụ 100 nF", "Đổi nồng độ khí thành điện áp, hạ về dưới 3,3 V, lọc nhiễu"],
     ["Xử lý trung tâm", "ESP32 DevKit V1", "Lõi 1: đọc cảm biến, xét trạng thái, điều khiển; lõi 0: Telegram"],
-    ["Nhập lệnh tại chỗ", "Nút RESET (GPIO32)", "Về bình thường sau sự cố: tắt quạt, đóng cửa, mở van"],
+    ["Nhập lệnh", "Nút RESET (GPIO32)", "Về bình thường khi ADC < 1880: tắt quạt, đóng cửa, mở van"],
     ["Cảnh báo tại chỗ", "LED xanh, đỏ; còi 5V qua S8050", "Xanh: bình thường; đỏ và còi hú: rò gas"],
     ["Thông gió", "Servo MG90S; quạt 12V qua L298N", "Mở cửa sổ 90°, hút gas ra ngoài với tốc độ tối đa"],
-    ["Cô lập nguồn gas", "Relay 5V, van điện từ 12V thường đóng, 1N4007", "Đóng van khi rò gas, lỗi cảm biến, mất điện"],
+    ["Cô lập nguồn gas", "Relay 5V, van điện từ 12V thường đóng, 1N4007", "Đóng van khi rò gas, lỗi cảm biến hoặc mất hết nguồn"],
     ["Giám sát nguồn", "Cầu chia 47 kΩ/10 kΩ vào GPIO35, GPIO39", "Phát hiện mất điện lưới, đo điện áp và phần trăm pin"],
     ["Nguồn", "Adapter 12V-2A, UPS 3 × 18650, LM2596", "12 V cho quạt, van; 5 V cho ESP32, cảm biến, servo, relay"],
-    ["Truyền thông", "Router Wi-Fi, Telegram Bot", "Gửi cảnh báo về điện thoại, nhận lệnh từ chủ nhà"],
+    ["Cảnh báo từ xa", "Router Wi-Fi, Telegram Bot", "Gửi cảnh báo về điện thoại, nhận lệnh từ chủ nhà"],
   ], { cam: [3, 6, 7, 8, 9], dam0: true, bang: { colW: [1.75, 3.0, 4.25], rowH: 0.39, fontSize: 12 } });
   s.addNotes("Đi lần lượt từng khối theo sơ đồ khối. Các hàng nền cam là khối mở rộng hoặc khối được sửa đổi so với mô hình tham khảo.");
 
