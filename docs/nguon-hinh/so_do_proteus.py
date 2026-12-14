@@ -259,17 +259,48 @@ for n, nm in (("D23", "COI"), ("D21", "LED_DO"), ("D18", "LED_XANH"), ("RX2", "R
 nhan_mang(P("phai", "GND")[0], P("phai", "GND")[1], 1200, "GND")
 x, y = P("phai", "3V3"); L((x, y), (1300, y)); pwr(1300, y, "+3V3", dai=22)
 
-# =============================== CAM BIEN (bien tro gia lap MQ-2) ===============================
-pwr(170, 120, "+5V")
-wp = bien_tro(170, 120, "RV1", "POT-HG 10k")
-gnd(170, 200)
-y = wp[1]
-L(wp, (240, y)); dien_tro_ngang(240, y, "R_DIV1", "10k")
-n1 = (370, y); L((320, y), n1); dot(*n1)
-dien_tro_doc(370, y, "R_DIV2", "20k"); gnd(370, y + 80)
-n2 = (500, y); L(n1, n2); dot(*n2)
-tu_doc(500, y, "C_FILT", "100nF"); gnd(500, y + 70)
-L(n2, (630, y)); term(630, y, "GAS_AO", "trai")
+# =============================== CAM BIEN MQ-2 ===============================
+def module_mq2(x, y, w=110, h=150):
+    """Module MQ-2 ve theo hinh mo phong trong thu vien Proteus: bo mach xanh, dau do luoi, 4 chan duoi."""
+    ax.add_patch(Rectangle((x, y), w, h, facecolor="#1F4E9E", edgecolor="#13306A", lw=2, zorder=4))
+    for cx in (x + 9, x + w - 9):
+        ax.add_patch(Circle((cx, y + 9), 4.5, facecolor="#C9A227", edgecolor="#2A2A2A", lw=1, zorder=5))
+    xc, yc = x + w / 2, y + 45
+    ax.add_patch(Circle((xc, yc), 31, facecolor="#7A4A22", edgecolor="#3A2210", lw=1.5, zorder=5))
+    ax.add_patch(Circle((xc, yc), 24, facecolor="#9C9C9C", edgecolor="#555555", lw=1, zorder=6))
+    for i in range(-20, 21, 5):
+        for j in range(-20, 21, 5):
+            if i * i + j * j < 22 * 22:
+                ax.add_patch(Circle((xc + i, yc + j), 1.1, color="#6A6A6A", zorder=7))
+    T(xc, y + 90, "MQ-2", size=10, ha="center", c="white", fontweight="bold")
+    ax.add_patch(Rectangle((xc - 16, y + 100), 32, 14, facecolor="#1A1A1A", edgecolor="#000", zorder=5))
+    T(xc, y + 107, "LM393", size=4.5, ha="center", c="#DDDDDD")
+    ax.add_patch(Circle((x + 16, y + 107), 8, facecolor="#E8E8E8", edgecolor="#2A2A2A", zorder=5))
+    chan = {}
+    for k, nm in enumerate(("VCC", "GND", "D0", "A0")):
+        px = x + 17 + k * (w - 34) / 3
+        T(px, y + h - 22, nm, size=5.5, ha="center", c="white")
+        ax.add_patch(Circle((px, y + h - 7), 4.5, facecolor="#D4AF37", edgecolor="#6A5210", lw=1, zorder=6))
+        CH((px, y + h), (px, y + h + 30))
+        chan[nm] = (px, y + h + 30)
+    T(x - 12, y + 10, "U4", size=13, ha="right"); T(x - 12, y + 30, "MQ-2", size=9.5, ha="right")
+    return chan
+
+
+mq = module_mq2(200, 20)
+y = mq["VCC"][1] + 25
+L(mq["VCC"], (mq["VCC"][0], y), (130, y));
+pwr(130, y, "+5V")
+gnd(mq["GND"][0], mq["GND"][1], dai=12)
+CH(mq["D0"], (mq["D0"][0], mq["D0"][1] + 8))
+T(mq["D0"][0] + 4, mq["D0"][1] + 18, "NC", size=8, c=CHU_DO)
+xa = mq["A0"][0]
+L(mq["A0"], (xa, y), (360, y)); dien_tro_ngang(360, y, "R_DIV1", "10k")
+n1 = (480, y); L((440, y), n1); dot(*n1)
+dien_tro_doc(480, y, "R_DIV2", "20k", dai=70); gnd(480, y + 70, dai=10)
+n2 = (600, y); L(n1, n2); dot(*n2)
+tu_doc(600, y, "C_FILT", "100nF", dai=60); gnd(600, y + 60, dai=10)
+L(n2, (740, y)); term(740, y, "GAS_AO", "trai")
 
 # =============================== NGUON 12V + GIAM SAT ===============================
 j1 = khoi(70, 380, 110, 90, "J1", "DC 12V", [("phai", 25, "+", 1), ("phai", 65, "−", 2)])
