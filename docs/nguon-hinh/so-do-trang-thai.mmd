@@ -1,0 +1,17 @@
+stateDiagram-v2
+  direction LR
+  [*] --> KHOI_DONG
+  KHOI_DONG: 1. KHỞI ĐỘNG<br/>làm nóng 30 s · van đóng
+  AN_TOAN: 2. AN TOÀN<br/>LED xanh · cửa đóng
+  CANH_BAO: 3. CẢNH BÁO<br/>cửa 90° · quạt 67%
+  NGUY_HIEM: 4. NGUY HIỂM<br/>KHÓA VAN · quạt 100%
+  LOI: 5. LỖI CẢM BIẾN<br/>khóa van · thông gió
+  KHOI_DONG --> AN_TOAN: hết 30 s
+  AN_TOAN --> CANH_BAO: ADC > 1500
+  CANH_BAO --> AN_TOAN: ADC < 1380
+  CANH_BAO --> NGUY_HIEM: ADC > 2500<br/>hoặc kéo dài > 45 s
+  NGUY_HIEM --> CANH_BAO: ADC < 2380
+  AN_TOAN --> LOI: ADC bất thường > 3 s
+  CANH_BAO --> LOI
+  NGUY_HIEM --> LOI
+  LOI --> AN_TOAN: hợp lệ liên tục 5 s

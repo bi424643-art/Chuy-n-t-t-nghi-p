@@ -1,0 +1,25 @@
+flowchart TD
+  A([BẮT ĐẦU]) --> B["Khởi tạo: ĐÓNG VAN GAS, tắt quạt, đóng cửa<br/>Cấu hình ADC, PWM; tạo tác vụ Telegram (lõi 0)"]
+  B --> C["Làm nóng MQ-2 30 s<br/>LED vàng nhấp nháy"]
+  C --> D{"Đủ 100 ms<br/>kể từ lần đọc trước?"}
+  D -- Chưa --> K
+  D -- Rồi --> E["Đọc ADC GPIO34<br/>Lọc trung bình trượt 10 mẫu"]
+  E --> F{"ADC &lt; 50 hoặc &gt; 4090<br/>liên tục ≥ 3 s?"}
+  F -- Có --> G["LỖI CẢM BIẾN<br/>Khóa van, mở cửa, quạt 60%<br/>Đèn vàng/đỏ luân phiên, 3 tiếng bíp"]
+  F -- Không --> H{"ADC &gt; 2500<br/>hoặc cảnh báo kéo dài &gt; 45 s?"}
+  H -- Có --> I["NGUY HIỂM<br/>KHÓA VAN GAS, cửa 90°, quạt 100%<br/>LED đỏ, còi hú liên tục"]
+  H -- Không --> J{"ADC &gt; 1500?"}
+  J -- Có --> J1["CẢNH BÁO<br/>Cửa 90°, quạt 67%<br/>LED vàng, còi bíp 1 lần/giây"]
+  J -- Không --> J2["AN TOÀN<br/>LED xanh, đóng cửa, tắt quạt<br/>(quạt chạy thêm 60 s nếu vừa hết sự cố)"]
+  G & I & J1 & J2 --> S["Đổi trạng thái? → đưa sự kiện vào hàng đợi Telegram"]
+  S --> K["Xử lý nút nhấn & lệnh từ xa<br/>Đo điện lưới / pin mỗi 1 s"]
+  K --> D
+  classDef nguy fill:#FFE3E3,stroke:#C92A2A,color:#1F2A37
+  classDef canh fill:#FFF3BF,stroke:#E8A400,color:#1F2A37
+  classDef an fill:#D3F9D8,stroke:#2F9E44,color:#1F2A37
+  classDef loi fill:#E9ECEF,stroke:#495057,color:#1F2A37
+  classDef default fill:#FFFFFF,stroke:#1F2A37,color:#1F2A37
+  class I nguy
+  class J1 canh
+  class J2 an
+  class G loi
