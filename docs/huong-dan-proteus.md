@@ -22,9 +22,17 @@
 | Servo | MOTOR-PWMSERVO | Mở cửa 0° ↔ 90° |
 | Quạt | L298, MOTOR-DC, CAP-ELEC 470 µF, CAP 100 nF, 1N4007 ×4 | Quạt hút 12V |
 | **Van gas (mở rộng)** | RELAY (5V), INDUCTOR hoặc LAMP 12V, 1N4007, NPN + RES 1 kΩ | Relay qua transistor nếu không dùng module relay |
-| **Giám sát nguồn (mở rộng)** | BATTERY 12V, SW-SPST, RES 47 kΩ ×2, RES 10 kΩ ×2 | Cầu chia vào GPIO35 / GPIO39 |
+| **Giám sát nguồn (mở rộng)** | BATTERY 12V, SW-SPST, RES 47 kΩ ×2, RES 10 kΩ ×2, 1N4007 ×2 | Cầu chia vào GPIO35 / GPIO39; 2 diode chọn nguồn adapter hoặc pin |
 | **Nút RESET (mở rộng)** | BUTTON, RES 10 kΩ | GPIO32 xuống GND, 10 kΩ kéo lên 3,3V |
 | Nguồn | DC voltage source 5V và 12V, GROUND | |
+
+## Sơ đồ mạch mô phỏng hoàn chỉnh
+
+![Sơ đồ mạch mô phỏng Proteus](hinh/so-do-mach-proteus.png)
+
+Sơ đồ chia 8 khối, nối với ESP32 bằng nhãn cùng tên. Trong Proteus chọn **Terminals Mode → DEFAULT**, đặt terminal cạnh chân ESP32 và cạnh linh kiện rồi đặt cùng tên (ví dụ `GPIO34`), Proteus tự hiểu là một dây. `+5V`, `+3.3V` dùng terminal **POWER**, đất dùng **GROUND**. File gốc để vẽ lại hình: `nguon-hinh/so_do_proteus.py`.
+
+> **Lưu ý relay:** trong Proteus relay được kéo bằng transistor Q2, GPIO16 mức CAO thì relay hút. Khi nạp code để mô phỏng, sửa `RELAY_KICH_MUC_THAP = false` trong `CauHinh.h`. Mạch thật dùng module relay kích mức thấp thì để `true`.
 
 ## Bảng nối dây (vẽ theo đúng bảng này)
 

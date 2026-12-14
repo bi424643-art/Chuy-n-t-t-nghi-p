@@ -453,10 +453,9 @@ async function suaDoanVan(file) {
 
   // =================================================================== 18. PROTEUS
   s = noiDung("Mô phỏng trên Proteus", "Thiết kế hệ thống");
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.5, y: 1.0, w: 4.4, h: 4.1, rectRadius: 0.06, fill: { color: C.background2 },
-    line: { color: H.accent6, width: 1.25, dashType: "dash" }, objectName: "khung-anh-proteus" });
-  chu(s, "[ Chèn ảnh chụp mạch mô phỏng Proteus ]\nvẽ theo docs/huong-dan-proteus.md",
-     { x: 0.7, y: 2.6, w: 4.0, h: 0.8, fontSize: 13, color: C.accent6, align: "center", valign: "middle", italic: true });
+  await anh(s, "so-do-mach-proteus.png", 0.5, 1.0, 4.45, 3.6, "so-do-mach-proteus");
+  chu(s, "Sơ đồ mạch mô phỏng. Khi đã chạy được trên Proteus, thay bằng ảnh chụp màn hình lúc mô phỏng.",
+     { x: 0.5, y: 4.65, w: 4.45, h: 0.45, fontSize: 10.5, color: C.accent6, italic: true });
   vb(s, [
     { h: "Linh kiện thay thế khi mô phỏng" },
     { b: "Biến trở thay cho ngõ AO của MQ-2, vặn để thay đổi mức gas." },
