@@ -47,11 +47,12 @@ namespace {
         return "🪫 Pin dự phòng yếu (" + String(k.phanTramPin) + "%). Khi pin cạn, van gas thường đóng sẽ tự đóng lại.";
       case LoaiSuKien::DA_RESET:
         return "🔄 Đã RESET: đèn xanh, quạt tắt, cửa sổ đóng, van gas mở lại. Hệ thống hoạt động bình thường.";
-      case LoaiSuKien::TU_CHOI_RESET:
+      case LoaiSuKien::TAT_COI_CON_GAS:
         if (k.loiCamBien)
-          return "⛔ Chưa thể reset: cảm biến MQ-2 đang lỗi" + adc + ". Kiểm tra dây cảm biến trước.";
-        return "⛔ Chưa thể reset: nồng độ gas chưa xuống dưới ngưỡng" + adc +
-               ". Van vẫn đóng, quạt và cửa sổ vẫn hoạt động.";
+          return "🔕 Đã tắt còi. Cảm biến MQ-2 vẫn đang lỗi" + adc +
+                 " nên van vẫn đóng, quạt và cửa sổ vẫn hoạt động. Kiểm tra dây cảm biến rồi bấm RESET lại.";
+        return "🔕 Đã tắt còi. Nồng độ gas chưa xuống dưới ngưỡng" + adc +
+               " nên van vẫn đóng, quạt và cửa sổ vẫn hoạt động. Khi gas tan, bấm RESET lại để hoạt động bình thường.";
     }
     return "";
   }

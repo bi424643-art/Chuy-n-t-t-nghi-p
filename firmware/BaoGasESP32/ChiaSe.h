@@ -38,7 +38,7 @@ enum class LoaiSuKien : uint8_t {
   CO_DIEN_LAI,
   PIN_YEU,
   DA_RESET,             // Reset thanh cong: ve BINH THUONG
-  TU_CHOI_RESET         // Reset khi nong do chua xuong duoi nguong / cam bien dang loi
+  TAT_COI_CON_GAS       // Bam RESET luc con gas / cam bien loi: chi tat coi, giu nguyen RO GAS
 };
 
 struct SuKien {

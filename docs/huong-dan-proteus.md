@@ -81,6 +81,6 @@ Khi chạy mô phỏng, bấm chuột vào nút BUTTON để nhấn. Nếu muố
 | 3 | Kéo nồng độ trên MQ-2 lên để ADC > 2000 | **Rò gas**: LED đỏ, còi hú, servo quay 90°, quạt chạy 100%, **van đóng** |
 | 4 | Kéo nồng độ về mức thấp (ADC < 1880) | Vẫn giữ **rò gas**: LED đỏ, còi, quạt, cửa và van không đổi |
 | 5 | Bấm nút RESET | **Bình thường**: LED xanh, còi tắt, quạt tắt, servo về 0°, van mở lại, bíp ngắn 0,3 s |
-| 6 | Kéo nồng độ để ADC > 2000, giữ nguyên rồi bấm RESET | Không reset; còi bíp dài 1 s, vẫn LED đỏ |
-| 7 | Rút dây vào GPIO34 (ADC ≈ 0) | Sau 3 s: chuyển sang **rò gas** (LED đỏ, van đóng) vì không đo được nồng độ. Bấm RESET bị từ chối cho đến khi nối dây lại |
+| 6 | Kéo nồng độ để ADC > 2000, giữ nguyên rồi bấm RESET | Còi tắt; vẫn LED đỏ, quạt chạy, van đóng |
+| 7 | Rút dây vào GPIO34 (ADC ≈ 0) | Sau 3 s: chuyển sang **rò gas** (LED đỏ, van đóng) vì không đo được nồng độ. Bấm RESET chỉ tắt còi, phải nối dây lại rồi bấm lần nữa mới về bình thường |
 | 8 | Ngắt công tắc nguồn 12V adapter | Serial Monitor: `dien_luoi = 0` |

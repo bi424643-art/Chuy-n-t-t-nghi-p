@@ -20,7 +20,7 @@
  *   RO_GAS:      den do, coi hu, van gas DONG, servo mo cua 90 do, quat 100 %.
  *                Trang thai nay duoc GIU NGUYEN ke ca khi gas da tan, cho den
  *                khi nguoi dung bam RESET. Neu bam RESET luc nong do chua
- *                xuong duoi nguong thi he thong tu choi (coi bip dai 1 s).
+ *                xuong duoi nguong thi chi TAT COI, cac dau ra khac giu nguyen.
  * ===========================================================================
  */
 #include "CauHinh.h"
@@ -38,6 +38,7 @@ TrangThai   trangThai = TrangThai::KHOI_DONG;
 LyDoBaoDong lyDo = LyDoBaoDong::KHONG;
 uint32_t    thoiDiemKhoiDong = 0;
 
+bool     dangTatCoi = false;         // Da bam RESET luc con gas: tat coi, het tac dung khi RESET xong
 bool     daBaoHetGas = false;        // Da nhan "gas da tan, hay bam RESET" chua
 uint32_t bipXacNhanDen = 0;          // Tieng bip phan hoi khi bam nut
 uint32_t lanNhacLaiCuoi = 0;
@@ -59,6 +60,7 @@ bool nongDoDaAnToan() {
 void baoDong(LyDoBaoDong ld, uint32_t bayGio) {
   trangThai = TrangThai::RO_GAS;
   lyDo = ld;
+  dangTatCoi = false;
   daBaoHetGas = false;
   lanNhacLaiCuoi = bayGio;
   phatSuKien(LoaiSuKien::PHAT_HIEN_RO_GAS);
@@ -91,18 +93,21 @@ void capNhatTrangThai(uint32_t bayGio) {
 
 // ---------------------------------------------------------------------------
 // RESET (nut GPIO32): dua he thong ve BINH THUONG.
-// Chi cho phep khi nong do da xuong duoi nguong: luc con gas, quat va cua so
-// dang thoat khi, mo van gas ra luc nay la nguy hiem.
+// Chi ve BINH THUONG khi nong do da xuong duoi nguong: luc con gas, quat va cua so
+// dang thoat khi, mo van gas ra luc nay la nguy hiem -> chi tat coi.
 void resetHeThong(uint32_t bayGio) {
   if (trangThai == TrangThai::KHOI_DONG) return;   // Dang lam nong: bo qua
   if (!nongDoDaAnToan()) {
-    bipXacNhanDen = bayGio + 1000;   // Bip dai 1 s = tu choi
-    phatSuKien(LoaiSuKien::TU_CHOI_RESET);
-    Serial.printf("# Tu choi RESET (ADC=%u, loi=%d)\n", camBien.adcLoc(), camBien.dangLoi());
+    if (trangThai == TrangThai::RO_GAS && !dangTatCoi) {
+      dangTatCoi = true;               // Con gas: chi tat coi, den do/quat/cua/van giu nguyen
+      phatSuKien(LoaiSuKien::TAT_COI_CON_GAS);
+      Serial.printf("# RESET luc con gas -> tat coi (ADC=%u, loi=%d)\n", camBien.adcLoc(), camBien.dangLoi());
+    }
     return;
   }
   trangThai = TrangThai::BINH_THUONG;
   lyDo = LyDoBaoDong::KHONG;
+  dangTatCoi = false;
   bipXacNhanDen = bayGio + 300;
   phatSuKien(LoaiSuKien::DA_RESET);
   Serial.println("# RESET: den xanh, quat tat, cua dong, van mo");
@@ -158,7 +163,7 @@ void dieuKhienDauRa(uint32_t bayGio) {
 
     case TrangThai::RO_GAS:
       chapHanh.datLed(false, true);
-      coi = (bayGio % 500) < 400;   // Hu gan nhu lien tuc
+      coi = !dangTatCoi && (bayGio % 500) < 400;   // Hu gan nhu lien tuc, bam RESET thi tat
       chapHanh.datGocCua(GOC_CUA_MO);
       chapHanh.datQuat(QUAT_HUT);
       chapHanh.datVanGas(false);

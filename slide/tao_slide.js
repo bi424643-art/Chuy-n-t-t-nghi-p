@@ -448,7 +448,7 @@ async function suaDoanVan(file) {
     { b: "Vượt 2000: LED đỏ, còi hú, servo 90°, quạt 100%, van đóng." },
     { b: "Kéo về mức thấp: vẫn giữ LED đỏ cho đến khi bấm RESET." },
     { b: "Bấm RESET: LED xanh, quạt tắt, servo về 0°, van mở." },
-    { b: "Bấm RESET khi ADC còn trên 1880: còi bíp dài 1 s, không reset." },
+    { b: "Bấm RESET khi ADC còn trên 1880: còi tắt, vẫn LED đỏ, van đóng." },
     { b: "Rút dây GPIO34: sau 3 s báo rò gas do lỗi cảm biến." },
   ], { x: 5.15, y: 1.0, w: 4.35, h: 4.15, fontSize: 12 });
   s.addNotes("Proteus không có Wi-Fi nên phần Telegram được kiểm tra trên mạch thật. Nếu thư viện ESP32 trong Proteus không chạy được chương trình, mô phỏng dùng để trình bày mạch nguyên lý.");
@@ -476,7 +476,7 @@ async function suaDoanVan(file) {
   nhanLD("Sai", 2.38, 3.36); nhanLD("Sai", 2.38, 4.27);
   // nhanh RO GAS, tam x = 5.5
   hop(4.3, 2.75, 2.4, 0.62, "Bấm RESET và\nADC < 1880?", { hinh: KC, ten: "ld-q-reset", co: 9.5 });
-  hop(4.25, 3.58, 2.5, 0.7, "LED Đỏ sáng, còi kêu liên tục,\nmở cửa (90°), bật quạt,\nđóng van gas, gửi Telegram", { ten: "ld-ro-gas", co: 9.5 });
+  hop(4.25, 3.58, 2.5, 0.7, "LED Đỏ, còi kêu (bấm RESET\nthì tắt còi), mở cửa 90°, bật\nquạt, đóng van gas, gửi Telegram", { ten: "ld-ro-gas", co: 9.5 });
   M(3.5, 3.06, 4.3, 3.06); nhanLD("Đúng", 3.62, 2.82);
   M(5.5, 3.37, 5.5, 3.58); nhanLD("Sai", 5.58, 3.36);
   M(3.65, 3.93, 4.25, 3.93); nhanLD("Đúng", 3.72, 3.69);
@@ -497,7 +497,7 @@ async function suaDoanVan(file) {
     ["Trạng thái", "Điều kiện", "LED", "Còi", "Cửa sổ", "Quạt", "Van gas"],
     [tt("KHỞI ĐỘNG", H.dk1), "30 s đầu sau khi cấp nguồn, chờ MQ-2 làm nóng", "Xanh nhấp nháy", "Tắt", "Đóng", "Tắt", "Đóng"],
     [tt("BÌNH THƯỜNG", H.accent2), "ADC ≤ 2000 và cảm biến hoạt động tốt", "Xanh", "Tắt", "Đóng", "Tắt", "Mở"],
-    [tt("RÒ GAS", H.accent4), "ADC > 2000, hoặc ADC < 50 hay > 4090 liên tục 3 s (lỗi cảm biến)", "Đỏ", "Kêu 0,4 s, nghỉ 0,1 s", "Mở 90°", "100%", "Đóng"],
+    [tt("RÒ GAS", H.accent4), "ADC > 2000, hoặc ADC < 50 hay > 4090 liên tục 3 s (lỗi cảm biến)", "Đỏ", "Kêu liên tục, bấm RESET thì tắt", "Mở 90°", "100%", "Đóng"],
   ], { bang: { colW: [1.35, 2.75, 1.05, 1.25, 0.8, 0.6, 1.2], rowH: [0.36, 0.6, 0.6, 0.75], fontSize: 12 } });
   vb(s, [
     { b: "Hệ thống chỉ dùng một ngưỡng (2000) và hai trạng thái làm việc, nhìn đèn là biết ngay: xanh là bình thường, đỏ là có rò gas." },
@@ -523,14 +523,14 @@ async function suaDoanVan(file) {
   bang(s, [
     ["Tình huống", "Kết quả"],
     ["Đang RÒ GAS, ADC đã < 1880", "Về BÌNH THƯỜNG: tắt quạt, đóng cửa, mở van, LED xanh"],
-    ["Đang RÒ GAS, ADC còn ≥ 1880", "Từ chối: còi bíp dài 1 s, Telegram báo còn gas; giữ nguyên"],
-    ["Cảm biến đang lỗi", "Từ chối: Telegram báo kiểm tra dây cảm biến"],
+    ["Đang RÒ GAS, ADC còn ≥ 1880", "Chỉ tắt còi; LED đỏ, quạt, cửa mở, van đóng giữ nguyên"],
+    ["Cảm biến đang lỗi", "Chỉ tắt còi; Telegram báo kiểm tra dây cảm biến"],
     ["Đang BÌNH THƯỜNG", "Vẫn BÌNH THƯỜNG; bíp ngắn xác nhận"],
   ], { cam: [2, 3], dam0: true, bang: { x: 4.95, y: 1.38, w: 4.55, colW: [1.85, 2.7], rowH: [0.34, 0.6, 0.6, 0.5, 0.5], fontSize: 11.5 } });
   the(s, 4.95, 4.2, 4.55, 0.9, { nen: CAM, ten: "the-reset-an-toan" });
-  chu(s, "Khi còn gas, quạt và cửa sổ đang thoát khí, mở van lúc này sẽ cấp thêm gas, nên RESET chỉ chạy khi nồng độ đã xuống dưới ngưỡng.",
+  chu(s, "Khi còn gas, quạt và cửa sổ đang thoát khí, mở van lúc này sẽ cấp thêm gas, nên bấm RESET chỉ tắt còi. Gas xuống dưới ngưỡng mới về bình thường.",
      { x: 5.07, y: 4.2, w: 4.35, h: 0.9, fontSize: 11.5, valign: "middle" });
-  s.addNotes("Nút RESET là thao tác duy nhất của người dùng tại chỗ. Bấm một lần là đèn xanh, quạt tắt, cửa đóng, van mở. Điều kiện an toàn được giữ: hệ thống chỉ reset khi nồng độ đã dưới ngưỡng trừ vùng trễ và cảm biến không lỗi.");
+  s.addNotes("Nút RESET là thao tác duy nhất của người dùng tại chỗ. Bấm một lần là đèn xanh, quạt tắt, cửa đóng, van mở. Nếu còn gas hoặc cảm biến lỗi thì bấm RESET chỉ tắt còi, đèn đỏ, quạt, cửa và van giữ nguyên; khi nồng độ đã dưới ngưỡng trừ vùng trễ thì bấm lại để về bình thường.");
 
   // =================================================================== 24. NHIEU
   pres.addSection({ title: "Phân tích và tối ưu" });

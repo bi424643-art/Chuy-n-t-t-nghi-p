@@ -63,7 +63,7 @@ Bot chỉ gửi tin nhắn cảnh báo, không nhận lệnh. Mọi thao tác v�
 
 Khi đã vào **rò gas**, hệ thống giữ nguyên trạng thái này kể cả khi gas đã tan, để người dùng biết vừa có sự cố và kiểm tra bếp. Khi nồng độ xuống dưới ngưỡng, Telegram nhắn "hãy bấm RESET".
 
-**Nút RESET (GPIO32):** bấm một lần để về **bình thường**: LED xanh, còi tắt, quạt tắt, servo đóng cửa về 0°, van gas mở lại, gửi tin "Đã RESET" qua Telegram. Nút chỉ có tác dụng khi ADC < 1880 (ngưỡng trừ vùng trễ 120) và cảm biến không lỗi. Nếu còn gas, hệ thống từ chối (còi bíp dài 1 s, Telegram báo lý do), vì lúc đó quạt và cửa sổ đang thoát khí, mở van là nguy hiểm.
+**Nút RESET (GPIO32):** bấm một lần để về **bình thường**: LED xanh, còi tắt, quạt tắt, servo đóng cửa về 0°, van gas mở lại, gửi tin "Đã RESET" qua Telegram. Nút chỉ có tác dụng khi ADC < 1880 (ngưỡng trừ vùng trễ 120) và cảm biến không lỗi. Nếu còn gas hoặc cảm biến lỗi, bấm RESET chỉ **tắt còi** (đèn đỏ, quạt, cửa sổ, van đóng giữ nguyên, Telegram báo lý do), vì lúc đó quạt và cửa sổ đang thoát khí, mở van là nguy hiểm.
 
 Xem thêm sơ đồ trạng thái tại `docs/hinh/so-do-trang-thai.png` và lưu đồ tại `docs/hinh/luu-do-tong-quat.png`.
 
