@@ -1,17 +1,10 @@
 stateDiagram-v2
   direction LR
   [*] --> KHOI_DONG
-  KHOI_DONG: 1. KHỞI ĐỘNG<br/>làm nóng 30 s · van đóng
-  AN_TOAN: 2. AN TOÀN<br/>LED xanh · cửa đóng
-  CANH_BAO: 3. CẢNH BÁO<br/>cửa 90° · quạt 67%
-  NGUY_HIEM: 4. NGUY HIỂM<br/>KHÓA VAN · quạt 100%
-  LOI: 5. LỖI CẢM BIẾN<br/>khóa van · thông gió
-  KHOI_DONG --> AN_TOAN: hết 30 s
-  AN_TOAN --> CANH_BAO: ADC > 1500
-  CANH_BAO --> AN_TOAN: ADC < 1380
-  CANH_BAO --> NGUY_HIEM: ADC > 2500<br/>hoặc kéo dài > 45 s
-  NGUY_HIEM --> CANH_BAO: ADC < 2380
-  AN_TOAN --> LOI: ADC bất thường > 3 s
-  CANH_BAO --> LOI
-  NGUY_HIEM --> LOI
-  LOI --> AN_TOAN: hợp lệ liên tục 5 s
+  KHOI_DONG: KHỞI ĐỘNG<br/>làm nóng MQ-2 30 s<br/>LED xanh nhấp nháy · van đóng
+  BINH_THUONG: BÌNH THƯỜNG<br/>LED xanh · van MỞ<br/>quạt tắt · cửa đóng · còi tắt
+  RO_GAS: RÒ GAS<br/>LED đỏ · còi hú · van ĐÓNG<br/>cửa mở 90° · quạt 100%
+  KHOI_DONG --> BINH_THUONG: hết 30 s
+  BINH_THUONG --> RO_GAS: ADC > 2000<br/>hoặc lỗi cảm biến > 3 s
+  RO_GAS --> RO_GAS: gas đã tan nhưng<br/>chưa bấm RESET (giữ nguyên)
+  RO_GAS --> BINH_THUONG: bấm RESET / gửi /reset<br/>và ADC < 1880

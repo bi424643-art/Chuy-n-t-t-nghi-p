@@ -12,7 +12,7 @@ flowchart LR
   F -- Rồi --> G["getUpdates: đọc lệnh mới"]
   G --> G1{"Đúng chat ID<br/>của chủ nhà?"}
   G1 -- Không --> G2["Từ chối"] --> H
-  G1 -- Có --> G3["/trangthai → trả lời ngay<br/>/tatcoi, /molai, /reset → gửi lệnh<br/>sang lõi 1 qua hàng đợi"] --> H
+  G1 -- Có --> G3["/trangthai → trả lời ngay<br/>/tatcoi, /reset → gửi lệnh<br/>sang lõi 1 qua hàng đợi"] --> H
   H["Nghỉ 100 ms (vTaskDelay)"] --> C
   classDef default fill:#FFFFFF,stroke:#1F2A37,color:#1F2A37
   classDef moi fill:#FFF1E6,stroke:#E8590C,color:#1F2A37

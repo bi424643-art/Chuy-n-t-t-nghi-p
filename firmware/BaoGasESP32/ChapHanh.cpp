@@ -26,10 +26,9 @@ void ChapHanh::batDau() {
   datVanGas(false);
 
   pinMode(PIN_LED_XANH, OUTPUT);
-  pinMode(PIN_LED_VANG, OUTPUT);
   pinMode(PIN_LED_DO, OUTPUT);
   pinMode(PIN_COI, OUTPUT);
-  datLed(false, false, false);
+  datLed(false, false);
   datCoi(false);
 
   pinMode(PIN_L298_IN1, OUTPUT);
@@ -43,9 +42,8 @@ void ChapHanh::batDau() {
   datGocCua(GOC_CUA_DONG);
 }
 
-void ChapHanh::datLed(bool xanh, bool vang, bool doDo) {
+void ChapHanh::datLed(bool xanh, bool doDo) {
   digitalWrite(PIN_LED_XANH, xanh);
-  digitalWrite(PIN_LED_VANG, vang);
   digitalWrite(PIN_LED_DO, doDo);
 }
 

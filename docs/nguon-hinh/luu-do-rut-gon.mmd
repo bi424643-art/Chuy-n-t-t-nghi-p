@@ -1,20 +1,15 @@
 flowchart LR
   A([BẮT ĐẦU]) --> B["Khởi tạo<br/>ĐÓNG van gas"] --> C["Làm nóng<br/>MQ-2 30 s"] --> D["Đọc ADC mỗi 100 ms<br/>lọc TB trượt N=10"]
-  D --> E{"Bất thường<br/>≥ 3 s?"}
-  E -- Có --> L["LỖI CẢM BIẾN<br/>khóa van · thông gió"]
-  E -- Không --> F{"ADC &gt; 2500 hoặc<br/>cảnh báo &gt; 45 s?"}
-  F -- Có --> N["NGUY HIỂM<br/>khóa van · quạt 100%<br/>LED đỏ · còi hú"]
-  F -- Không --> G{"ADC &gt; 1500?"}
-  G -- Có --> W["CẢNH BÁO<br/>cửa 90° · quạt 67%<br/>LED vàng · bíp"]
-  G -- Không --> S["AN TOÀN<br/>LED xanh · đóng cửa"]
-  L & N & W & S --> X["Đổi trạng thái?<br/>→ gửi Telegram"]
-  X --> D
+  D --> T{"Đang<br/>RÒ GAS?"}
+  T -- Chưa --> F{"ADC &gt; 2000 hoặc<br/>lỗi cảm biến ≥ 3 s?"}
+  F -- Có --> N["RÒ GAS<br/>LED đỏ · còi hú · đóng van<br/>cửa 90° · quạt 100%<br/>gửi Telegram"]
+  F -- Không --> S["BÌNH THƯỜNG<br/>LED xanh · van mở<br/>quạt tắt · cửa đóng"]
+  T -- Rồi --> R{"Bấm RESET<br/>và ADC &lt; 1880?"}
+  R -- Có --> S
+  R -- Không --> N
+  N & S --> D
   classDef nguy fill:#FFE3E3,stroke:#C92A2A,color:#1F2A37
-  classDef canh fill:#FFF3BF,stroke:#E8A400,color:#1F2A37
   classDef an fill:#D3F9D8,stroke:#2F9E44,color:#1F2A37
-  classDef loi fill:#E9ECEF,stroke:#495057,color:#1F2A37
   classDef default fill:#FFFFFF,stroke:#1F2A37,color:#1F2A37
   class N nguy
-  class W canh
   class S an
-  class L loi

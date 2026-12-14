@@ -1,14 +1,14 @@
 # Hệ thống giám sát rò rỉ khí gas nhà bếp: cảnh báo từ xa, tự khóa van và nguồn dự phòng (ESP32)
 
-Đề tài kế thừa mô hình *cảnh báo rò rỉ gas và thông gió tự động*: ESP32, MQ-2, 3 mức ngưỡng ADC, LED và còi, servo mở cửa, quạt hút qua L298N. Trên nền đó, đề tài mở rộng thêm ba chức năng:
+Đề tài kế thừa mô hình *cảnh báo rò rỉ gas và thông gió tự động*: ESP32, MQ-2, ngưỡng ADC, LED và còi, servo mở cửa, quạt hút qua L298N. Trên nền đó, đề tài mở rộng thêm ba chức năng:
 
 | Mở rộng | Giải quyết vấn đề |
 |---|---|
-| 📱 **Cảnh báo từ xa qua Telegram Bot** | Vắng nhà vẫn biết bếp đang rò gas; điều khiển tắt còi và mở lại van từ xa |
-| 🔒 **Van điện từ khóa gas (thường đóng)** | Cắt tận gốc nguồn gas khi nguy hiểm, khi cảm biến hỏng hoặc khi mất điện hoàn toàn |
-| 🔋 **Nguồn dự phòng UPS 3 × 18650** | Hệ thống vẫn chạy khi mất điện lưới; báo mất điện và pin yếu, tự khóa van trước khi pin cạn |
+| 📱 **Cảnh báo từ xa qua Telegram Bot** | Vắng nhà vẫn biết bếp đang rò gas; tắt còi và reset hệ thống từ xa |
+| 🔒 **Van điện từ khóa gas (thường đóng)** | Cắt tận gốc nguồn gas khi rò gas, khi cảm biến hỏng hoặc khi mất điện hoàn toàn |
+| 🔋 **Nguồn dự phòng UPS 3 × 18650** | Hệ thống vẫn chạy khi mất điện lưới; báo mất điện và pin yếu; pin cạn thì van thường đóng tự đóng |
 
-Ngoài ra còn cải tiến phần mềm: vùng trễ (hysteresis) chống nhảy trạng thái; tự nâng lên NGUY HIỂM khi cảnh báo kéo dài 45 s; quạt PWM 2 mức tốc độ; thông gió bổ sung 60 s; tách Wi-Fi/Telegram sang lõi 0 của ESP32 để mất mạng không ảnh hưởng xử lý tại chỗ.
+Hệ thống chỉ có 2 trạng thái (xanh: bình thường, đỏ: rò gas) với 1 ngưỡng, và 1 nút RESET để đưa hệ thống về bình thường sau sự cố. Phần mềm còn có: vùng trễ (hysteresis) cho điều kiện RESET; tự phát hiện lỗi cảm biến; tách Wi-Fi/Telegram sang lõi 0 của ESP32 để mất mạng không ảnh hưởng xử lý tại chỗ.
 
 ## Cấu trúc thư mục
 
@@ -54,9 +54,8 @@ slide/                        Slide thuyết trình (.pptx) + script tạo slide
 | Lệnh | Tác dụng |
 |---|---|
 | `/trangthai` | Xem ADC, mức an toàn, van, quạt, cửa, nguồn và pin |
-| `/tatcoi` | Tạm tắt còi 2 phút (đèn và quạt vẫn chạy) |
-| `/molai` | Mở lại van gas: chỉ được phép khi hệ thống đã **AN TOÀN** |
-| `/reset` | Giống nút RESET: tắt quạt, đóng cửa, mở van, chạy lại bình thường (chỉ khi đã **AN TOÀN**) |
+| `/tatcoi` | Tắt còi khi đang báo rò gas (đèn đỏ, quạt, van giữ nguyên đến khi RESET) |
+| `/reset` | Giống nút RESET: về bình thường, tắt quạt, đóng cửa, mở van (chỉ khi gas đã xuống dưới ngưỡng) |
 | `/trogiup` | Danh sách lệnh |
 
 Bot chỉ nhận lệnh từ đúng chat id đã cấu hình.
@@ -65,17 +64,13 @@ Bot chỉ nhận lệnh từ đúng chat id đã cấu hình.
 
 | Trạng thái | Điều kiện | LED | Còi | Cửa | Quạt | Van gas |
 |---|---|---|---|---|---|---|
-| Khởi động | 30 s đầu | Vàng nháy | – | Đóng | Tắt | **Đóng** |
-| An toàn | ADC ≤ 1500 | Xanh | – | Đóng* | Tắt* | Mở (nếu chưa bị khóa) |
-| Cảnh báo | 1500 < ADC ≤ 2500 | Vàng | Bíp 1 lần/giây | 90° | 67% | Mở |
-| Nguy hiểm | ADC > 2500, hoặc cảnh báo kéo dài > 45 s | Đỏ | Hú liên tục | 90° | 100% | **Khóa** |
-| Lỗi cảm biến | ADC < 50 hoặc > 4090 liên tục 3 s | Vàng/đỏ luân phiên | 3 tiếng bíp mỗi 5 s | 90° | 60% | **Khóa** |
+| Khởi động | 30 s đầu (làm nóng MQ-2) | Xanh nhấp nháy | – | Đóng | Tắt | **Đóng** |
+| Bình thường | ADC ≤ 2000 | **Xanh** | – | Đóng | Tắt | Mở |
+| Rò gas | ADC > 2000, hoặc cảm biến lỗi (ADC < 50 hay > 4090 liên tục 3 s) | **Đỏ** | Hú liên tục | 90° | 100% | **Đóng** |
 
-\* Vừa thoát sự cố thì cửa còn mở và quạt chạy thêm 60 s.
+Khi đã vào **rò gas**, hệ thống giữ nguyên trạng thái này kể cả khi gas đã tan, để người dùng biết vừa có sự cố và kiểm tra bếp. Khi nồng độ xuống dưới ngưỡng, Telegram nhắn "hãy bấm RESET".
 
-Van đã khóa sẽ **chỉ mở lại khi đã an toàn VÀ người dùng xác nhận**: giữ nút 3 s, gửi `/molai`, hoặc bấm nút RESET / gửi `/reset`. Nhấn nút ngắn = tạm tắt còi.
-
-**Nút RESET (GPIO32):** bấm một lần để đưa hệ thống về hoạt động bình thường ngay: quạt tắt (bỏ 60 s thông gió bổ sung), servo gập cửa về 0°, van gas mở lại, còi bật lại, gửi tin "Đã RESET" qua Telegram. Nút chỉ có tác dụng khi nồng độ gas đã về mức **AN TOÀN**. Nếu đang CẢNH BÁO, NGUY HIỂM hoặc LỖI CẢM BIẾN, hệ thống từ chối (còi bíp dài 1 s, Telegram báo lý do), vì lúc đó quạt và cửa sổ đang cần để thoát khí, mở van là nguy hiểm.
+**Nút RESET (GPIO32):** bấm một lần để về **bình thường**: LED xanh, còi tắt, quạt tắt, servo gập cửa về 0°, van gas mở lại, gửi tin "Đã RESET" qua Telegram. Nút chỉ có tác dụng khi ADC < 1880 (ngưỡng trừ vùng trễ 120) và cảm biến không lỗi. Nếu còn gas, hệ thống từ chối (còi bíp dài 1 s, Telegram báo lý do), vì lúc đó quạt và cửa sổ đang thoát khí, mở van là nguy hiểm.
 
 Xem thêm sơ đồ trạng thái tại `docs/hinh/so-do-trang-thai.png` và lưu đồ tại `docs/hinh/luu-do-tong-quat.png`.
 

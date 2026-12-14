@@ -12,7 +12,7 @@ Giá là **ước tính tham khảo** theo mặt bằng các shop linh kiện đ
 | 4 | Module L298N | 1 | 35.000 – 50.000 |
 | 5 | Quạt DC 12V 8 cm | 1 | 25.000 – 40.000 |
 | 6 | Còi chủ động 5V, transistor S8050, diode 1N4148 | 1 bộ | 5.000 – 10.000 |
-| 7 | LED 5 mm xanh/vàng/đỏ, điện trở các loại, tụ 100 nF / 470 µF | 1 bộ | 10.000 – 20.000 |
+| 7 | LED 5 mm xanh/đỏ, điện trở các loại, tụ 100 nF / 470 µF | 1 bộ | 10.000 – 20.000 |
 | 8 | Mạch hạ áp LM2596 | 1 | 15.000 – 25.000 |
 | 9 | Board test, dây cắm, mô hình nhà bếp (mica/formex) | 1 bộ | 50.000 – 100.000 |
 
@@ -26,7 +26,7 @@ Giá là **ước tính tham khảo** theo mặt bằng các shop linh kiện đ
 | 13 | Mạch UPS mini 12V (dùng cho modem Wi-Fi) | 1 | 120.000 – 200.000 | Có sẵn hộp pin 3 × 18650 |
 | 14 | Pin 18650 2600 mAh | 3 | 60.000 – 120.000 | Nên dùng pin có thương hiệu, cùng lô |
 | 15 | Adapter 12V-2A | 1 | 40.000 – 60.000 | |
-| 16 | Nút nhấn ×2 (nút 1 và nút RESET), điện trở 47 kΩ ×2, 10 kΩ ×2 | 1 bộ | 4.000 – 6.000 | |
+| 16 | Nút nhấn RESET, điện trở 47 kΩ ×2, 10 kΩ ×2 | 1 bộ | 4.000 – 6.000 | |
 
 **Tổng ước tính:** khoảng 660.000 – 1.130.000 VNĐ. Phần kế thừa khoảng 305.000 – 465.000 VNĐ, phần mở rộng khoảng 360.000 – 660.000 VNĐ.
 

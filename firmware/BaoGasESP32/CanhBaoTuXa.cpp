@@ -34,11 +34,9 @@ namespace {
 
   String dinhDangTrangThai(TrangThai t) {
     switch (t) {
-      case TrangThai::KHOI_DONG:    return "⏳ ĐANG KHỞI ĐỘNG";
-      case TrangThai::AN_TOAN:      return "✅ AN TOÀN";
-      case TrangThai::CANH_BAO:     return "⚠️ CẢNH BÁO";
-      case TrangThai::NGUY_HIEM:    return "🔥 NGUY HIỂM";
-      case TrangThai::LOI_CAM_BIEN: return "🛠 LỖI CẢM BIẾN";
+      case TrangThai::KHOI_DONG:   return "⏳ ĐANG KHỞI ĐỘNG";
+      case TrangThai::BINH_THUONG: return "🟢 BÌNH THƯỜNG";
+      case TrangThai::RO_GAS:      return "🔴 RÒ GAS";
     }
     return "?";
   }
@@ -46,14 +44,14 @@ namespace {
   String noiDungTrangThai() {
     AnhChupHeThong a = docAnhChup();
     String s = "📊 TRẠNG THÁI BẾP\n";
-    s += "• Mức: " + dinhDangTrangThai(a.trangThai) + "\n";
-    s += "• ADC MQ-2: " + String(a.adc) + " (cảnh báo > " + String(NGUONG_CANH_BAO) +
-         ", nguy hiểm > " + String(NGUONG_NGUY_HIEM) + ")\n";
-    s += "• Van gas: " + String(a.vanMo ? "MỞ" : "ĐÓNG");
-    if (a.vanBiKhoa) s += " (đã khóa an toàn, gửi /molai khi đã kiểm tra)";
+    s += "• Trạng thái: " + dinhDangTrangThai(a.trangThai);
+    if (a.trangThai == TrangThai::RO_GAS && a.lyDo == LyDoBaoDong::LOI_CAM_BIEN) s += " (do lỗi cảm biến)";
+    s += "\n• ADC MQ-2: " + String(a.adc) + " (ngưỡng " + String(NGUONG_RO_GAS) + ")";
+    if (a.loiCamBien) s += " ⚠️ cảm biến đang lỗi";
+    s += "\n• Van gas: " + String(a.vanMo ? "MỞ" : "ĐÓNG");
     s += "\n• Quạt hút: " + String(a.tocDoQuat * 100 / 255) + "%";
     s += "\n• Cửa sổ: " + String(a.gocCua) + "°";
-    s += "\n• Còi: " + String(a.coiDangTat ? "đang tạm tắt" : "bình thường");
+    if (a.coiDangTat) s += "\n• Còi: đã tắt từ xa";
     if (a.coUps) {
       s += "\n• Nguồn: " + String(a.coDienLuoi ? "điện lưới" : "PIN DỰ PHÒNG") +
            " | Pin " + String(a.apPin, 1) + "V (" + String(a.phanTramPin) + "%)";
@@ -63,45 +61,38 @@ namespace {
   }
 
   String noiDungSuKien(const SuKien& k) {
+    String adc = " (ADC = " + String(k.adc) + ")";
     switch (k.loai) {
       case LoaiSuKien::SAN_SANG:
         return "🟢 Hệ thống báo gas đã khởi động xong, bắt đầu giám sát.\nGõ /trogiup để xem lệnh.";
-      case LoaiSuKien::DOI_TRANG_THAI: {
-        String s;
-        if (k.trangThai == TrangThai::NGUY_HIEM)
-          s = "🚨🚨 NGUY HIỂM: NỒNG ĐỘ GAS CAO 🚨🚨\nĐã KHÓA VAN GAS, mở cửa sổ, quạt hút 100%.\n"
-              "➡️ Tuyệt đối không bật/tắt công tắc điện, không đánh lửa. Mở cửa ra vào nếu có người ở nhà.";
-        else if (k.trangThai == TrangThai::CANH_BAO)
-          s = "⚠️ CẢNH BÁO: phát hiện khí gas rò rỉ.\nĐã mở cửa sổ và bật quạt hút.";
-        else if (k.trangThai == TrangThai::LOI_CAM_BIEN)
-          s = "🛠 LỖI CẢM BIẾN MQ-2 (mất tín hiệu / chập mạch).\nĐã khóa van gas để an toàn. Kiểm tra dây AO, VCC, GND.";
-        else if (k.trangThai == TrangThai::AN_TOAN)
-          s = "✅ Nồng độ gas đã trở về mức an toàn. Quạt chạy thêm 1 phút để thông gió.";
-        s += "\n(" + String(tenTrangThai(k.trangThaiCu)) + " → " + String(tenTrangThai(k.trangThai)) +
-             ", ADC = " + String(k.adc) + ")";
-        return s;
-      }
-      case LoaiSuKien::NHAC_LAI_NGUY_HIEM:
-        return "🚨 Nhắc lại: bếp VẪN ĐANG NGUY HIỂM, ADC = " + String(k.adc) + ". Van gas vẫn khóa.";
+      case LoaiSuKien::PHAT_HIEN_RO_GAS:
+        if (k.lyDo == LyDoBaoDong::LOI_CAM_BIEN)
+          return "🛠🔴 LỖI CẢM BIẾN MQ-2 (mất tín hiệu / chập mạch)" + adc + ".\n"
+                 "Không đo được nồng độ nên hệ thống xử lý như rò gas: đã ĐÓNG VAN GAS, mở cửa sổ, bật quạt hút.\n"
+                 "Kiểm tra dây AO, VCC, GND của cảm biến rồi bấm RESET.";
+        return "🚨🔴 PHÁT HIỆN RÒ RỈ GAS" + adc + "\nĐã ĐÓNG VAN GAS, mở cửa sổ, quạt hút 100%.\n"
+               "➡️ Không bật/tắt công tắc điện, không đánh lửa. Mở cửa ra vào nếu có người ở nhà.";
+      case LoaiSuKien::NHAC_LAI_RO_GAS:
+        return "🚨 Nhắc lại: bếp VẪN CÒN GAS" + adc + ". Van gas vẫn đóng, quạt vẫn hút.";
+      case LoaiSuKien::HET_GAS_CHO_RESET:
+        return "✅ Nồng độ gas đã xuống dưới ngưỡng" + adc + ".\n"
+               "Hệ thống vẫn giữ đèn đỏ, van đóng, quạt chạy. Kiểm tra bếp rồi bấm nút RESET hoặc gửi /reset để hoạt động lại bình thường.";
       case LoaiSuKien::DA_TAT_COI:
-        return "🔕 Đã tạm tắt còi " + String(TAT_COI_TAM_THOI_MS / 60000) + " phút (đèn và quạt vẫn hoạt động).";
-      case LoaiSuKien::VAN_DA_MO_LAI:
-        return "🔓 Đã MỞ LẠI van gas theo yêu cầu. Hệ thống tiếp tục giám sát.";
-      case LoaiSuKien::TU_CHOI_MO_VAN:
-        return "⛔ Chưa thể mở van: hệ thống chưa ở trạng thái AN TOÀN (" +
-               String(tenTrangThai(k.trangThai)) + ", ADC = " + String(k.adc) + ").";
+        if (k.trangThai != TrangThai::RO_GAS) return "🔕 Còi đang không kêu.";
+        return "🔕 Đã tắt còi. Đèn đỏ, quạt và van vẫn giữ nguyên cho đến khi RESET.";
       case LoaiSuKien::MAT_DIEN_LUOI:
         return "🔌 Mất điện lưới! Hệ thống đang chạy bằng pin dự phòng (" + String(k.phanTramPin) + "%).";
       case LoaiSuKien::CO_DIEN_LAI:
         return "🔌 Đã có điện lưới trở lại. Pin đang được sạc.";
       case LoaiSuKien::PIN_YEU:
-        return "🪫 Pin dự phòng yếu (" + String(k.phanTramPin) + "%). Đã KHÓA VAN GAS để tiết kiệm pin và an toàn.\n"
-               "Cảm biến vẫn giám sát. Gửi /molai khi đã có điện lại.";
+        return "🪫 Pin dự phòng yếu (" + String(k.phanTramPin) + "%). Khi pin cạn, van gas thường đóng sẽ tự đóng lại.";
       case LoaiSuKien::DA_RESET:
-        return "🔄 Hệ thống đã được RESET: quạt tắt, cửa sổ đóng, van gas mở lại. Tiếp tục giám sát bình thường.";
+        return "🔄 Đã RESET: đèn xanh, quạt tắt, cửa sổ đóng, van gas mở lại. Hệ thống hoạt động bình thường.";
       case LoaiSuKien::TU_CHOI_RESET:
-        return "⛔ Chưa thể reset: nồng độ gas chưa về mức an toàn (" +
-               String(tenTrangThai(k.trangThai)) + ", ADC = " + String(k.adc) + "). Quạt và cửa sổ vẫn hoạt động.";
+        if (k.loiCamBien)
+          return "⛔ Chưa thể reset: cảm biến MQ-2 đang lỗi" + adc + ". Kiểm tra dây cảm biến trước.";
+        return "⛔ Chưa thể reset: nồng độ gas chưa xuống dưới ngưỡng" + adc +
+               ". Van vẫn đóng, quạt và cửa sổ vẫn hoạt động.";
     }
     return "";
   }
@@ -123,9 +114,6 @@ namespace {
       } else if (lenh == "/tatcoi") {
         LenhTuXa l = LenhTuXa::TAT_COI;
         xQueueSend(hangLenh, &l, 0);
-      } else if (lenh == "/molai") {
-        LenhTuXa l = LenhTuXa::MO_LAI_VAN;
-        xQueueSend(hangLenh, &l, 0);
       } else if (lenh == "/reset") {
         LenhTuXa l = LenhTuXa::RESET;
         xQueueSend(hangLenh, &l, 0);
@@ -133,9 +121,8 @@ namespace {
         bot.sendMessage(tin.chat_id,
           "🤖 Bot giám sát gas nhà bếp\n"
           "/trangthai – xem nồng độ gas, van, quạt, nguồn\n"
-          "/tatcoi – tạm tắt còi 2 phút\n"
-          "/molai – mở lại van gas (chỉ khi đã an toàn)\n"
-          "/reset – tắt quạt, đóng cửa, mở van, chạy lại bình thường (chỉ khi đã an toàn)\n"
+          "/tatcoi – tắt còi khi đang báo rò gas\n"
+          "/reset – về bình thường: tắt quạt, đóng cửa, mở van (khi gas đã dưới ngưỡng)\n"
           "/trogiup – danh sách lệnh", "");
       }
     }

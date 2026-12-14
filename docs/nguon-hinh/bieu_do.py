@@ -38,7 +38,7 @@ loc = trung_binh_truot(tho, 10)
 fig, ax = plt.subplots(figsize=(10, 4.6))
 ax.plot(t, tho, color=XAM, lw=1, label="ADC thô (nhiễu + xung gai)")
 ax.plot(t, loc, color=CAM, lw=2.4, label="Sau lọc trung bình trượt N = 10")
-ax.axhline(1500, color=VANG, ls="--", lw=1.5); ax.text(0.5, 1530, "Ngưỡng cảnh báo 1500", color=VANG)
+ax.axhline(2000, color=DO, ls="--", lw=1.5); ax.text(0.5, 2030, "Ngưỡng rò gas 2000", color=DO)
 ax.set_xlabel("Thời gian (s)"); ax.set_ylabel("Giá trị ADC (0–4095)")
 ax.set_title("Hiệu quả bộ lọc trung bình trượt", loc="left", fontweight="bold", color=TOI)
 ax.legend(frameon=False, loc="upper left")
@@ -47,15 +47,15 @@ luu(fig, "loc-trung-binh")
 
 # 2) Hysteresis chong nhay trang thai quanh nguong
 t = np.arange(0, 40, 0.1)
-x = 1500 + 70 * np.sin(2 * np.pi * t / 6) + rng.normal(0, 25, t.size)
+x = 2000 + 70 * np.sin(2 * np.pi * t / 6) + rng.normal(0, 25, t.size)
 x = trung_binh_truot(x, 10)
 
 
 def trang_thai(x, tre):
     s, out = 0, []
     for v in x:
-        if s == 0 and v > 1500: s = 1
-        elif s == 1 and v < 1500 - tre: s = 0
+        if s == 0 and v > 2000: s = 1
+        elif s == 1 and v < 2000 - tre: s = 0
         out.append(s)
     return np.array(out)
 
@@ -63,11 +63,11 @@ def trang_thai(x, tre):
 khong = trang_thai(x, 0); co = trang_thai(x, 120)
 fig, (a1, a2) = plt.subplots(2, 1, figsize=(10, 5.4), sharex=True, gridspec_kw={"height_ratios": [2, 1.3]})
 a1.plot(t, x, color=TOI, lw=1.8)
-a1.axhline(1500, color=VANG, ls="--"); a1.axhline(1380, color=XANH, ls=":")
-a1.fill_between(t, 1380, 1500, color=VANG, alpha=0.12)
-a1.text(40.3, 1500, "Vào CẢNH BÁO\n> 1500", color="#9C6F00", va="center", fontsize=11)
-a1.text(40.3, 1380, "Về AN TOÀN\n< 1380", color=XANH, va="center", fontsize=11)
-a1.set_ylim(1340, 1610)
+a1.axhline(2000, color=DO, ls="--"); a1.axhline(1880, color=XANH, ls=":")
+a1.fill_between(t, 1880, 2000, color=VANG, alpha=0.12)
+a1.text(40.3, 2000, "Vào RÒ GAS\n> 2000", color=DO, va="center", fontsize=11)
+a1.text(40.3, 1880, "Cho phép RESET\n< 1880", color=XANH, va="center", fontsize=11)
+a1.set_ylim(1840, 2110)
 a1.set_ylabel("ADC đã lọc")
 a1.set_title("Vùng trễ (hysteresis) chống chuyển trạng thái liên tục", loc="left", fontweight="bold", color=TOI)
 a2.step(t, khong * 0.5 + 1.85, where="post", color=DO, lw=1.8)
@@ -83,11 +83,11 @@ v34 = vao * 2 / 3
 fig, ax = plt.subplots(figsize=(7.5, 4.6))
 ax.plot(vao, v34, color=TOI, lw=2)
 ax.axhline(3.3, color=XAM, ls=":"); ax.text(0.1, 3.35, "Giới hạn chân ESP32: 3,3 V", color="#52606D", fontsize=11)
-for adc, mau, ten in ((1500, VANG, "Cảnh báo"), (2500, DO, "Nguy hiểm")):
+for adc, mau, ten in ((1880, XANH, "Cho phép RESET"), (2000, DO, "Rò gas")):
     vg = adc / 4095 * 3.3; va = vg * 1.5
     ax.plot([va, va], [0, vg], color=mau, ls="--"); ax.plot([0, va], [vg, vg], color=mau, ls="--")
     ax.scatter([va], [vg], color=mau, zorder=3)
-    ax.annotate(f"{ten}: ADC {adc}\nV34 = {vg:.2f} V ; V_AO = {va:.2f} V", (va, vg), xytext=(va + 0.25, vg - 0.55) if adc == 2500 else (0.15, vg + 0.3),
+    ax.annotate(f"{ten}: ADC {adc}\nV34 = {vg:.2f} V ; V_AO = {va:.2f} V", (va, vg), xytext=(va + 0.25, vg - 0.55) if adc == 2000 else (0.15, vg + 0.3),
                 color=mau, fontsize=11)
 ax.set_xlabel("Điện áp ra cảm biến V_AO (V)"); ax.set_ylabel("Điện áp vào GPIO34 (V)")
 ax.set_xlim(0, 5); ax.set_ylim(0, 3.6)

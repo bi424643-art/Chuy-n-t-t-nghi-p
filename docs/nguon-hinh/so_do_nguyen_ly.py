@@ -51,7 +51,7 @@ with schemdraw.Drawing(show=False) as d:
 # 2) Khoi LED trang thai + coi bao
 with schemdraw.Drawing(show=False) as d:
     d.config(unit=2.2)
-    for i, (gpio, mau, ten) in enumerate([("GPIO18", "green", "XANH"), ("GPIO19", "#C98A00", "VÀNG"), ("GPIO21", "red", "ĐỎ")]):
+    for i, (gpio, mau, ten) in enumerate([("GPIO18", "green", "XANH"), ("GPIO21", "red", "ĐỎ")]):
         elm.Dot(open=True).at((0, -i * 1.7)).label(gpio, loc="left")
         elm.Resistor().right().label("220 Ω")
         elm.LED().right().fill(mau).label(ten, loc="bottom")
@@ -151,5 +151,21 @@ with schemdraw.Drawing(show=False) as d:
     elm.Line().right(0.8).at(l.GND)
     elm.Ground()
     luu(d, "quat-l298n")
+
+# 6) Nut RESET (GPIO32)
+with schemdraw.Drawing(show=False) as d:
+    d.config(unit=2.2)
+    elm.Dot(open=True).at((0, 0)).label("GPIO32", loc="left", color=CAM)
+    elm.Line().right(2.0).color(CAM)
+    n = elm.Dot()
+    elm.Resistor().up().at(n.end).label("10 kΩ", loc="bottom")
+    elm.Vdd().label("+3,3V")
+    elm.Line().right(1.6).at(n.end)
+    elm.Button().down().label("NÚT RESET", loc="bottom", ofst=0.3, color=CAM)
+    elm.Ground()
+    elm.Label().at((1.8, -4.6)).label(
+        "10 kΩ kéo lên: vẽ trên Proteus.\nMạch thật dùng INPUT_PULLUP bên trong ESP32, không cần.",
+        fontsize=10.5, color=XAM)
+    luu(d, "nut-nhan")
 
 print("Da ve xong:", sorted(f for f in os.listdir(RA) if f.startswith("nguyen-ly")))

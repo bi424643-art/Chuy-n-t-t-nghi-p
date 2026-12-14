@@ -9,7 +9,7 @@ class ChapHanh {
 public:
   void batDau();
 
-  void datLed(bool xanh, bool vang, bool doDo);
+  void datLed(bool xanh, bool doDo);
   void datCoi(bool bat);
   void datGocCua(uint8_t goc);            // 0..180 do
   void datQuat(uint8_t doRong);           // 0..255
