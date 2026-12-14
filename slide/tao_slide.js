@@ -208,6 +208,27 @@ async function suaDoanVan(file) {
   ], { x: 0.5, y: 1.0, w: 9.0, h: 4.15, fontSize: 13 });
   s.addNotes("Mục tiêu thứ nhất, thứ hai và thứ sáu kế thừa mô hình tham khảo; mục tiêu thứ ba, tư, năm là phần mở rộng.");
 
+  // =================================================================== 4. DOI TUONG, PHAM VI
+  s = noiDung("Đối tượng và phạm vi nghiên cứu", "Mở đầu");
+  the(s, 0.5, 1.05, 4.35, 3.3, { ten: "the-doi-tuong", vien: H.accent1, nen: "FFFFFF" });
+  the(s, 5.15, 1.05, 4.35, 3.3, { ten: "the-pham-vi", vien: H.dk1, nen: "FFFFFF" });
+  vb(s, [
+    { h: "Đối tượng nghiên cứu" },
+    { b: "Cảm biến khí MQ-2 đo khí gas LPG." },
+    { b: "Vi điều khiển ESP32 DevKit V1." },
+    { b: "Cơ cấu chấp hành: LED, còi, servo MG90S mở cửa sổ, quạt hút DC 12V qua mạch cầu H L298N, van điện từ 12V thường đóng qua relay." },
+    { b: "Nguồn dự phòng: mạch UPS 12V dùng pin Li-ion 18650." },
+    { b: "Cảnh báo từ xa qua Telegram Bot API." },
+  ], { x: 0.7, y: 1.2, w: 3.95, h: 3.05, fontSize: 14 });
+  vb(s, [
+    { h: "Phạm vi nghiên cứu" },
+    { b: "Mô hình thu nhỏ khu vực bếp gia đình dùng gas LPG, có mạng Wi-Fi." },
+    { b: "Hệ thống so sánh giá trị ADC với một ngưỡng hiệu chuẩn trên mô hình, chia 2 trạng thái bình thường và rò gas; không đo nồng độ ppm tuyệt đối." },
+    { b: "Cảnh báo từ xa chỉ hoạt động khi có Wi-Fi và Internet." },
+    { b: "Quạt hút, relay trong mô hình là loại thông thường, chưa đạt chuẩn chống cháy nổ." },
+  ], { x: 5.35, y: 1.2, w: 3.95, h: 3.05, fontSize: 14 });
+  s.addNotes("Nêu rõ giới hạn của mô hình để hội đồng nắm phạm vi: không đo ppm, cần Wi-Fi cho phần báo từ xa, linh kiện chấp hành chưa đạt chuẩn chống cháy nổ.");
+
   // =================================================================== 5. KHAO SAT
   s = noiDung("Khảo sát sản phẩm và giải pháp liên quan", "Mở đầu");
   const ks = (t, sub) => ({ text: [{ text: t, options: { bold: true, breakLine: true } }, { text: sub, options: { fontSize: 10.5, color: H.accent6 } }] });
