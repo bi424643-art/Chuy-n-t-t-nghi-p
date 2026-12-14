@@ -208,22 +208,50 @@ async function suaDoanVan(file) {
   ], { x: 0.5, y: 1.0, w: 9.0, h: 4.15, fontSize: 13 });
   s.addNotes("Mục tiêu thứ nhất, thứ hai và thứ sáu kế thừa mô hình tham khảo; mục tiêu thứ ba, tư, năm là phần mở rộng.");
 
-  // =================================================================== 4. DOI TUONG, PHAM VI
-  s = noiDung("Đối tượng và phạm vi nghiên cứu", "Mở đầu");
-  the(s, 0.5, 1.05, 4.35, 3.3, { ten: "the-doi-tuong", vien: H.accent1, nen: "FFFFFF" });
-  the(s, 5.15, 1.05, 4.35, 3.3, { ten: "the-pham-vi", vien: H.dk1, nen: "FFFFFF" });
+  // =================================================================== 4. DOI TUONG: KHU VUC BEP DUNG GAS LPG
+  s = noiDung("Đối tượng nghiên cứu: khu vực bếp dùng gas LPG", "Mở đầu");
+  [
+    [0.5, 1.0, "Nơi áp dụng", H.accent1, [
+      { p: "Bếp của hộ gia đình, phòng trọ, căn hộ chung cư mini và quán ăn nhỏ dùng bình gas LPG (phổ biến loại 12 kg) nối với bếp qua van điều áp và ống dẫn." },
+      { p: "Cần nhất ở những lúc không ai trông bếp: chủ nhà đi làm, đi vắng hoặc ban đêm." },
+    ]],
+    [5.15, 1.0, "Đặc điểm khí gas LPG", H.accent1, [
+      { b: "Thành phần chính là propan và butan, không màu; được pha thêm chất tạo mùi để dễ nhận biết." },
+      { b: "Nặng hơn không khí khoảng 1,5–2 lần nên đọng sát sàn, gầm tủ bếp." },
+      { b: "Gây cháy nổ khi nồng độ trong không khí khoảng 1,8–9,5\u00A0% thể tích và gặp tia lửa." },
+    ]],
+    [0.5, 3.1, "Nguyên nhân rò rỉ và nguồn gây cháy", H.accent4, [
+      { b: "Ống dẫn cao su lão hóa, nứt, bị chuột cắn; khớp nối, van điều áp bị lỏng." },
+      { b: "Nước trào hoặc gió làm tắt lửa trong khi van bếp vẫn mở." },
+      { b: "Tia lửa từ công tắc, ổ cắm, tủ lạnh hay lúc bật bếp có thể kích nổ." },
+    ]],
+    [5.15, 3.1, "Yêu cầu đặt ra cho hệ thống", H.accent2, [
+      { b: "Đặt cảm biến ở thấp, gần bình gas và bếp." },
+      { b: "Tự xử lý tại chỗ khi không có người: khóa van gas, mở cửa sổ, hút khí ra ngoài." },
+      { b: "Báo về điện thoại khi chủ nhà vắng; vẫn hoạt động khi mất điện lưới." },
+    ]],
+  ].forEach(([x, y, t, mau, nd], i) => {
+    the(s, x, y, 4.35, 1.95, { ten: "the-doi-tuong-" + i, vien: mau, nen: "FFFFFF" });
+    vb(s, [{ h: t }, ...nd], { x: x + 0.15, y: y + 0.08, w: 4.05, h: 1.8, fontSize: 13 });
+  });
+  s.addNotes("Đối tượng của đề tài là khu vực bếp dùng gas LPG. Khí LPG nặng hơn không khí nên khi rò rỉ sẽ đọng ở sát sàn; chỉ cần nồng độ khoảng 1,8 % thể tích và một tia lửa là có thể cháy nổ. Rò rỉ thường đến từ ống dẫn, khớp nối, van điều áp, hoặc lửa bị tắt khi van còn mở. Từ đó đặt ra các yêu cầu: cảm biến đặt thấp, hệ thống tự khóa van và thông gió, báo về điện thoại và chạy được khi mất điện.");
+
+  // =================================================================== 4b. PHAM VI
+  s = noiDung("Phạm vi nghiên cứu", "Mở đầu");
+  the(s, 0.5, 1.05, 4.35, 3.3, { ten: "the-mo-hinh", vien: H.accent1, nen: "FFFFFF" });
+  the(s, 5.15, 1.05, 4.35, 3.3, { ten: "the-gioi-han", vien: H.dk1, nen: "FFFFFF" });
   vb(s, [
-    { h: "Đối tượng nghiên cứu" },
-    { b: "Cảm biến khí MQ-2 đo khí gas LPG." },
-    { b: "Vi điều khiển ESP32 DevKit V1." },
-    { b: "Cơ cấu chấp hành: LED, còi, servo MG90S mở cửa sổ, quạt hút DC 12V qua mạch cầu H L298N, van điện từ 12V thường đóng qua relay." },
+    { h: "Mô hình thực hiện" },
+    { b: "Cảm biến khí MQ-2, vi điều khiển ESP32 DevKit V1." },
+    { b: "Cảnh báo tại chỗ bằng LED và còi; servo MG90S mở cửa sổ; quạt hút DC 12V qua mạch cầu H L298N." },
+    { b: "Van điện từ 12V thường đóng điều khiển qua relay." },
     { b: "Nguồn dự phòng: mạch UPS 12V dùng pin Li-ion 18650." },
-    { b: "Cảnh báo từ xa qua Telegram Bot API." },
+    { b: "Cảnh báo và nhận lệnh từ xa qua Telegram Bot." },
   ], { x: 0.7, y: 1.2, w: 3.95, h: 3.05, fontSize: 14 });
   vb(s, [
-    { h: "Phạm vi nghiên cứu" },
-    { b: "Mô hình thu nhỏ khu vực bếp gia đình dùng gas LPG, có mạng Wi-Fi." },
-    { b: "Hệ thống so sánh giá trị ADC với một ngưỡng hiệu chuẩn trên mô hình, chia 2 trạng thái bình thường và rò gas; không đo nồng độ ppm tuyệt đối." },
+    { h: "Giới hạn" },
+    { b: "Mô hình thu nhỏ khu vực bếp gia đình, có mạng Wi-Fi." },
+    { b: "So sánh giá trị ADC với một ngưỡng hiệu chuẩn trên mô hình, chia 2 trạng thái bình thường và rò gas; không đo nồng độ ppm tuyệt đối." },
     { b: "Cảnh báo từ xa chỉ hoạt động khi có Wi-Fi và Internet." },
     { b: "Quạt hút, relay trong mô hình là loại thông thường, chưa đạt chuẩn chống cháy nổ." },
   ], { x: 5.35, y: 1.2, w: 3.95, h: 3.05, fontSize: 14 });
