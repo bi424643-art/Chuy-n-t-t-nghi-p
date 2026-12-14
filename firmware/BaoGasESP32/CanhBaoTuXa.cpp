@@ -97,6 +97,11 @@ namespace {
       case LoaiSuKien::PIN_YEU:
         return "🪫 Pin dự phòng yếu (" + String(k.phanTramPin) + "%). Đã KHÓA VAN GAS để tiết kiệm pin và an toàn.\n"
                "Cảm biến vẫn giám sát. Gửi /molai khi đã có điện lại.";
+      case LoaiSuKien::DA_RESET:
+        return "🔄 Hệ thống đã được RESET: quạt tắt, cửa sổ đóng, van gas mở lại. Tiếp tục giám sát bình thường.";
+      case LoaiSuKien::TU_CHOI_RESET:
+        return "⛔ Chưa thể reset: nồng độ gas chưa về mức an toàn (" +
+               String(tenTrangThai(k.trangThai)) + ", ADC = " + String(k.adc) + "). Quạt và cửa sổ vẫn hoạt động.";
     }
     return "";
   }
@@ -121,12 +126,16 @@ namespace {
       } else if (lenh == "/molai") {
         LenhTuXa l = LenhTuXa::MO_LAI_VAN;
         xQueueSend(hangLenh, &l, 0);
+      } else if (lenh == "/reset") {
+        LenhTuXa l = LenhTuXa::RESET;
+        xQueueSend(hangLenh, &l, 0);
       } else {  // /start, /trogiup, hoac lenh la
         bot.sendMessage(tin.chat_id,
           "🤖 Bot giám sát gas nhà bếp\n"
           "/trangthai – xem nồng độ gas, van, quạt, nguồn\n"
           "/tatcoi – tạm tắt còi 2 phút\n"
           "/molai – mở lại van gas (chỉ khi đã an toàn)\n"
+          "/reset – tắt quạt, đóng cửa, mở van, chạy lại bình thường (chỉ khi đã an toàn)\n"
           "/trogiup – danh sách lệnh", "");
       }
     }

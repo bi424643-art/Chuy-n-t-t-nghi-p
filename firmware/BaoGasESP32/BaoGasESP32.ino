@@ -18,7 +18,12 @@
  *
  *  Van gas: dong khi KHOI_DONG; bi CHOT KHOA khi vao NGUY_HIEM hoac
  *  LOI_CAM_BIEN. Chi mo lai khi da AN_TOAN VA nguoi dung xac nhan
- *  (giu nut 3 s hoac gui /molai qua Telegram).
+ *  (giu nut 3 s, gui /molai, hoac bam nut RESET / gui /reset).
+ *
+ *  Nut RESET: dua he thong ve hoat dong binh thuong ngay lap tuc: tat quat
+ *  (bo giai doan thong gio bo sung), servo gap cua lai, mo lai van, bat lai
+ *  coi. Chi thuc hien khi nong do gas da ve muc AN_TOAN; neu chua an toan
+ *  thi tu choi (coi bip dai) vi quat va cua dang can de thoat khi.
  * ===========================================================================
  */
 #include "CauHinh.h"
@@ -145,6 +150,37 @@ void yeuCauMoLaiVan(uint32_t bayGio) {
   }
 }
 
+// Reset he thong ve hoat dong binh thuong (nut RESET hoac lenh /reset).
+// Chi cho phep khi nong do gas da AN_TOAN: luc con gas, quat va cua so dang
+// lam nhiem vu thoat khi, van gas mo ra luc nay la nguy hiem.
+void resetHeThong(uint32_t bayGio) {
+  if (trangThai != TrangThai::AN_TOAN) {
+    bipXacNhanDen = bayGio + 1000;   // Bip dai 1 s = tu choi
+    phatSuKien(LoaiSuKien::TU_CHOI_RESET);
+    Serial.printf("# Tu choi RESET: dang %s (ADC=%u)\n", tenTrangThai(trangThai), camBien.adcLoc());
+    return;
+  }
+  dangThongGioBoSung = false;        // Quat tat, servo gap cua lai
+  vanBiKhoa = false;                 // Van gas mo lai
+  dangTatCoi = false;
+  bipXacNhanDen = bayGio + 300;
+  phatSuKien(LoaiSuKien::DA_RESET);
+  Serial.println("# RESET: quat tat, cua dong, van mo lai");
+}
+
+// Nut RESET rieng (GPIO32): bam la reset, co chong doi
+void xuLyNutReset(uint32_t bayGio) {
+  static bool     docTruoc = HIGH, onDinh = HIGH;
+  static uint32_t tDoi = 0;
+
+  bool doc = digitalRead(PIN_NUT_RESET);
+  if (doc != docTruoc) { docTruoc = doc; tDoi = bayGio; }
+  if (bayGio - tDoi >= CHONG_DOI_NUT_MS && doc != onDinh) {
+    onDinh = doc;
+    if (onDinh == LOW) resetHeThong(bayGio);   // Vua bam xuong
+  }
+}
+
 // Nut nhan: nhan ngan = tam tat coi; giu 3 s = mo lai van gas
 void xuLyNutNhan(uint32_t bayGio) {
   static bool     docTruoc = HIGH, onDinh = HIGH, daXuLyGiu = false;
@@ -178,6 +214,8 @@ void xuLyLenhTuXa(uint32_t bayGio) {
     } else if (lenh == LenhTuXa::MO_LAI_VAN) {
       if (!vanBiKhoa) phatSuKien(LoaiSuKien::VAN_DA_MO_LAI);
       else yeuCauMoLaiVan(bayGio);
+    } else if (lenh == LenhTuXa::RESET) {
+      resetHeThong(bayGio);
     }
   }
 }
@@ -300,6 +338,7 @@ void setup() {
   chapHanh.batDau();           // Dau tien: dong van, tat quat, dong cua
   Serial.begin(115200);
   pinMode(PIN_NUT_NHAN, INPUT_PULLUP);
+  pinMode(PIN_NUT_RESET, INPUT_PULLUP);
 
   camBien.batDau();
   if (CO_MODULE_UPS) nguon.batDau();
@@ -316,6 +355,7 @@ void loop() {
   if (camBien.capNhat(bayGio)) capNhatTrangThai(bayGio);
   giamSatNguon(bayGio);
   xuLyNutNhan(bayGio);
+  xuLyNutReset(bayGio);
   xuLyLenhTuXa(bayGio);
   nhacLaiKhiNguyHiem(bayGio);
   dieuKhienDauRa(bayGio);

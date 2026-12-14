@@ -59,7 +59,9 @@ enum class LoaiSuKien : uint8_t {
   TU_CHOI_MO_VAN,       // Yeu cau mo van khi chua an toan
   MAT_DIEN_LUOI,
   CO_DIEN_LAI,
-  PIN_YEU
+  PIN_YEU,
+  DA_RESET,             // Nguoi dung reset: tat quat, dong cua, mo lai van
+  TU_CHOI_RESET         // Reset khi nong do gas chua ve muc an toan
 };
 
 struct SuKien {
@@ -72,5 +74,6 @@ struct SuKien {
 
 enum class LenhTuXa : uint8_t {
   TAT_COI,
-  MO_LAI_VAN
+  MO_LAI_VAN,
+  RESET
 };

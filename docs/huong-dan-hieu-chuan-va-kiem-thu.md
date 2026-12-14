@@ -64,5 +64,7 @@ Công thức sai số tương đối: ε = |X_đo − X_chuẩn| / X_chuẩn × 
 | Ngắt Wi-Fi rồi tạo cảnh báo | Còi, quạt, van vẫn hoạt động; có mạng lại thì nhận đủ tin | |
 | Gửi /molai khi còn gas | Bot trả lời "Chưa thể mở van" | |
 | Gửi /molai khi đã an toàn | Van mở; nhận tin xác nhận | |
+| Bấm nút RESET khi đã an toàn (quạt đang chạy thêm, van đang khóa) | Quạt tắt, cửa đóng, van mở; nhận tin "Đã RESET" | |
+| Bấm nút RESET hoặc gửi /reset khi còn gas | Còi bíp dài 1 s, không reset; bot báo "Chưa thể reset" | |
 | Người lạ nhắn bot | Bot từ chối | |
 | Rút toàn bộ nguồn | Van tự đóng (van thường đóng) | |

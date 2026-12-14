@@ -26,7 +26,7 @@ Giá là **ước tính tham khảo** theo mặt bằng các shop linh kiện đ
 | 13 | Mạch UPS mini 12V (dùng cho modem Wi-Fi) | 1 | 120.000 – 200.000 | Có sẵn hộp pin 3 × 18650 |
 | 14 | Pin 18650 2600 mAh | 3 | 60.000 – 120.000 | Nên dùng pin có thương hiệu, cùng lô |
 | 15 | Adapter 12V-2A | 1 | 40.000 – 60.000 | |
-| 16 | Nút nhấn, điện trở 47 kΩ ×2, 10 kΩ ×2 | 1 bộ | 3.000 – 5.000 | |
+| 16 | Nút nhấn ×2 (nút 1 và nút RESET), điện trở 47 kΩ ×2, 10 kΩ ×2 | 1 bộ | 4.000 – 6.000 | |
 
 **Tổng ước tính:** khoảng 660.000 – 1.130.000 VNĐ. Phần kế thừa khoảng 305.000 – 465.000 VNĐ, phần mở rộng khoảng 360.000 – 660.000 VNĐ.
 

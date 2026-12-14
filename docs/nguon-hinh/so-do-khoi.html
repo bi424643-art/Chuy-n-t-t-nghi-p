@@ -16,7 +16,7 @@ h1{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:24px;ma
 <h1>SƠ ĐỒ KHỐI HỆ THỐNG</h1>
 <div class="nhom" style="left:30px;top:80px;width:330px;height:470px"><span>KHỐI ĐẦU VÀO</span></div>
 <div class="b" id="mq" style="left:60px;top:110px;width:270px;height:110px"><b>Cảm biến MQ-2</b>Cầu chia áp 10k/20k<br>+ tụ lọc 100 nF → GPIO34</div>
-<div class="b moi" id="nut" style="left:60px;top:250px;width:270px;height:110px"><b>Nút nhấn</b>Nhấn: tắt còi 2 phút<br>Giữ 3 s: mở lại van gas</div>
+<div class="b moi" id="nut" style="left:60px;top:245px;width:270px;height:125px"><b>2 nút nhấn</b>Nút 1: tắt còi; giữ 3 s mở van<br>RESET: tắt quạt, đóng cửa,<br>mở van</div>
 <div class="b moi" id="do" style="left:60px;top:390px;width:270px;height:130px"><b>Giám sát nguồn</b>Có điện lưới? → GPIO35<br>Điện áp pin → GPIO39<br>(cầu chia 47k/10k)</div>
 
 <div class="b cpu" id="esp" style="left:520px;top:210px;width:300px;height:220px"><b style="font-size:26px">ESP32 DevKit V1</b><br><small>Lõi 1 – vòng điều khiển:<br>đọc ADC · lọc · máy trạng thái<br>(millis(), không chặn)</small><br><small>Lõi 0 – tác vụ FreeRTOS:<br>Wi-Fi · Telegram Bot</small></div>
@@ -27,7 +27,7 @@ h1{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:24px;ma
 <div class="b" id="sv" style="left:1010px;top:289px;width:430px;height:72px"><b>Servo MG90S</b>mở cửa sổ thoát khí 0° ↔ 90°</div>
 <div class="b" id="qh" style="left:1010px;top:381px;width:430px;height:72px"><b>Mạch cầu H L298N + quạt hút 12V</b>PWM: 67% (cảnh báo) · 100% (nguy hiểm)</div>
 <div class="b moi" id="van" style="left:1010px;top:473px;width:430px;height:90px"><b>Relay + van gas 12V thường đóng</b>mất điện / nguy hiểm → tự khóa gas</div>
-<div class="b moi" id="dt" style="left:1010px;top:600px;width:430px;height:80px"><b>Điện thoại chủ nhà (Telegram)</b>nhận cảnh báo · /trangthai · /tatcoi · /molai</div>
+<div class="b moi" id="dt" style="left:1010px;top:600px;width:430px;height:80px"><b>Điện thoại chủ nhà (Telegram)</b>nhận cảnh báo · /trangthai · /tatcoi · /molai · /reset</div>
 <div class="b moi" id="tg" style="left:560px;top:600px;width:220px;height:80px"><b>Router Wi-Fi</b>→ api.telegram.org</div>
 
 <div class="nhom" style="left:30px;top:600px;width:470px;height:230px;border-color:#E8590C"><span style="color:#E8590C">KHỐI NGUỒN DỰ PHÒNG (UPS)</span></div>

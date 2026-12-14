@@ -21,7 +21,8 @@ h1{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:24px;ma
  <div class="pin t" id="p34" style="top:40px"><i></i>GPIO34 (ADC1)</div>
  <div class="pin t" id="p35" style="top:200px"><i></i>GPIO35 (ADC1)</div>
  <div class="pin t" id="p39" style="top:260px"><i></i>GPIO39 / VN</div>
- <div class="pin t" id="p4"  style="top:420px"><i></i>GPIO4</div>
+ <div class="pin t" id="p4"  style="top:440px"><i></i>GPIO4</div>
+ <div class="pin t" id="p32" style="top:490px"><i></i>GPIO32</div>
  <div class="pin t" id="pvin" style="top:560px"><i></i>VIN (5V)</div>
  <div class="pin t" id="pgnd" style="top:620px"><i></i>GND</div>
  <div class="pin p" id="p18" style="top:40px">GPIO18<i></i></div>
@@ -39,8 +40,8 @@ h1{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:24px;ma
 AO → R1 10 kΩ → <u>nút chia</u> → GPIO34<br>nút chia → R2 20 kΩ → GND (V<sub>GPIO</sub> = ⅔·V<sub>AO</sub> ≤ 3,3 V)<br>nút chia → C 100 nF → GND (lọc nhiễu cao tần)</div>
 <div class="m moi" id="ups" style="left:30px;top:290px;width:430px;height:130px"><b>Giám sát nguồn (mở rộng)</b>
 12V adapter → 47 kΩ → GPIO35, 10 kΩ xuống GND<br>(+) pin 3S → 47 kΩ → GPIO39, 10 kΩ xuống GND<br><span class="chan">12,6 V × 10/57 = 2,21 V &lt; 3,3 V</span></div>
-<div class="m moi" id="nut" style="left:30px;top:480px;width:430px;height:90px"><b>Nút nhấn (mở rộng)</b>
-1 chân → GPIO4, chân còn lại → GND<br>dùng điện trở kéo lên nội (INPUT_PULLUP)</div>
+<div class="m moi" id="nut" style="left:30px;top:450px;width:430px;height:120px"><b>2 nút nhấn (mở rộng)</b>
+Nút 1 → GPIO4: nhấn tắt còi, giữ 3 s mở van<br>Nút RESET → GPIO32: tắt quạt, đóng cửa, mở van<br>Chân còn lại → GND · điện trở kéo lên nội (INPUT_PULLUP)</div>
 <div class="m" id="nguon" style="left:30px;top:640px;width:430px;height:130px"><b>Nguồn 5V từ LM2596</b>
 5V → VIN ESP32, VCC MQ-2, servo, còi, relay<br>GND chung cho TẤT CẢ các khối<br>Tụ 470 µF + 100 nF sát chân nguồn servo/L298N</div>
 
@@ -63,7 +64,7 @@ const W='#1F2A37',O='#E8590C';
 veMuiTen([
  ['mq','p34',{fden:.5,ftu:.5,mx:560}],
  ['ups','p35',{ftu:.35,mx:540,mau:O}],['ups','p39',{ftu:.65,mx:580,mau:O}],
- ['nut','p4',{mau:O,mx:560}],
+ ['nut','p4',{mau:O,ftu:.35,mx:560}],['nut','p32',{mau:O,ftu:.62,mx:540}],
  ['nguon','pvin',{ftu:.35,mx:560,mau:'#C92A2A'}],['nguon','pgnd',{ftu:.6,mx:540}],
  ['p18','led',{tu:'r',den:'l',fden:.4,mx:1040}],['p19','led',{fden:.62,mx:1060}],['p21','led',{fden:.84,mx:1080}],
  ['p23','coi',{fden:.4,mx:1060}],['p13','sv',{fden:.6,mx:1060}],

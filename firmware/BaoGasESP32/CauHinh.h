@@ -28,6 +28,7 @@ constexpr uint8_t PIN_RELAY_VAN = 16;     // Relay cap dien cho van dien tu gas 
 constexpr bool    RELAY_KICH_MUC_THAP = true; // Module relay opto pho bien: IN = LOW thi relay hut
 
 constexpr uint8_t PIN_NUT_NHAN = 4;       // Nut nhan xuong GND (dung dien tro keo len noi)
+constexpr uint8_t PIN_NUT_RESET = 32;     // Nut RESET he thong xuong GND: tat quat, dong cua, mo lai van
 
 // ======================= DOC CAM BIEN & LOC NHIEU =======================
 constexpr uint32_t CHU_KY_DOC_MS  = 100;  // Lay mau MQ-2 moi 100 ms

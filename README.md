@@ -56,6 +56,7 @@ slide/                        Slide thuyết trình (.pptx) + script tạo slide
 | `/trangthai` | Xem ADC, mức an toàn, van, quạt, cửa, nguồn và pin |
 | `/tatcoi` | Tạm tắt còi 2 phút (đèn và quạt vẫn chạy) |
 | `/molai` | Mở lại van gas: chỉ được phép khi hệ thống đã **AN TOÀN** |
+| `/reset` | Giống nút RESET: tắt quạt, đóng cửa, mở van, chạy lại bình thường (chỉ khi đã **AN TOÀN**) |
 | `/trogiup` | Danh sách lệnh |
 
 Bot chỉ nhận lệnh từ đúng chat id đã cấu hình.
@@ -72,7 +73,9 @@ Bot chỉ nhận lệnh từ đúng chat id đã cấu hình.
 
 \* Vừa thoát sự cố thì cửa còn mở và quạt chạy thêm 60 s.
 
-Van đã khóa sẽ **chỉ mở lại khi đã an toàn VÀ người dùng xác nhận**: giữ nút 3 s hoặc gửi `/molai`. Nhấn nút ngắn = tạm tắt còi.
+Van đã khóa sẽ **chỉ mở lại khi đã an toàn VÀ người dùng xác nhận**: giữ nút 3 s, gửi `/molai`, hoặc bấm nút RESET / gửi `/reset`. Nhấn nút ngắn = tạm tắt còi.
+
+**Nút RESET (GPIO32):** bấm một lần để đưa hệ thống về hoạt động bình thường ngay: quạt tắt (bỏ 60 s thông gió bổ sung), servo gập cửa về 0°, van gas mở lại, còi bật lại, gửi tin "Đã RESET" qua Telegram. Nút chỉ có tác dụng khi nồng độ gas đã về mức **AN TOÀN**. Nếu đang CẢNH BÁO, NGUY HIỂM hoặc LỖI CẢM BIẾN, hệ thống từ chối (còi bíp dài 1 s, Telegram báo lý do), vì lúc đó quạt và cửa sổ đang cần để thoát khí, mở van là nguy hiểm.
 
 Xem thêm sơ đồ trạng thái tại `docs/hinh/so-do-trang-thai.png` và lưu đồ tại `docs/hinh/luu-do-tong-quat.png`.
 

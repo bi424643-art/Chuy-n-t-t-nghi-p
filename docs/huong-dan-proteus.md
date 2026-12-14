@@ -23,7 +23,7 @@
 | Quạt | L298, MOTOR-DC, CAP-ELEC 470 µF, CAP 100 nF, 1N4007 ×4 | Quạt hút 12V |
 | **Van gas (mở rộng)** | RELAY (5V), INDUCTOR hoặc LAMP 12V, 1N4007, NPN + RES 1 kΩ | Relay qua transistor nếu không dùng module relay |
 | **Giám sát nguồn (mở rộng)** | BATTERY 12V, SW-SPST, RES 47 kΩ ×2, RES 10 kΩ ×2 | Cầu chia vào GPIO35 / GPIO39 |
-| **Nút nhấn (mở rộng)** | BUTTON | GPIO4 xuống GND |
+| **Nút nhấn (mở rộng)** | BUTTON ×2 | Nút 1: GPIO4 xuống GND; nút RESET: GPIO32 xuống GND |
 | Nguồn | DC voltage source 5V và 12V, GROUND | |
 
 ## Bảng nối dây (vẽ theo đúng bảng này)
@@ -39,7 +39,8 @@
 | GPIO14 | ENA của L298 |
 | GPIO27 / GPIO26 | IN1 / IN2 của L298 |
 | GPIO16 | IN relay (hoặc qua 1 kΩ đến B của transistor kéo relay) |
-| GPIO4 | Nút nhấn, đầu còn lại xuống GND |
+| GPIO4 | Nút 1 (tắt còi / giữ 3 s mở van), đầu còn lại xuống GND |
+| GPIO32 | Nút RESET, đầu còn lại xuống GND |
 | VIN, GND | 5V và GND chung |
 
 Xem hình `hinh/so-do-noi-day.png` và các hình `hinh/nguyen-ly-*.png` để vẽ đúng từng khối.
@@ -60,6 +61,8 @@ Xem hình `hinh/so-do-noi-day.png` và các hình `hinh/nguyen-ly-*.png` để v
 | 3 | Vặn biến trở để ADC > 1500 | LED vàng, còi bíp, servo quay 90°, quạt chạy |
 | 4 | Vặn tiếp để ADC > 2500 | LED đỏ, còi hú, quạt nhanh, **van đóng** |
 | 5 | Vặn về mức thấp | LED xanh, đèn đỏ lóe nhắc van đang khóa, quạt chạy thêm 60 s |
-| 6 | Giữ nút nhấn 3 s | Van mở lại |
+| 6 | Giữ nút 1 trong 3 s | Van mở lại |
+| 6b | Làm lại bước 3–5, trong lúc quạt còn chạy thêm thì bấm nút RESET | Quạt tắt ngay, servo về 0°, van mở |
+| 6c | Bấm nút RESET khi ADC còn > 1500 | Không reset; còi bíp dài 1 s |
 | 7 | Rút dây vào GPIO34 (ADC ≈ 0) | Sau 3 s: LỖI CẢM BIẾN, vàng/đỏ nháy luân phiên, van khóa |
 | 8 | Ngắt công tắc nguồn 12V adapter | Serial Monitor: `dien_luoi = 0` |
