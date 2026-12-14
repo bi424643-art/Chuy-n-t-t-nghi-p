@@ -208,25 +208,6 @@ async function suaDoanVan(file) {
   ], { x: 0.5, y: 1.0, w: 9.0, h: 4.15, fontSize: 13 });
   s.addNotes("Mục tiêu thứ nhất, thứ hai và thứ sáu kế thừa mô hình tham khảo; mục tiêu thứ ba, tư, năm là phần mở rộng.");
 
-  // =================================================================== 4. DOI TUONG, PHAM VI, PHUONG PHAP
-  s = noiDung("Đối tượng, phạm vi và phương pháp nghiên cứu", "Mở đầu");
-  vb(s, [
-    { h: "Đối tượng nghiên cứu" },
-    { p: "Cảm biến khí MQ-2; vi điều khiển ESP32 DevKit V1; các cơ cấu chấp hành gồm servo MG90S, quạt DC 12V qua mạch cầu H L298N, van điện từ 12V thường đóng qua relay; mạch UPS 12V dùng pin Li-ion 18650; giao thức Telegram Bot API." },
-    { h: "Phạm vi nghiên cứu" },
-    { b: "Mô hình thu nhỏ khu vực bếp gia đình dùng gas LPG, có mạng Wi-Fi." },
-    { b: "Hệ thống phân mức theo giá trị ADC đã hiệu chuẩn trên mô hình, không đo nồng độ ppm tuyệt đối." },
-    { b: "Quạt hút, relay trong mô hình là loại thông thường, chưa đạt chuẩn chống cháy nổ." },
-  ], { x: 0.5, y: 1.0, w: 4.4, h: 4.1, fontSize: 13 });
-  vb(s, [
-    { h: "Phương pháp nghiên cứu" },
-    { b: ["Nghiên cứu tài liệu:", " datasheet MQ-2, ESP32, L298N, servo MG90S; tài liệu Telegram Bot API; mô hình của đề tài tham khảo."] },
-    { b: ["Mô phỏng:", " vẽ và kiểm tra mạch nguyên lý, kịch bản hoạt động trên phần mềm Proteus."] },
-    { b: ["Lập trình:", " viết chương trình cho ESP32 bằng Arduino framework trên PlatformIO, chia thành các module cảm biến, chấp hành, nguồn, cảnh báo từ xa."] },
-    { b: ["Thực nghiệm:", " thi công mô hình, hiệu chuẩn ngưỡng bằng gas thật, ghi dữ liệu CSV qua cổng Serial để vẽ đồ thị và tính sai số."] },
-  ], { x: 5.1, y: 1.0, w: 4.4, h: 4.1, fontSize: 13 });
-  s.addNotes("Nêu rõ giới hạn của mô hình để hội đồng nắm phạm vi: không đo ppm, cần Wi-Fi cho phần báo từ xa, linh kiện chấp hành chưa đạt chuẩn chống cháy nổ.");
-
   // =================================================================== 5. KHAO SAT
   s = noiDung("Khảo sát sản phẩm và giải pháp liên quan", "Mở đầu");
   const ks = (t, sub) => ({ text: [{ text: t, options: { bold: true, breakLine: true } }, { text: sub, options: { fontSize: 10.5, color: H.accent6 } }] });
@@ -284,21 +265,6 @@ async function suaDoanVan(file) {
   ], { x: 5.8, y: 1.0, w: 3.7, h: 4.15, fontSize: 13 });
   s.addNotes("Hai điểm quan trọng cho thiết kế: chỉ dùng ADC1 vì có Wi-Fi, và mọi tín hiệu analog phải hạ về dưới 3,3 V.");
 
-  // =================================================================== 8. CO SO LY THUYET - CHAP HANH
-  s = noiDung("Cơ sở lý thuyết: cơ cấu chấp hành và cảnh báo", "Cơ sở lý thuyết");
-  const ch = [
-    ["Servo MG90S (mở cửa sổ)", "Động cơ servo bánh răng kim loại, điều khiển bằng xung PWM chu kỳ 20 ms (50 Hz). Độ rộng xung 0,5–2,4 ms tương ứng góc 0–180°. Đề tài dùng 2 vị trí: 0° (cửa đóng) và 90° (cửa mở). Mô-men xoắn khoảng 1,8 kg·cm ở 4,8 V."],
-    ["Mạch cầu H L298N (quạt hút)", "IC cầu H kép, mỗi kênh chịu dòng tới 2 A. Hai chân IN1, IN2 quyết định chiều quay; chân ENA nhận PWM để thay đổi điện áp trung bình cấp cho quạt, U_tb = D × U_nguồn. L298N dùng transistor lưỡng cực, đóng cắt chậm và sụt áp khoảng 2 V, nên đề tài chọn tần số PWM 1 kHz."],
-    ["Quạt hút DC 12V", "Tốc độ quạt tăng theo điện áp trung bình. Khi rò gas, quạt chạy 100% (duty 255/255) để hút khí ra nhanh nhất và giữ mức này đến khi người dùng bấm RESET. Lúc bình thường quạt tắt để không gây ồn và tiết kiệm điện."],
-    ["Còi chủ động 5V và LED", "Còi chủ động có mạch dao động bên trong, chỉ cần cấp nguồn là kêu. Dòng còi khoảng 30 mA, lớn hơn mức nên lấy từ GPIO, nên đóng cắt qua transistor S8050. LED xanh, đỏ mắc nối tiếp điện trở 220 Ω, dòng khoảng 6 mA."],
-  ];
-  ch.forEach(([t, d], i) => {
-    const x = 0.5 + (i % 2) * 4.6, y = 1.0 + Math.floor(i / 2) * 2.08;
-    the(s, x, y, 4.4, 1.95, { ten: "the-chap-hanh-" + i });
-    vb(s, [{ h: t }, { p: d }], { x: x + 0.15, y: y + 0.1, w: 4.1, h: 1.8, fontSize: 12.5 });
-  });
-  s.addNotes("Các linh kiện này kế thừa từ mô hình tham khảo. Điểm mới là quạt chạy 2 tốc độ bằng PWM và có giai đoạn thông gió bổ sung.");
-
   // =================================================================== 9. CO SO LY THUYET - VAN DIEN TU
   s = noiDung("Cơ sở lý thuyết: van điện từ 12V thường đóng", "Cơ sở lý thuyết");
   vb(s, [
@@ -343,27 +309,6 @@ async function suaDoanVan(file) {
     ["SMS (module SIM)", "Không cần Wi-Fi", "Thêm module SIM800L, tốn phí mỗi tin nhắn"],
   ], { cam: [1], dam0: true, bang: { x: 5.25, y: 1.38, w: 4.25, colW: [1.2, 1.75, 1.3], rowH: [0.32, 0.8, 0.6, 0.6, 0.6], fontSize: 11 } });
   s.addNotes("Giải thích vì sao chọn Telegram: miễn phí, không phải viết ứng dụng điện thoại, có thông báo đẩy. Nhược điểm chung của các phương án qua Internet là phụ thuộc mạng, nên mọi xử lý an toàn vẫn chạy tại chỗ.");
-
-  // =================================================================== 11. CO SO LY THUYET - UPS
-  s = noiDung("Cơ sở lý thuyết: nguồn dự phòng UPS", "Cơ sở lý thuyết");
-  vb(s, [
-    { h: "Mạch UPS mini 12V" },
-    { p: "Là loại mạch nguồn dùng cho modem Wi-Fi, gồm khối sạc pin và khối chuyển mạch. Khi có điện lưới, adapter 12V vừa cấp cho tải vừa sạc pin. Khi mất điện, tải được chuyển sang pin mà không bị ngắt, ESP32 không bị khởi động lại." },
-    { h: "Khối pin Li-ion 18650 ghép 3S" },
-    { b: "3 cell nối tiếp: điện áp 9,6 V khi cạn, 12,6 V khi đầy, danh định 11,1 V." },
-    { b: "Dung lượng 2600 mAh mỗi cell, năng lượng khoảng 29 Wh; tính dùng được 85% là khoảng 24 Wh." },
-    { b: "Cần mạch bảo vệ (BMS) chống sạc quá, xả quá và ngắn mạch; nên dùng pin cùng loại, cùng lô." },
-  ], { x: 0.5, y: 1.0, w: 4.5, h: 4.15, fontSize: 12.5 });
-  vb(s, [
-    { h: "Giám sát nguồn bằng ESP32" },
-    { b: "Điện áp adapter và điện áp pin được đưa qua cầu chia 47 kΩ/10 kΩ (hệ số 5,7) vào GPIO35 và GPIO39. Ví dụ 12,6 V chia còn 2,21 V, nằm trong dải đo của ADC." },
-    { b: "Đọc bằng hàm analogReadMilliVolts() (đã hiệu chuẩn theo eFuse), lấy trung bình 8 mẫu, đo mỗi 1 s." },
-    { b: "Điện áp adapter lớn hơn 9 V thì coi là có điện lưới." },
-    { b: "Phần trăm pin tính gần đúng tuyến tính theo điện áp từ 9,6 V (0%) đến 12,6 V (100%)." },
-    { h: "Ứng dụng trong đề tài" },
-    { p: "Mất điện lưới: báo Telegram, hệ thống tiếp tục giám sát. Pin còn ≤ 20%: báo pin yếu và tự khóa van. Có điện lại: báo Telegram." },
-  ], { x: 5.25, y: 1.0, w: 4.25, h: 4.15, fontSize: 12.5 });
-  s.addNotes("Phần trăm pin tính theo điện áp chỉ là gần đúng vì đường xả của pin Li-ion không tuyến tính; đủ dùng cho mục đích cảnh báo pin yếu.");
 
   // =================================================================== 12. SO DO KHOI
   pres.addSection({ title: "Thiết kế hệ thống" });
@@ -576,31 +521,6 @@ async function suaDoanVan(file) {
      { x: 5.07, y: 4.2, w: 4.35, h: 0.9, fontSize: 11.5, valign: "middle" });
   s.addNotes("Nút RESET là thao tác duy nhất của người dùng tại chỗ. Bấm một lần là đèn xanh, quạt tắt, cửa đóng, van mở. Điều kiện an toàn được giữ: hệ thống chỉ reset khi nồng độ đã dưới ngưỡng trừ vùng trễ và cảm biến không lỗi.");
 
-  // =================================================================== 22. KIEN TRUC 2 LOI
-  s = noiDung("Kiến trúc phần mềm: phân chia tác vụ trên 2 lõi ESP32", "Thuật toán điều khiển");
-  const loi = (x, tieu, mau, ds, ten) => {
-    the(s, x, 1.0, 3.6, 2.85, { ten, vien: mau, nen: "FFFFFF" });
-    s.addShape(pres.shapes.RECTANGLE, { x: x + 0.12, y: 1.1, w: 3.36, h: 0.38, fill: { color: mau }, line: { type: "none" } });
-    chu(s, tieu, { x: x + 0.12, y: 1.1, w: 3.36, h: 0.38, fontSize: 13, bold: true, color: C.background1, align: "center", valign: "middle" });
-    vb(s, ds.map((t) => ({ b: t })), { x: x + 0.15, y: 1.58, w: 3.3, h: 2.22, fontSize: 12 });
-  };
-  loi(0.5, "LÕI 1 · loop() · điều khiển tại chỗ", H.dk1, ["Đọc ADC mỗi 100 ms, lọc trung bình 10 mẫu", "Xác định trạng thái; điều khiển LED, còi, servo, quạt, relay van", "Đọc nút RESET; đo điện lưới và pin mỗi 1 s", "Ghi log CSV qua Serial mỗi 1 s", "Không có lệnh nào phải chờ mạng"], "loi-1");
-  loi(5.9, "LÕI 0 · tác vụ FreeRTOS · Telegram", H.accent5, ["Kết nối Wi-Fi, thử lại mỗi 15 s khi mất mạng", "Lấy sự kiện từ hàng đợi (tối đa 12), gửi sendMessage", "Gọi getUpdates mỗi 2 s, kiểm tra chat_id", "Chuyển lệnh /tatcoi, /reset sang lõi 1", "Đang RÒ GAS: nhắc lại cảnh báo mỗi 60 s"], "loi-0");
-  const hd2 = [["Hàng đợi sự kiện →", 1.3], ["← Hàng đợi lệnh", 2.05], ["Ảnh chụp trạng thái →", 2.8]];
-  hd2.forEach(([t, y]) => {
-    chu(s, t, { x: 4.12, y, w: 1.76, h: 0.3, fontSize: 11.5, bold: true, align: "center", color: C.accent1 });
-    muiTen(s, t.startsWith("←") ? 5.88 : 4.12, y + 0.38, t.startsWith("←") ? 4.12 : 5.88, y + 0.38, H.accent1);
-  });
-  chu(s, "Lệnh Telegram", { x: 0.5, y: 4.0, w: 2.0, h: 0.28, fontSize: 13.5, bold: true, color: H.accent1 });
-  const lenh = [["/trangthai", "Trạng thái, ADC, van, quạt, cửa, nguồn, pin"], ["/tatcoi", "Tắt còi khi đang báo rò gas"], ["/reset", "Về bình thường khi gas đã dưới ngưỡng"]];
-  lenh.forEach(([a, b], i) => {
-    const x = 0.5 + i * 3.05;
-    the(s, x, 4.32, 2.85, 0.8, { ten: "lenh-" + i });
-    chu(s, a, { x: x + 0.12, y: 4.37, w: 2.6, h: 0.28, fontSize: 13, bold: true, color: C.accent5, fontFace: "Courier New" });
-    chu(s, b, { x: x + 0.12, y: 4.66, w: 2.6, h: 0.42, fontSize: 11.5, color: C.accent6 });
-  });
-  s.addNotes("Mỗi lần gọi Telegram mất 1–3 giây. Nếu gọi trong loop() thì việc đọc cảm biến bị trễ theo. Tách sang lõi 0 và trao đổi qua hàng đợi FreeRTOS giúp vòng điều khiển luôn chạy đều 100 ms, kể cả khi mất mạng. Ảnh chụp trạng thái được bảo vệ bằng khóa portMUX khi đọc, ghi.");
-
   // =================================================================== 24. NHIEU
   pres.addSection({ title: "Phân tích và tối ưu" });
   s = noiDung("Phân tích nhiễu nguồn và nhiễu tín hiệu", "Phân tích và tối ưu");
@@ -663,66 +583,6 @@ async function suaDoanVan(file) {
     { p: "30 s đầu không đánh giá mức gas vì MQ-2 còn nguội cho giá trị cao giả." },
   ], { x: 6.15, y: 1.0, w: 3.35, h: 4.15, fontSize: 12.5 });
   s.addNotes("Hiện tượng còi bật tắt liên tục khi nồng độ dao động quanh ngưỡng gây khó chịu và làm người dùng mất tin tưởng vào hệ thống; vùng trễ giải quyết vấn đề này.");
-
-  // =================================================================== 28. DO TRE
-  s = noiDung("Độ trễ hệ thống và cơ chế định thời", "Phân tích và tối ưu");
-  chu(s, "Các thành phần tạo độ trễ", { x: 0.5, y: 1.0, w: 4.3, h: 0.3, fontSize: 13.5, bold: true, color: C.accent1 });
-  bang(s, [
-    ["Giai đoạn", "Độ trễ"],
-    ["Cảm biến phản ứng (T90)", "Vài giây, tùy vị trí đặt và luồng gió"],
-    ["Lấy mẫu và lọc", "100 ms × 10 mẫu, trễ trung bình ≈ 0,5 s"],
-    ["Xử lý và xuất tín hiệu", "Dưới 1 ms; relay đóng cắt vài chục ms"],
-    ["Servo mở cửa", "Khoảng 0,3 s cho góc 90°"],
-    ["Báo Telegram", "Chờ tới 2 s và 1–3 s truyền HTTPS"],
-  ], { dam0: true, vang: true, bang: { x: 0.5, y: 1.38, w: 4.3, colW: [1.9, 2.4], rowH: [0.34, 0.5, 0.5, 0.5, 0.5, 0.5], fontSize: 12 } });
-  chu(s, "So sánh delay() và millis()", { x: 5.2, y: 1.0, w: 4.3, h: 0.3, fontSize: 13.5, bold: true, color: C.accent1 });
-  const truc = (y, nhan, khoi) => {
-    chu(s, nhan, { x: 5.2, y, w: 4.3, h: 0.3, fontSize: 12, bold: true });
-    doan(s, 5.2, y + 0.9, 9.5, y + 0.9, H.accent6);
-    khoi.forEach(([x, w, mau, t]) => {
-      s.addShape(pres.shapes.RECTANGLE, { x, y: y + 0.38, w, h: 0.48, fill: { color: mau }, line: { type: "none" } });
-      if (t) chu(s, t, { x, y: y + 0.38, w, h: 0.48, fontSize: 11, color: C.background1, align: "center", valign: "middle", bold: true });
-    });
-  };
-  truc(1.38, "delay(): CPU đứng chờ, bỏ lỡ tín hiệu gas trong lúc chờ", [[5.2, 1.9, H.accent4, "delay 5000 ms"], [7.3, 1.9, H.accent4, "delay 5000 ms"]]);
-  truc(2.48, "millis(): mỗi tác vụ tự kiểm tra Δt ≥ T", Array.from({ length: 15 }, (_, i) => [5.2 + i * 0.29, 0.07, H.dk1, ""]));
-  vb(s, [
-    { p: "Mỗi tác vụ lưu một mốc thời gian; khi millis() − mốc ≥ chu kỳ thì thực hiện và cập nhật mốc. Nhờ vậy đọc ADC (100 ms), nháy LED, phát còi, đo nguồn (1 s), ghi log (1 s) chạy xen kẽ, không tác vụ nào chặn tác vụ khác. Phần Telegram nằm ở lõi 0 nên không cộng thêm trễ cho phản ứng tại chỗ." },
-  ], { x: 5.2, y: 3.55, w: 4.3, h: 1.6, fontSize: 12 });
-  s.addNotes("Từ lúc ADC vượt 2000 đến khi relay nhả, độ trễ chủ yếu do bộ lọc (khoảng 0,5 s). Thời gian thực tế cần đo và điền vào bảng kết quả.");
-
-  // =================================================================== 29. XU LY LOI
-  s = noiDung("Xử lý lỗi và tình huống bất thường", "Phân tích và tối ưu");
-  bang(s, [
-    ["Tình huống", "Cách phát hiện", "Phản ứng của hệ thống"],
-    ["Đứt dây AO, mất nguồn 5 V cảm biến", "ADC < 50 liên tục 3 s", "Báo RÒ GAS (ghi rõ lỗi cảm biến): đóng van, mở cửa, quạt 100%, báo Telegram"],
-    ["Chập AO lên nguồn, hở điện trở chia áp", "ADC > 4090 liên tục 3 s", "Như trên; RESET bị từ chối đến khi cảm biến hết lỗi"],
-    ["Mất điện lưới", "Điện áp adapter < 9 V (GPIO35)", "Chạy bằng pin, báo mất điện; có điện lại thì báo"],
-    ["Pin dự phòng yếu", "Pin ≤ 20% khi không có điện lưới", "Báo Telegram; pin cạn thì van tự đóng"],
-    ["Mất Wi-Fi hoặc Internet", "WiFi.status() khác WL_CONNECTED", "Xử lý tại chỗ bình thường; giữ tối đa 12 sự kiện, gửi lại khi có mạng"],
-    ["Người lạ nhắn tin cho bot", "chat_id không đúng", "Từ chối, không thực hiện lệnh"],
-    ["ESP32 khởi động lại", "Hàm setup() chạy lại", "Đóng van trước tiên, chờ làm nóng 30 s rồi mới đánh giá"],
-    ["Mất điện hoàn toàn", "Không cần phát hiện", "Van thường đóng tự khóa gas bằng lò xo (fail-safe)"],
-  ], { vang: true, cam: [3, 4, 5, 6, 8], bang: { colW: [2.65, 2.45, 3.9], rowH: 0.43, fontSize: 12 } });
-  s.addNotes("Nguyên tắc chung: khi hệ thống không chắc chắn về nồng độ gas thì ưu tiên trạng thái an toàn là khóa van và thông gió. Hàng nền cam là các tình huống phát sinh từ phần mở rộng.");
-
-  // =================================================================== 30. KET QUA
-  pres.addSection({ title: "Kết quả" });
-  s = noiDung("Kết quả mô phỏng và kiểm nghiệm thực tế", "Kết quả");
-  bang(s, [
-    ["Hạng mục kiểm thử", "Chuẩn / thiết kế", "Đo được", "Sai số ε", "Đánh giá"],
-    ["Mức nền trong không khí sạch", "–", "", "", ""],
-    ["Ngưỡng rò gas", "ADC 2000", "", "", ""],
-    ["Mức cho phép RESET", "ADC 1880", "", "", ""],
-    ["Thời gian phát hiện lỗi cảm biến", "3 s", "", "", ""],
-    ["Từ lúc vượt 2000 đến khi van đóng", "< 1 s", "", "", ""],
-    ["Từ lúc đổi trạng thái đến khi nhận Telegram", "< 5 s", "", "", ""],
-    ["Chuyển sang pin khi rút adapter", "Không gián đoạn", "", "", ""],
-    ["Thời gian chạy pin, van đóng", "≈ 11 giờ (tính toán)", "", "", ""],
-  ], { bang: { colW: [3.4, 1.8, 1.25, 1.15, 1.4], rowH: 0.4, fontSize: 12 } });
-  chu(s, "Điền số liệu đo trên mô hình thật. Sai số tương đối: ε = |X_đo − X_chuẩn| / X_chuẩn × 100%. Quy trình đo: xem tài liệu hiệu chuẩn và kiểm thử.",
-     { x: 0.5, y: 4.75, w: 9.0, h: 0.4, fontSize: 11, color: C.accent6, italic: true });
-  s.addNotes("Bảng để trống để điền số liệu đo thật trên mô hình. Không dùng số liệu của đề tài tham khảo.");
 
   // =================================================================== 31. HUONG PHAT TRIEN
   pres.addSection({ title: "Kết luận" });
