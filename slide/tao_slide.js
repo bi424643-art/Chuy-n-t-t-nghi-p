@@ -240,7 +240,7 @@ function doan(slide, x1, y1, x2, y2, mau = H.dk1) {
     chu(s, mr[i][1], { x: x + 0.2, y: 1.98, w: 2.5, h: 0.6, fontSize: 15, bold: true });
     chu(s, dong(mr[i][2]), { x: x + 0.2, y: 2.6, w: 2.5, h: 2.3, fontSize: 14 });
   }
-  s.addNotes("Ba thành phần mới. Nhấn mạnh việc chọn van THƯỜNG ĐÓNG: hệ thống mất điện hoàn toàn thì gas cũng tự bị khóa. Mô hình dùng van điện từ nước 12V thường đóng (cùng nguyên lý) để minh họa; khi lắp vào bếp thật phải thay bằng van chuyên dụng cho gas, vì van nước loại có màng cần chênh áp tối thiểu khoảng 0,2 bar trong khi gas sau van giảm áp chỉ khoảng 0,03 bar, và gioăng EPDM không chịu được LPG.");
+  s.addNotes("Ba thành phần mới. Nhấn mạnh việc chọn van THƯỜNG ĐÓNG: hệ thống mất điện hoàn toàn thì gas cũng tự bị khóa.");
 
   // =================================================================== 7. SO DO KHOI
   pres.addSection({ title: "Thiết kế hệ thống" });
@@ -288,9 +288,9 @@ function doan(slide, x1, y1, x2, y2, mau = H.dk1) {
   chu(s, "ENA nhận PWM 1 kHz: 67% khi cảnh báo, 100% khi nguy hiểm. Tụ 470 µF chống sụt áp lúc quạt khởi động. Servo MG90S nối GPIO13.",
      { x: 0.5, y: 4.2, w: 4.4, h: 0.85, fontSize: 14, color: C.accent6 });
   chu(s, [{ text: "Mở rộng: ", options: { bold: true, color: H.accent1 } },
-          { text: "relay hút (GPIO16) thì van mở; relay nhả hoặc mất điện thì van đóng. Mô hình dùng van nước 12V NC." }],
+          { text: "relay hút (GPIO16) thì van mở; relay nhả hoặc mất điện thì van đóng. Van điện từ 12V thường đóng." }],
      { x: 5.1, y: 4.2, w: 4.4, h: 0.85, fontSize: 14, color: C.accent6 });
-  s.addNotes("Van dùng tiếp điểm NO của relay: bình thường relay hút giữ van mở. Bất kỳ sự cố nào làm relay nhả đều dẫn đến khóa gas. Diode 1N4007 mắc song song cuộn van để dập xung ngược. Trong mô hình, van là van điện từ nước 12V thường đóng, chỉ để minh họa việc đóng ngắt; gas thử được xịt trực tiếp vào cảm biến, không đi qua van.");
+  s.addNotes("Van dùng tiếp điểm NO của relay: bình thường relay hút giữ van mở. Bất kỳ sự cố nào làm relay nhả đều dẫn đến khóa gas. Diode 1N4007 mắc song song cuộn van để dập xung ngược.");
 
   // =================================================================== 11. NGUON DU PHONG
   s = noiDung("Khối nguồn dự phòng (UPS)", "Thiết kế hệ thống");

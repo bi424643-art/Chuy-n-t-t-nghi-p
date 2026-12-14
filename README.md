@@ -8,8 +8,6 @@
 | 🔒 **Van điện từ khóa gas (thường đóng)** | Cắt tận gốc nguồn gas khi nguy hiểm, khi cảm biến hỏng hoặc khi mất điện hoàn toàn |
 | 🔋 **Nguồn dự phòng UPS 3 × 18650** | Hệ thống vẫn chạy khi mất điện lưới; báo mất điện và pin yếu, tự khóa van trước khi pin cạn |
 
-> Mô hình dùng **van điện từ nước 12V thường đóng** để minh họa việc đóng/ngắt (cùng nguyên lý, không phải sửa code). Khi lắp vào bếp thật phải dùng van chuyên dụng cho gas, xem `docs/danh-sach-linh-kien.md`.
-
 Ngoài ra còn cải tiến phần mềm: vùng trễ (hysteresis) chống nhảy trạng thái; tự nâng lên NGUY HIỂM khi cảnh báo kéo dài 45 s; quạt PWM 2 mức tốc độ; thông gió bổ sung 60 s; tách Wi-Fi/Telegram sang lõi 0 của ESP32 để mất mạng không ảnh hưởng xử lý tại chỗ.
 
 ## Cấu trúc thư mục

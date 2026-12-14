@@ -30,7 +30,7 @@ ms,adc_tho,adc_loc,trang_thai,van_mo,quat,goc_cua,dien_luoi,ap_pin,wifi
 > - Làm ở nơi thoáng, không có lửa trần. Không xịt trong hộp kín.
 > - Bình gas mini luôn **đứng thẳng**, nhấn béc ngắn 0,5–1 giây, giữ cách cảm biến 15–20 cm và xịt lướt qua. Mỗi lần thử tối đa 1–2 hơi, hơi sau cách hơi trước vài giây.
 > - **Không xịt vào quạt, relay, L298N** (động cơ chổi than và tiếp điểm relay có tia lửa nhỏ). Đặt MQ-2 cách cụm này ít nhất 15–20 cm.
-> - **Không nối bình gas vào van** của mô hình: van là van nước dùng để minh họa, không chịu được áp suất bình (2–4 bar).
+> - Nếu cho gas từ bình mini đi qua van điện từ: lắp **núm chỉnh lưu lượng (đầu khò/đầu chuyển có van kim) trước van** và vặn gần đóng, vì van mở toàn phần ở áp 2–4 bar sẽ xả rất mạnh. Kiểm tra rò các mối nối bằng nước xà phòng. Xong buổi thử thì vặn đóng núm và tháo bình ra.
 > - Nếu `adc_tho` chạm ≥ 4090 quá 3 giây, hệ thống sẽ vào trạng thái LỖI CẢM BIẾN thay vì NGUY HIỂM: khi đó xịt ít hơn hoặc đứng xa hơn.
 > - Chờ hệ thống về AN TOÀN rồi mới thử lần tiếp theo. Hỏi trước giảng viên xem phòng bảo vệ có cho phép xả gas không; nên quay sẵn video demo dự phòng.
 
