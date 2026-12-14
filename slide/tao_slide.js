@@ -257,19 +257,6 @@ async function suaDoanVan(file) {
   ], { x: 5.35, y: 1.2, w: 3.95, h: 3.05, fontSize: 14 });
   s.addNotes("Nêu rõ giới hạn của mô hình để hội đồng nắm phạm vi: không đo ppm, cần Wi-Fi cho phần báo từ xa, linh kiện chấp hành chưa đạt chuẩn chống cháy nổ.");
 
-  // =================================================================== 5. KHAO SAT
-  s = noiDung("Khảo sát sản phẩm và giải pháp liên quan", "Mở đầu");
-  const ks = (t, sub) => ({ text: [{ text: t, options: { bold: true, breakLine: true } }, { text: sub, options: { fontSize: 10.5, color: H.accent6 } }] });
-  bang(s, [
-    ["Đối tượng khảo sát", "Chức năng chính", "Giá ước tính", "Hạn chế"],
-    [ks("Đầu báo gas độc lập", "VD: Kawasan GL04, GL08"), "Phát hiện LPG, CH₄ bằng cảm biến bán dẫn; hú còi và nháy đèn tại chỗ", "300.000 – 450.000\u00A0đ", "Chỉ báo bằng âm thanh, ánh sáng; không thông gió, không khóa van, không báo khi vắng nhà"],
-    [ks("Bộ báo gas thông minh", "Wi-Fi hoặc ngõ ra relay, VD: Kawasan GL05"), "Cảnh báo tại chỗ, báo qua ứng dụng điện thoại, kích relay đóng van gas", "1.050.000 – 1.600.000\u00A0đ", "Giá cao so với hộ gia đình nhỏ; không có thông gió chủ động theo mức nồng độ"],
-    [ks("Đề tài này", "ESP32 + MQ-2"), "Cảnh báo tại chỗ; mở cửa sổ, quạt hút; khóa van điện từ thường đóng; báo Telegram; UPS 3 × 18650", "660.000 – 1.130.000\u00A0đ*", "Cần Wi-Fi để báo từ xa; quạt, relay chưa đạt chuẩn chống cháy nổ"],
-  ], { cam: [3], bang: { colW: [2.0, 2.65, 1.75, 2.6], rowH: [0.38, 1.0, 1.0, 1.0], fontSize: 12.5 } });
-  chu(s, "* Ước tính chi phí linh kiện mô hình (xem danh sách linh kiện). Giá thiết bị thương mại là giá bán trên thị trường, cần kiểm tra lại trước khi bảo vệ.",
-     { x: 0.5, y: 4.85, w: 9.0, h: 0.35, fontSize: 10.5, color: C.accent6, italic: true });
-  s.addNotes("So sánh theo chức năng và giá. Đề tài có chi phí linh kiện thấp hơn bộ báo gas thông minh nhưng có thêm thông gió chủ động và nguồn dự phòng.");
-
   // =================================================================== 6. CO SO LY THUYET - MQ-2
   pres.addSection({ title: "Cơ sở lý thuyết" });
   s = noiDung("Cơ sở lý thuyết: cảm biến khí MQ-2", "Cơ sở lý thuyết");
