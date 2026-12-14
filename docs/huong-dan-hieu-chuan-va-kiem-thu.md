@@ -26,7 +26,13 @@ ms,adc_tho,adc_loc,trang_thai,van_mo,quat,goc_cua,dien_luoi,ap_pin,wifi
    - Ngưỡng nguy hiểm thấp hơn một chút so với mức đo ở 5–10 cm.
    - `VUNG_TRE` khoảng 2–3 lần biên độ dao động của `adc_loc` khi để yên.
 
-> ⚠️ **An toàn khi thử:** làm ở nơi thoáng, không có lửa, chỉ nhả lượng gas rất nhỏ. Không thử bằng bình gas thật.
+> ⚠️ **An toàn khi thử bằng gas thật (bật lửa hoặc bình gas mini):**
+> - Làm ở nơi thoáng, không có lửa trần. Không xịt trong hộp kín.
+> - Bình gas mini luôn **đứng thẳng**, nhấn béc ngắn 0,5–1 giây, giữ cách cảm biến 15–20 cm và xịt lướt qua. Mỗi lần thử tối đa 1–2 hơi, hơi sau cách hơi trước vài giây.
+> - **Không xịt vào quạt, relay, L298N** (động cơ chổi than và tiếp điểm relay có tia lửa nhỏ). Đặt MQ-2 cách cụm này ít nhất 15–20 cm.
+> - **Không nối bình gas vào van** của mô hình: van là van nước dùng để minh họa, không chịu được áp suất bình (2–4 bar).
+> - Nếu `adc_tho` chạm ≥ 4090 quá 3 giây, hệ thống sẽ vào trạng thái LỖI CẢM BIẾN thay vì NGUY HIỂM: khi đó xịt ít hơn hoặc đứng xa hơn.
+> - Chờ hệ thống về AN TOÀN rồi mới thử lần tiếp theo. Hỏi trước giảng viên xem phòng bảo vệ có cho phép xả gas không; nên quay sẵn video demo dự phòng.
 
 ## 3. Bảng kiểm thử (điền số liệu đo thật vào báo cáo)
 
