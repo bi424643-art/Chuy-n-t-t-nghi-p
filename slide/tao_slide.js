@@ -458,57 +458,56 @@ async function suaDoanVan(file) {
      { x: 0.5, y: 4.65, w: 4.45, h: 0.45, fontSize: 10.5, color: C.accent6, italic: true });
   vb(s, [
     { h: "Linh kiện thay thế khi mô phỏng" },
-    { b: "Biến trở thay cho ngõ AO của MQ-2, vặn để thay đổi mức gas." },
+    { b: "MQ-2 lấy từ thư viện ngoài; kéo thanh nồng độ trên module để đổi mức gas. Không có thư viện thì thay A0 bằng biến trở 10 kΩ." },
     { b: "Relay và đèn 12 V (LAMP) thay van điện từ: đèn sáng là van mở." },
     { b: "Công tắc thay tín hiệu có hoặc mất điện lưới vào GPIO35." },
     { b: "Wi-Fi và Telegram không mô phỏng được, kiểm tra trên mạch thật." },
     { b: "Nút RESET: BUTTON nối GPIO32 xuống GND, thêm 10 kΩ kéo lên 3,3 V." },
     { h: "Kịch bản kiểm tra" },
     { b: "Vượt 2000: LED đỏ, còi hú, servo 90°, quạt 100%, van đóng." },
-    { b: "Vặn về mức thấp: vẫn giữ LED đỏ cho đến khi bấm RESET." },
+    { b: "Kéo về mức thấp: vẫn giữ LED đỏ cho đến khi bấm RESET." },
     { b: "Bấm RESET: LED xanh, quạt tắt, servo về 0°, van mở." },
     { b: "Bấm RESET khi ADC còn trên 1880: còi bíp dài 1 s, không reset." },
     { b: "Rút dây GPIO34: sau 3 s báo rò gas do lỗi cảm biến." },
   ], { x: 5.15, y: 1.0, w: 4.35, h: 4.15, fontSize: 12 });
   s.addNotes("Proteus không có Wi-Fi nên phần Telegram được kiểm tra trên mạch thật. Nếu thư viện ESP32 trong Proteus không chạy được chương trình, mô phỏng dùng để trình bày mạch nguyên lý.");
 
-  // =================================================================== 19. LUU DO (ve bang shape)
+  // =================================================================== 19. LUU DO TONG QUAT (ve doc, khung trang vien den)
   pres.addSection({ title: "Thuật toán điều khiển" });
   s = noiDung("Lưu đồ hoạt động tổng quát", "Thuật toán điều khiển");
   const hop = (x, y, w, h, t, o = {}) => {
-    s.addShape(o.hinh || pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.06, fill: { color: o.nen || "FFFFFF" },
-      line: { color: o.vien || H.dk1, width: 1.25 }, objectName: o.ten });
-    chu(s, t, { x: x + 0.04, y, w: w - 0.08, h, fontSize: o.co || 12, align: "center", valign: "middle", bold: !!o.dam, color: C.text1 });
+    s.addShape(o.hinh || pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: "FFFFFF" },
+      line: { color: "000000", width: 1.5 }, objectName: o.ten });
+    chu(s, t, { x: x + 0.04, y, w: w - 0.08, h, fontSize: o.co || 10, align: "center", valign: "middle", bold: true, color: "000000", margin: 0 });
   };
+  const nhanLD = (t, x, y) => chu(s, t, { x, y, w: 0.45, h: 0.22, fontSize: 9.5, bold: true, color: "000000", margin: 0 });
   const KC = pres.shapes.FLOWCHART_DECISION;
-  hop(0.5, 1.15, 1.2, 0.55, "BẮT ĐẦU", { hinh: pres.shapes.FLOWCHART_TERMINATOR, dam: 1, ten: "ld-bat-dau" });
-  hop(2.0, 1.1, 1.75, 0.65, "Khởi tạo\nĐÓNG van gas", { ten: "ld-khoi-tao" });
-  hop(4.05, 1.1, 1.7, 0.65, "Làm nóng MQ-2\n30 s", { ten: "ld-lam-nong" });
-  hop(6.05, 1.1, 2.1, 0.65, "Đọc ADC mỗi 100 ms\nlọc TB trượt N = 10", { ten: "ld-doc-adc", nen: "EEF2F6" });
-  muiTen(s, 1.7, 1.425, 2.0, 1.425); muiTen(s, 3.75, 1.425, 4.05, 1.425); muiTen(s, 5.75, 1.425, 6.05, 1.425);
-  hop(0.5, 2.15, 2.0, 0.95, "Đang\nRÒ GAS?", { hinh: KC, ten: "ld-q-ro-gas" });
-  hop(3.0, 2.15, 2.6, 0.95, "ADC > 2000 hoặc\nlỗi cảm biến ≥ 3 s?", { hinh: KC, ten: "ld-q-nguong" });
-  doan(s, 7.1, 1.75, 7.1, 1.95); doan(s, 7.1, 1.95, 1.5, 1.95); muiTen(s, 1.5, 1.95, 1.5, 2.15);
-  muiTen(s, 2.5, 2.625, 3.0, 2.625);
-  chu(s, "Chưa", { x: 2.45, y: 2.35, w: 0.6, h: 0.25, fontSize: 11, color: C.accent6, align: "center" });
-  hop(3.1, 3.4, 2.4, 0.8, "RÒ GAS\nLED đỏ · còi hú · đóng van\ncửa 90° · quạt 100%", { nen: "FFE3E3", vien: H.accent4, ten: "ld-kq-ro-gas", co: 11.5 });
-  muiTen(s, 4.3, 3.1, 4.3, 3.4);
-  chu(s, "Có", { x: 4.35, y: 3.12, w: 0.35, h: 0.25, fontSize: 11, color: C.accent6 });
-  hop(6.5, 3.4, 2.4, 0.8, "BÌNH THƯỜNG\nLED xanh · van mở\nquạt tắt · cửa đóng", { nen: "D3F9D8", vien: H.accent2, ten: "ld-kq-binh-thuong", co: 11.5 });
-  doan(s, 5.6, 2.625, 7.7, 2.625); muiTen(s, 7.7, 2.625, 7.7, 3.4);
-  chu(s, "Không", { x: 5.75, y: 2.35, w: 0.6, h: 0.25, fontSize: 11, color: C.accent6, align: "center" });
-  hop(0.5, 3.3, 2.0, 0.95, "Bấm RESET và\nADC < 1880?", { hinh: KC, ten: "ld-q-reset", co: 11 });
-  muiTen(s, 1.5, 3.1, 1.5, 3.3);
-  chu(s, "Rồi", { x: 1.55, y: 3.07, w: 0.4, h: 0.25, fontSize: 11, color: C.accent6 });
-  muiTen(s, 2.5, 3.775, 3.1, 3.775);
-  chu(s, "Không", { x: 2.5, y: 3.5, w: 0.6, h: 0.25, fontSize: 11, color: C.accent6, align: "center" });
-  hop(0.5, 4.45, 2.0, 0.6, "Về BÌNH THƯỜNG\ntắt quạt · gập cửa · mở van", { nen: "D3F9D8", vien: H.accent2, ten: "ld-kq-reset", co: 10.5 });
-  muiTen(s, 1.5, 4.25, 1.5, 4.45);
-  chu(s, "Có", { x: 1.55, y: 4.22, w: 0.35, h: 0.25, fontSize: 11, color: C.accent6 });
-  doan(s, 2.5, 4.75, 9.7, 4.75); doan(s, 4.3, 4.2, 4.3, 4.75); doan(s, 7.7, 4.2, 7.7, 4.75);
-  doan(s, 9.7, 4.75, 9.7, 1.425); muiTen(s, 9.7, 1.425, 8.15, 1.425);
-  chu(s, "Xuất LED, còi, servo, quạt, van; có sự kiện thì gửi Telegram; quay lại đọc ADC", { x: 2.6, y: 4.8, w: 7.0, h: 0.3, fontSize: 11, color: C.accent6, italic: true });
-  s.addNotes("Khi cấp nguồn, chương trình đóng van trước tiên, chờ MQ-2 làm nóng 30 s. Sau đó mỗi 100 ms đọc ADC một lần. Nếu đang bình thường thì so với ngưỡng 2000 và kiểm tra lỗi cảm biến; vượt ngưỡng hoặc lỗi thì chuyển sang rò gas. Nếu đang rò gas thì giữ nguyên cho đến khi người dùng bấm RESET và ADC đã xuống dưới 1880. Kết quả được xuất ra các cơ cấu chấp hành; nếu trạng thái thay đổi thì một sự kiện được đưa vào hàng đợi để gửi Telegram. Vòng lặp không dùng delay(). Lưu đồ chi tiết: docs/hinh/luu-do-tong-quat.png.");
+  const M = (x1, y1, x2, y2) => muiTen(s, x1, y1, x2, y2, "000000");
+  const D = (x1, y1, x2, y2) => doan(s, x1, y1, x2, y2, "000000");
+  // cot chinh, tam x = 2.3
+  hop(1.75, 0.98, 1.1, 0.34, "BẮT ĐẦU", { hinh: pres.shapes.FLOWCHART_TERMINATOR, ten: "ld-bat-dau" });
+  hop(1.0, 1.5, 2.6, 0.45, "Khởi tạo hệ thống, đóng van gas\n& làm nóng MQ-2 (30 s)", { ten: "ld-khoi-tao" });
+  hop(1.0, 2.13, 2.6, 0.45, "Đọc giá trị ADC MQ-2\n& lọc nhiễu (mỗi 100 ms)", { ten: "ld-doc-adc" });
+  hop(1.1, 2.75, 2.4, 0.62, "Đang RÒ GAS?", { hinh: KC, ten: "ld-q-ro-gas" });
+  hop(0.95, 3.58, 2.7, 0.7, "ADC > 2000 hoặc\nlỗi cảm biến ≥ 3 s?", { hinh: KC, ten: "ld-q-nguong", co: 9.5 });
+  hop(1.0, 4.5, 2.6, 0.55, "LED Xanh sáng, tắt còi & quạt,\nđóng cửa (0°), mở van gas", { ten: "ld-binh-thuong" });
+  M(2.3, 1.32, 2.3, 1.5); M(2.3, 1.95, 2.3, 2.13); M(2.3, 2.58, 2.3, 2.75); M(2.3, 3.37, 2.3, 3.58); M(2.3, 4.28, 2.3, 4.5);
+  nhanLD("Sai", 2.38, 3.36); nhanLD("Sai", 2.38, 4.27);
+  // nhanh RO GAS, tam x = 5.5
+  hop(4.3, 2.75, 2.4, 0.62, "Bấm RESET và\nADC < 1880?", { hinh: KC, ten: "ld-q-reset", co: 9.5 });
+  hop(4.25, 3.58, 2.5, 0.7, "LED Đỏ sáng, còi kêu liên tục,\nmở cửa (90°), bật quạt,\nđóng van gas, gửi Telegram", { ten: "ld-ro-gas", co: 9.5 });
+  M(3.5, 3.06, 4.3, 3.06); nhanLD("Đúng", 3.62, 2.82);
+  M(5.5, 3.37, 5.5, 3.58); nhanLD("Sai", 5.58, 3.36);
+  M(3.65, 3.93, 4.25, 3.93); nhanLD("Đúng", 3.72, 3.69);
+  // RESET thanh cong
+  hop(7.15, 2.75, 2.0, 0.62, "Về bình thường:\nLED Xanh, tắt quạt,\nđóng cửa, mở van", { ten: "ld-reset", co: 9.5 });
+  M(6.7, 3.06, 7.15, 3.06); nhanLD("Đúng", 6.74, 2.82);
+  // vong lap ben phai: RESET va RO GAS quay ve doc ADC
+  D(9.15, 3.06, 9.45, 3.06); D(6.75, 3.93, 9.45, 3.93); D(9.45, 3.93, 9.45, 2.355);
+  M(9.45, 2.355, 3.6, 2.355);
+  // vong lap ben trai: BINH THUONG quay ve doc ADC
+  D(1.0, 4.775, 0.6, 4.775); D(0.6, 4.775, 0.6, 2.355); M(0.6, 2.355, 1.0, 2.355);
+  s.addNotes("Khi cấp nguồn, chương trình đóng van trước tiên và chờ MQ-2 làm nóng 30 s. Sau đó cứ 100 ms đọc ADC một lần và lọc trung bình trượt 10 mẫu. Nếu hệ thống đang bình thường thì so với ngưỡng 2000 và kiểm tra lỗi cảm biến: vượt ngưỡng hoặc cảm biến lỗi liên tục 3 s thì chuyển sang rò gas, bật đèn đỏ, còi, mở cửa, bật quạt, đóng van và gửi Telegram. Không vượt thì giữ đèn xanh, van mở. Khi đang rò gas, hệ thống giữ nguyên dù gas đã tan, chỉ trở về bình thường khi người dùng bấm RESET (nút hoặc lệnh /reset) lúc ADC đã dưới 1880 và cảm biến không lỗi. Sau mỗi lượt, chương trình quay lại đọc ADC; vòng lặp không dùng delay().");
 
   // =================================================================== 20. BANG TRANG THAI
   s = noiDung("Các trạng thái hoạt động và đáp ứng đầu ra", "Thuật toán điều khiển");
@@ -526,19 +525,6 @@ async function suaDoanVan(file) {
   ], { x: 0.5, y: 3.6, w: 9.0, h: 1.5, fontSize: 12.5 });
   s.addNotes("Bảng tóm tắt đáp ứng của từng trạng thái. So với mô hình tham khảo, đề tài gom lại còn một ngưỡng để dễ vận hành, thêm van khóa gas và nút RESET.");
 
-  // =================================================================== 21. SO DO TRANG THAI
-  s = noiDung("Sơ đồ chuyển trạng thái và cơ chế khóa van", "Thuật toán điều khiển");
-  await anh(s, "so-do-trang-thai.png", 0.5, 1.05, 9.0, 1.16, "so-do-trang-thai");
-  const kv = [["Khi nào chuyển sang RÒ GAS", H.accent4, "Khi ADC sau lọc vượt 2000, hoặc khi cảm biến lỗi liên tục 3 s. Lúc đó relay nhả nên van đóng, servo mở cửa, quạt hút 100%, LED đỏ sáng, còi hú và Telegram gửi cảnh báo."],
-              ["Vì sao giữ đến khi RESET", H.accent2, "Van không tự mở khi nồng độ giảm. Người dùng phải đến kiểm tra bếp, khóa bình gas nếu cần, rồi mới bấm RESET. Nhờ vậy sự cố không bị bỏ qua dù gas đã tan lúc vắng nhà."],
-              ["Vùng trễ cho nút RESET", H.dk1, "RESET chỉ có tác dụng khi ADC < 1880, tức thấp hơn ngưỡng 120 đơn vị. Nếu cho reset ngay dưới 2000, nhiễu đưa ADC vượt ngưỡng lại thì hệ thống sẽ báo động lại liên tục."]];
-  kv.forEach(([t, mau, d], i) => {
-    const x = 0.5 + i * 3.05;
-    the(s, x, 2.45, 2.85, 1.9, { ten: "the-khoa-van-" + i, vien: mau, nen: "FFFFFF" });
-    vb(s, [{ h: t }, { p: d }], { x: x + 0.15, y: 2.55, w: 2.55, h: 1.75, fontSize: 13 });
-  });
-  s.addNotes("Sơ đồ chỉ còn hai trạng thái làm việc. Chiều từ BÌNH THƯỜNG sang RÒ GAS là tự động; chiều ngược lại cần người dùng bấm RESET và nồng độ phải đã dưới ngưỡng trừ vùng trễ.");
-
   // =================================================================== 21b. NUT RESET
   s = noiDung("Nút RESET: đưa hệ thống về hoạt động bình thường", "Thuật toán điều khiển");
   vb(s, [
@@ -546,11 +532,11 @@ async function suaDoanVan(file) {
     { p: "Hệ thống chỉ có một nút. Sau sự cố, khi người dùng đã kiểm tra và xử lý nguyên nhân rò rỉ, bấm RESET một lần là hệ thống trở lại bình thường." },
     { h: "Khi bấm RESET (gas đã dưới ngưỡng)" },
     { b: "LED đỏ tắt, LED xanh sáng; còi tắt." },
-    { b: "Quạt hút tắt; servo gập cửa sổ về 0°." },
+    { b: "Quạt hút tắt; servo đóng cửa sổ về 0°." },
     { b: "Relay hút, van gas mở lại." },
     { b: "Còi bíp ngắn 0,3 s; Telegram gửi tin \"Đã RESET\"." },
     { h: "Phần cứng" },
-    { p: "Nút nhấn thường hở giữa GPIO32 và GND, dùng điện trở kéo lên nội, chống dội 40 ms. Lệnh /reset trên Telegram cho kết quả giống nút." },
+    { p: "Nút nhấn thường hở giữa GPIO32 và GND, điện trở 10 kΩ kéo lên 3,3 V (bật thêm kéo lên nội), chống dội 40 ms. Lệnh /reset trên Telegram cho kết quả giống nút." },
   ], { x: 0.5, y: 1.0, w: 4.2, h: 4.15, fontSize: 12.5 });
   chu(s, "Kết quả khi bấm RESET", { x: 4.95, y: 1.0, w: 4.55, h: 0.3, fontSize: 13.5, bold: true, color: H.accent1 });
   bang(s, [
@@ -589,51 +575,6 @@ async function suaDoanVan(file) {
     chu(s, b, { x: x + 0.12, y: 4.66, w: 2.6, h: 0.42, fontSize: 11.5, color: C.accent6 });
   });
   s.addNotes("Mỗi lần gọi Telegram mất 1–3 giây. Nếu gọi trong loop() thì việc đọc cảm biến bị trễ theo. Tách sang lõi 0 và trao đổi qua hàng đợi FreeRTOS giúp vòng điều khiển luôn chạy đều 100 ms, kể cả khi mất mạng. Ảnh chụp trạng thái được bảo vệ bằng khóa portMUX khi đọc, ghi.");
-
-  // =================================================================== 23. LUU DO TELEGRAM (ve bang shape)
-  s = noiDung("Lưu đồ tác vụ cảnh báo từ xa (lõi 0)", "Thuật toán điều khiển");
-  {
-    const o = (x, y, w, h, t, op = {}) => {
-      s.addShape(op.hinh || pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.06, fill: { color: op.nen || "FFFFFF" },
-        line: { color: op.vien || H.dk1, width: 1.25 }, objectName: op.ten });
-      chu(s, t, { x: x + 0.04, y, w: w - 0.08, h, fontSize: op.co || 11, align: "center", valign: "middle", bold: !!op.dam, color: C.text1 });
-    };
-    const nhan = (t, x, y, w = 0.5) => chu(s, t, { x, y, w, h: 0.22, fontSize: 10.5, color: C.accent6, align: "center" });
-    const KC = pres.shapes.FLOWCHART_DECISION;
-    // Hang 1 (y giua 1.55)
-    o(0.5, 1.27, 1.3, 0.56, "TÁC VỤ\nTELEGRAM", { hinh: pres.shapes.FLOWCHART_TERMINATOR, dam: 1, ten: "tg-bat-dau" });
-    o(2.05, 1.22, 1.55, 0.66, "Kết nối Wi-Fi\nnạp chứng chỉ gốc", { ten: "tg-wifi" });
-    o(3.95, 1.12, 1.55, 0.86, "Wi-Fi đã\nkết nối?", { hinh: KC, ten: "tg-q-wifi" });
-    o(5.85, 1.12, 1.75, 0.86, "Còn sự kiện\nchưa gửi?", { hinh: KC, ten: "tg-q-sk" });
-    o(7.9, 1.17, 1.6, 0.76, "sendMessage\nthành công thì xóa\nkhỏi hàng đợi", { nen: CAM, vien: H.accent1, ten: "tg-gui" });
-    muiTen(s, 1.8, 1.55, 2.05, 1.55); muiTen(s, 3.6, 1.55, 3.95, 1.55); muiTen(s, 5.5, 1.55, 5.85, 1.55); muiTen(s, 7.6, 1.55, 7.9, 1.55);
-    nhan("Rồi", 5.43, 1.3); nhan("Có", 7.5, 1.3);
-    // Chua co Wi-Fi -> cho, thu lai
-    o(3.95, 2.3, 1.55, 0.5, "Chờ, thử lại\nsau mỗi 15 s", { ten: "tg-cho" });
-    muiTen(s, 4.725, 1.98, 4.725, 2.3); nhan("Chưa", 4.76, 2.03);
-    doan(s, 3.95, 2.55, 3.78, 2.55); doan(s, 3.78, 2.55, 3.78, 1.55);
-    // Khong co su kien / gui xong -> hoi lenh
-    doan(s, 6.725, 1.98, 6.725, 2.95); doan(s, 6.725, 2.95, 8.7, 2.95); nhan("Không", 6.75, 2.03, 0.6);
-    muiTen(s, 8.7, 1.93, 8.7, 3.12);
-    // Hang 2 (y giua 3.55), di tu phai sang trai
-    o(7.9, 3.12, 1.6, 0.86, "Đủ 2 s từ\nlần hỏi trước?", { hinh: KC, ten: "tg-q-2s" });
-    o(5.85, 3.22, 1.75, 0.66, "getUpdates:\nđọc lệnh mới", { nen: CAM, vien: H.accent1, ten: "tg-doc" });
-    o(3.95, 3.12, 1.55, 0.86, "Đúng chat ID\nchủ nhà?", { hinh: KC, ten: "tg-q-id" });
-    o(2.05, 3.17, 1.55, 0.76, "/trangthai: trả lời\n/tatcoi, /reset:\nsang lõi 1", { nen: CAM, vien: H.accent1, ten: "tg-lenh", co: 10.5 });
-    o(0.5, 3.27, 1.3, 0.56, "Nghỉ 100 ms\n(vTaskDelay)", { ten: "tg-nghi" });
-    muiTen(s, 7.9, 3.55, 7.6, 3.55); muiTen(s, 5.85, 3.55, 5.5, 3.55); muiTen(s, 3.95, 3.55, 3.6, 3.55); muiTen(s, 2.05, 3.55, 1.8, 3.55);
-    nhan("Rồi", 7.5, 3.3); nhan("Có", 3.55, 3.3);
-    // Chua du 2 s, sai chat ID -> nghi
-    doan(s, 8.7, 3.98, 8.7, 4.2); doan(s, 4.725, 3.98, 4.725, 4.2); doan(s, 8.7, 4.2, 1.15, 4.2); muiTen(s, 1.15, 4.2, 1.15, 3.83);
-    nhan("Chưa", 8.73, 3.98); nhan("Không: từ chối", 4.76, 3.98, 1.2);
-    // Nghi xong -> quay lai kiem tra Wi-Fi
-    doan(s, 1.15, 3.27, 1.15, 2.55); doan(s, 1.15, 2.55, 3.78, 2.55);
-  }
-  vb(s, [
-    { b: "Sự kiện phát sinh lúc mất mạng vẫn nằm trong hàng đợi (tối đa 12, đầy thì bỏ sự kiện cũ nhất); chỉ xóa khi đã gửi thành công." },
-    { b: "Lệnh /tatcoi, /reset liên quan tới phần cứng nên được chuyển sang lõi 1 qua hàng đợi lệnh; tin nhắn sai chat ID bị từ chối." },
-  ], { x: 0.5, y: 4.4, w: 9.0, h: 0.75, fontSize: 12 });
-  s.addNotes("Phần nền cam là các bước gọi máy chủ Telegram. Các tin nhắn hệ thống gửi đi: hệ thống sẵn sàng; phát hiện rò gas hoặc lỗi cảm biến; nhắc lại khi còn gas (mỗi 60 s); gas đã xuống dưới ngưỡng, hãy bấm RESET; đã tắt còi; đã reset hoặc bị từ chối reset; mất điện lưới; có điện lại; pin yếu. Lưu đồ đầy đủ: docs/hinh/luu-do-telegram.png.");
 
   // =================================================================== 24. NHIEU
   pres.addSection({ title: "Phân tích và tối ưu" });

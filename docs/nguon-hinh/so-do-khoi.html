@@ -16,17 +16,17 @@ h1{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:24px;ma
 <h1>SƠ ĐỒ KHỐI HỆ THỐNG</h1>
 <div class="nhom" style="left:30px;top:80px;width:330px;height:470px"><span>KHỐI ĐẦU VÀO</span></div>
 <div class="b" id="mq" style="left:60px;top:110px;width:270px;height:110px"><b>Cảm biến MQ-2</b>Cầu chia áp 10k/20k<br>+ tụ lọc 100 nF → GPIO34</div>
-<div class="b moi" id="nut" style="left:60px;top:245px;width:270px;height:125px"><b>Nút RESET</b>về bình thường: tắt quạt,<br>đóng cửa, mở van</div>
+<div class="b moi" id="nut" style="left:50px;top:245px;width:290px;height:125px"><b>Nút RESET → GPIO32</b>về bình thường khi ADC &lt; 1880<br>tắt quạt, đóng cửa, mở van</div>
 <div class="b moi" id="do" style="left:60px;top:390px;width:270px;height:130px"><b>Giám sát nguồn</b>Có điện lưới? → GPIO35<br>Điện áp pin → GPIO39<br>(cầu chia 47k/10k)</div>
 
 <div class="b cpu" id="esp" style="left:520px;top:210px;width:300px;height:220px"><b style="font-size:26px">ESP32 DevKit V1</b><br><small>Lõi 1 – vòng điều khiển:<br>đọc ADC · lọc · máy trạng thái<br>(millis(), không chặn)</small><br><small>Lõi 0 – tác vụ FreeRTOS:<br>Wi-Fi · Telegram Bot</small></div>
 
 <div class="nhom" style="left:980px;top:80px;width:490px;height:620px"><span>KHỐI CHẤP HÀNH & CẢNH BÁO TẠI CHỖ</span></div>
-<div class="b" id="led" style="left:1010px;top:105px;width:430px;height:72px"><b>LED Xanh · Đỏ</b>xanh: bình thường · đỏ: rò gas</div>
-<div class="b" id="coi" style="left:1010px;top:197px;width:430px;height:72px"><b>Còi báo 5V</b>qua transistor S8050</div>
-<div class="b" id="sv" style="left:1010px;top:289px;width:430px;height:72px"><b>Servo MG90S</b>mở cửa sổ thoát khí 0° ↔ 90°</div>
-<div class="b" id="qh" style="left:1010px;top:381px;width:430px;height:72px"><b>Mạch cầu H L298N + quạt hút 12V</b>rò gas: hút 100% · bình thường: tắt</div>
-<div class="b moi" id="van" style="left:1010px;top:473px;width:430px;height:90px"><b>Relay + van gas 12V thường đóng</b>rò gas / mất điện → tự đóng, khóa gas</div>
+<div class="b" id="led" style="left:1010px;top:105px;width:430px;height:72px"><b>LED Xanh · Đỏ (GPIO18 · GPIO21)</b>xanh: bình thường · đỏ: rò gas</div>
+<div class="b" id="coi" style="left:1010px;top:197px;width:430px;height:72px"><b>Còi báo 5V (GPIO23)</b>qua transistor S8050</div>
+<div class="b" id="sv" style="left:1010px;top:289px;width:430px;height:72px"><b>Servo MG90S (GPIO13)</b>mở cửa sổ thoát khí 0° ↔ 90°</div>
+<div class="b" id="qh" style="left:1010px;top:381px;width:430px;height:72px"><b>L298N + quạt hút 12V (GPIO14 · 27 · 26)</b>rò gas: hút 100% · bình thường: tắt</div>
+<div class="b moi" id="van" style="left:1010px;top:473px;width:430px;height:90px"><b>Relay (GPIO16) + van điện từ 12V</b>thường đóng · rò gas hoặc mất nguồn → đóng</div>
 <div class="b moi" id="dt" style="left:1010px;top:600px;width:430px;height:80px"><b>Điện thoại chủ nhà (Telegram)</b>nhận cảnh báo · /trangthai · /tatcoi · /reset</div>
 <div class="b moi" id="tg" style="left:560px;top:600px;width:220px;height:80px"><b>Router Wi-Fi</b>→ api.telegram.org</div>
 
