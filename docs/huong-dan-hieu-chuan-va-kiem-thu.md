@@ -53,7 +53,7 @@ Công thức sai số tương đối: ε = |X_đo − X_chuẩn| / X_chuẩn × 
 | Từ lúc đổi trạng thái đến lúc nhận tin Telegram | Đồng hồ điện thoại | ... s |
 | Phát hiện lỗi khi rút dây AO | Theo thiết kế: 3 s | ... s |
 
-### 3.3 Chức năng mở rộng
+### 3.3 Nguồn dự phòng, khóa van và cảnh báo từ xa
 
 | Kịch bản | Kết quả mong đợi | Đạt? |
 |---|---|---|

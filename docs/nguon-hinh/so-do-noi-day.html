@@ -11,7 +11,7 @@ h1{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:24px;ma
 .pin.t i{left:-6px}.pin.p i{right:-6px}
 .m{position:absolute;border:2px solid #1F2A37;border-radius:10px;background:#fff;padding:8px 12px;font-size:14px;line-height:1.35;box-sizing:border-box}
 .m b{font-size:16px;display:block;margin-bottom:2px}
-.moi{border-color:#E8590C;background:#FFF1E6}
+.moi{}
 .chan{font-family:"DejaVu Sans Mono",monospace;font-size:13px;color:#52606D}
 .ghi{position:absolute;left:30px;top:870px;width:1540px;font-size:14px;line-height:1.5;color:#52606D}
 </style></head><body><div id="khung">
@@ -36,9 +36,9 @@ h1{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:24px;ma
 
 <div class="m" id="mq" style="left:30px;top:110px;width:430px;height:130px"><b>Cảm biến MQ-2 (nuôi 5V)</b>
 AO → R1 10 kΩ → <u>nút chia</u> → GPIO34<br>nút chia → R2 20 kΩ → GND (V<sub>GPIO</sub> = ⅔·V<sub>AO</sub> ≤ 3,3 V)<br>nút chia → C 100 nF → GND (lọc nhiễu cao tần)</div>
-<div class="m moi" id="ups" style="left:30px;top:290px;width:430px;height:130px"><b>Giám sát nguồn (mở rộng)</b>
+<div class="m moi" id="ups" style="left:30px;top:290px;width:430px;height:130px"><b>Giám sát nguồn</b>
 12V adapter → 47 kΩ → GPIO35, 10 kΩ xuống GND<br>(+) pin 3S → 47 kΩ → GPIO39, 10 kΩ xuống GND<br><span class="chan">12,6 V × 10/57 = 2,21 V &lt; 3,3 V</span></div>
-<div class="m moi" id="nut" style="left:30px;top:450px;width:430px;height:120px"><b>Nút RESET (mở rộng)</b>
+<div class="m moi" id="nut" style="left:30px;top:450px;width:430px;height:120px"><b>Nút RESET</b>
 Nút RESET → GPIO32: về bình thường,<br>tắt quạt, đóng cửa, mở van<br>Chân còn lại → GND · điện trở kéo lên nội (INPUT_PULLUP)</div>
 <div class="m" id="nguon" style="left:30px;top:640px;width:430px;height:130px"><b>Nguồn 5V từ LM2596</b>
 5V → VIN ESP32, VCC MQ-2, servo, còi, relay<br>GND chung cho TẤT CẢ các khối<br>Tụ 470 µF + 100 nF sát chân nguồn servo/L298N</div>
@@ -51,7 +51,7 @@ GPIO23 → 1 kΩ → B (S8050); E → GND; C → (–) còi<br>(+) còi → 5V; 
 Cam → GPIO13 · Đỏ → 5V · Nâu → GND</div>
 <div class="m" id="qh" style="left:1140px;top:425px;width:430px;height:110px"><b>L298N + quạt hút 12V</b>
 ENA ← GPIO14 (PWM, bỏ jumper ENA) · IN1 ← GPIO27 · IN2 ← GPIO26<br>OUT1/OUT2 → quạt · +12V ← UPS · GND chung<br>Giữ jumper 5V-EN khi cấp 12V (dùng ổn áp trên mạch)</div>
-<div class="m moi" id="van" style="left:1140px;top:555px;width:430px;height:130px"><b>Relay 5V + van điện từ gas 12V NC (mở rộng)</b>
+<div class="m moi" id="van" style="left:1140px;top:555px;width:430px;height:130px"><b>Relay 5V + van điện từ gas 12V NC</b>
 IN ← GPIO16 · VCC ← 5V · GND chung<br>COM ← +12V UPS · <b style="display:inline;font-size:14px">NO</b> → (+) van · (–) van → GND 12V<br>Diode 1N4007 song song cuộn van (dập xung ngược)<br>Relay nhả / mất điện → van đóng → <b style="display:inline;font-size:14px">khóa gas</b></div>
 
 <div class="ghi"><b>Lưu ý:</b> chỉ dùng chân ADC1 (GPIO32–39) cho tín hiệu analog vì ADC2 không hoạt động khi bật Wi-Fi. GPIO34/35/39 chỉ là chân vào, không có điện trở kéo nội.

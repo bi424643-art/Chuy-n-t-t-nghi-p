@@ -2,9 +2,9 @@
 
 ## Lưu ý quan trọng trước khi làm
 
-1. **Proteus không có sẵn ESP32.** Bạn cần cài thêm thư viện ESP32 cho Proteus (bản mà nhóm đề tài gốc đã dùng: *ESP32 DEVKIT V1*). Phần lớn các thư viện ESP32 cho Proteus **chỉ dùng để vẽ sơ đồ nguyên lý, không chạy được code**. Nếu thư viện của bạn có mục *Program File*, hãy nạp file `.bin` như mục 4 bên dưới. Nếu không có, mô phỏng Proteus chỉ dùng để trình bày sơ đồ mạch.
+1. **Proteus không có sẵn ESP32.** Bạn cần cài thêm thư viện ESP32 cho Proteus (ví dụ thư viện *ESP32 DEVKIT V1*). Phần lớn các thư viện ESP32 cho Proteus **chỉ dùng để vẽ sơ đồ nguyên lý, không chạy được code**. Nếu thư viện của bạn có mục *Program File*, hãy nạp file `.bin` như mục 4 bên dưới. Nếu không có, mô phỏng Proteus chỉ dùng để trình bày sơ đồ mạch.
 2. **Proteus không mô phỏng được Wi-Fi.** Phần Telegram chỉ demo được trên mạch thật.
-3. **Cảm biến MQ-2** dùng module trong thư viện cảm biến gas ngoài cho Proteus (bài mẫu dùng linh kiện `MQ2ADVTEP`). Khi chạy mô phỏng, kéo thanh chỉnh nồng độ trên module để giả lập gas tăng hoặc giảm. Nếu chưa cài được thư viện, thay chân A0 bằng **biến trở 10 kΩ** nối giữa 5V và GND, con chạy đưa vào R_DIV1.
+3. **Cảm biến MQ-2** dùng module trong thư viện cảm biến gas ngoài cho Proteus (ví dụ linh kiện `MQ2ADVTEP`). Khi chạy mô phỏng, kéo thanh chỉnh nồng độ trên module để giả lập gas tăng hoặc giảm. Nếu chưa cài được thư viện, thay chân A0 bằng **biến trở 10 kΩ** nối giữa 5V và GND, con chạy đưa vào R_DIV1.
 4. **Module UPS và van điện từ** không có trong thư viện. Thay bằng:
    - Nguồn DC 12V kèm **công tắc (SW-SPST)** để giả lập lúc có và mất điện lưới.
    - Van điện từ thay bằng **cuộn cảm (INDUCTOR)** hoặc **đèn 12V (LAMP)** nối qua relay.
@@ -21,9 +21,9 @@
 | Còi | BUZZER, NPN (hoặc 2N2222), RES, DIODE 1N4148 | R base = 1 kΩ |
 | Servo | MOTOR-PWMSERVO | Mở cửa 0° ↔ 90° |
 | Quạt | L298, MOTOR-DC, CAP-ELEC 470 µF, CAP 100 nF, 1N4007 ×4 | Quạt hút 12V |
-| **Van gas (mở rộng)** | RELAY (5V), INDUCTOR hoặc LAMP 12V, 1N4007, NPN + RES 1 kΩ | Relay qua transistor nếu không dùng module relay |
-| **Giám sát nguồn (mở rộng)** | BATTERY 12V, SW-SPST, RES 47 kΩ ×2, RES 10 kΩ ×2, 1N4007 ×2 | Cầu chia vào GPIO35 / GPIO39; 2 diode chọn nguồn adapter hoặc pin |
-| **Nút RESET (mở rộng)** | BUTTON, RES 10 kΩ | GPIO32 xuống GND, 10 kΩ kéo lên 3,3V |
+| **Van gas** | RELAY (5V), INDUCTOR hoặc LAMP 12V, 1N4007, NPN + RES 1 kΩ | Relay qua transistor nếu không dùng module relay |
+| **Giám sát nguồn** | BATTERY 12V, SW-SPST, RES 47 kΩ ×2, RES 10 kΩ ×2, 1N4007 ×2 | Cầu chia vào GPIO35 / GPIO39; 2 diode chọn nguồn adapter hoặc pin |
+| **Nút RESET** | BUTTON, RES 10 kΩ | GPIO32 xuống GND, 10 kΩ kéo lên 3,3V |
 | Nguồn | DC voltage source 5V và 12V, GROUND | |
 
 ## Sơ đồ mạch mô phỏng hoàn chỉnh

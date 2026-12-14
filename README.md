@@ -1,8 +1,8 @@
 # Hệ thống giám sát rò rỉ khí gas nhà bếp: cảnh báo từ xa, tự khóa van và nguồn dự phòng (ESP32)
 
-Đề tài kế thừa mô hình *cảnh báo rò rỉ gas và thông gió tự động*: ESP32, MQ-2, ngưỡng ADC, LED và còi, servo mở cửa, quạt hút qua L298N. Trên nền đó, đề tài mở rộng thêm ba chức năng:
+Hệ thống dùng ESP32 và cảm biến MQ-2 để phát hiện rò rỉ gas, cảnh báo tại chỗ bằng LED và còi, mở cửa sổ bằng servo, hút khí bằng quạt qua L298N. Ngoài ra hệ thống có ba chức năng:
 
-| Mở rộng | Giải quyết vấn đề |
+| Chức năng | Giải quyết vấn đề |
 |---|---|
 | 📱 **Cảnh báo từ xa qua Telegram Bot** | Vắng nhà vẫn biết bếp đang rò gas; tắt còi và reset hệ thống từ xa |
 | 🔒 **Van điện từ khóa gas (thường đóng)** | Cắt tận gốc nguồn gas khi rò gas, khi cảm biến hỏng hoặc khi mất điện hoàn toàn |

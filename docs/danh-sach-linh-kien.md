@@ -1,8 +1,8 @@
 # Danh sách linh kiện (BOM)
 
-Giá là **ước tính tham khảo** theo mặt bằng các shop linh kiện điện tử ở Việt Nam, chưa khảo sát lại ở thời điểm làm đề tài. Hãy cập nhật theo hóa đơn thật trước khi đưa vào báo cáo.
+Giá là **ước tính** theo mặt bằng các shop linh kiện điện tử ở Việt Nam, chưa khảo sát lại ở thời điểm làm đề tài. Hãy cập nhật theo hóa đơn thật trước khi đưa vào báo cáo.
 
-## Phần kế thừa (đã có từ mô hình cơ bản)
+## Khối điều khiển, cảm biến và chấp hành
 
 | # | Linh kiện | SL | Giá ước tính (VNĐ) |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Giá là **ước tính tham khảo** theo mặt bằng các shop linh kiện đ
 | 8 | Mạch hạ áp LM2596 | 1 | 15.000 – 25.000 |
 | 9 | Board test, dây cắm, mô hình nhà bếp (mica/formex) | 1 bộ | 50.000 – 100.000 |
 
-## Phần mở rộng của đề tài
+## Khối khóa van, nguồn dự phòng và nút nhấn
 
 | # | Linh kiện | SL | Giá ước tính (VNĐ) | Ghi chú |
 |---|---|---|---|---|
@@ -28,6 +28,6 @@ Giá là **ước tính tham khảo** theo mặt bằng các shop linh kiện đ
 | 15 | Adapter 12V-2A | 1 | 40.000 – 60.000 | |
 | 16 | Nút nhấn RESET, điện trở 47 kΩ ×2, 10 kΩ ×2 | 1 bộ | 4.000 – 6.000 | |
 
-**Tổng ước tính:** khoảng 660.000 – 1.130.000 VNĐ. Phần kế thừa khoảng 305.000 – 465.000 VNĐ, phần mở rộng khoảng 360.000 – 660.000 VNĐ.
+**Tổng ước tính:** khoảng 660.000 – 1.130.000 VNĐ. Khối điều khiển, cảm biến và chấp hành khoảng 305.000 – 465.000 VNĐ; khối khóa van, nguồn dự phòng và nút nhấn khoảng 360.000 – 660.000 VNĐ.
 
-So sánh: bộ báo gas thông minh có ngõ ra khóa van ngoài thị trường tham khảo khoảng 1,05 – 1,6 triệu VNĐ, và **không** có thông gió chủ động.
+So sánh: bộ báo gas thông minh có ngõ ra khóa van ngoài thị trường khoảng 1,05 – 1,6 triệu VNĐ, và **không** có thông gió chủ động.
