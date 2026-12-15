@@ -5,9 +5,7 @@
 1. **Proteus không có sẵn ESP32.** Bạn cần cài thêm thư viện ESP32 cho Proteus (ví dụ thư viện *ESP32 DEVKIT V1*). Phần lớn các thư viện ESP32 cho Proteus **chỉ dùng để vẽ sơ đồ nguyên lý, không chạy được code**. Nếu thư viện của bạn có mục *Program File*, hãy nạp file `.bin` như mục 4 bên dưới. Nếu không có, mô phỏng Proteus chỉ dùng để trình bày sơ đồ mạch.
 2. **Proteus không mô phỏng được Wi-Fi.** Phần Telegram chỉ demo được trên mạch thật.
 3. **Cảm biến MQ-2** dùng module trong thư viện cảm biến gas ngoài cho Proteus (ví dụ linh kiện `MQ2ADVTEP`). Khi chạy mô phỏng, kéo thanh chỉnh nồng độ trên module để giả lập gas tăng hoặc giảm. Nếu chưa cài được thư viện, thay chân A0 bằng **biến trở 10 kΩ** nối giữa 5V và GND, con chạy đưa vào R_DIV1.
-4. **Module UPS và van điện từ** không có trong thư viện. Thay bằng:
-   - Nguồn DC 12V kèm **công tắc (SW-SPST)** để giả lập lúc có và mất điện lưới.
-   - Van điện từ thay bằng **cuộn cảm (INDUCTOR)** hoặc **đèn 12V (LAMP)** nối qua relay.
+4. **Van điện từ** không có trong thư viện. Thay bằng **cuộn cảm (INDUCTOR)** hoặc **đèn 12V (LAMP)** nối qua relay. Nguồn 12V có **công tắc (SW-SPST)** để thử lúc mất điện.
 
 ## Danh sách linh kiện trong Proteus (Pick Devices)
 
@@ -22,15 +20,14 @@
 | Servo | MOTOR-PWMSERVO | Mở cửa 0° ↔ 90° |
 | Quạt | L298, MOTOR-DC, CAP-ELEC 470 µF, CAP 100 nF, 1N4007 ×4 | Quạt hút 12V |
 | **Van gas** | RELAY (5V), INDUCTOR hoặc LAMP 12V, 1N4007, NPN + RES 1 kΩ | Relay qua transistor nếu không dùng module relay |
-| **Giám sát nguồn** | BATTERY 12V, SW-SPST, RES 47 kΩ ×2, RES 10 kΩ ×2, 1N4007 ×2 | Cầu chia vào GPIO35 / GPIO39; 2 diode chọn nguồn adapter hoặc pin |
 | **Nút RESET** | BUTTON, RES 10 kΩ | GPIO32 xuống GND, 10 kΩ kéo lên 3,3V |
-| Nguồn | DC voltage source 5V và 12V, GROUND | |
+| Nguồn | DC 12V, SW-SPST, 1N4007, LM2596 (hoặc nguồn 5V), GROUND | Diode chống cắm ngược cực |
 
 ## Sơ đồ mạch mô phỏng hoàn chỉnh
 
 ![Sơ đồ mạch mô phỏng Proteus](hinh/so-do-mach-proteus.png)
 
-Sơ đồ chia 8 khối, nối với ESP32 bằng nhãn cùng tên. Trong Proteus chọn **Terminals Mode → DEFAULT**, đặt terminal cạnh chân ESP32 và cạnh linh kiện rồi đặt cùng tên (ví dụ `GPIO34`), Proteus tự hiểu là một dây. `+5V`, `+3.3V` dùng terminal **POWER**, đất dùng **GROUND**. File gốc để vẽ lại hình: `nguon-hinh/so_do_proteus.py`.
+Sơ đồ chia thành từng khối, nối với ESP32 bằng nhãn cùng tên. Trong Proteus chọn **Terminals Mode → DEFAULT**, đặt terminal cạnh chân ESP32 và cạnh linh kiện rồi đặt cùng tên (ví dụ `GPIO34`), Proteus tự hiểu là một dây. `+5V`, `+3.3V` dùng terminal **POWER**, đất dùng **GROUND**. File gốc để vẽ lại hình: `nguon-hinh/so_do_proteus.py`.
 
 > **Lưu ý relay:** trong Proteus relay được kéo bằng transistor Q2, GPIO16 mức CAO thì relay hút. Khi nạp code để mô phỏng, sửa `RELAY_KICH_MUC_THAP = false` trong `CauHinh.h`. Mạch thật dùng module relay kích mức thấp thì để `true`.
 
@@ -39,8 +36,6 @@ Sơ đồ chia 8 khối, nối với ESP32 bằng nhãn cùng tên. Trong Proteu
 | Chân ESP32 | Nối tới |
 |---|---|
 | GPIO34 | Nút giữa R1 (10 kΩ) / R2 (20 kΩ) / C 100 nF |
-| GPIO35 | Cầu chia 47 kΩ / 10 kΩ từ nguồn 12V adapter (phía trước công tắc giả lập mất điện) |
-| GPIO39 (VN) | Cầu chia 47 kΩ / 10 kΩ từ cực (+) pin 12V |
 | GPIO18 / 21 | LED xanh / đỏ qua 220 Ω |
 | GPIO23 | 1 kΩ đến cực B của transistor còi |
 | GPIO13 | Chân tín hiệu servo |
@@ -83,4 +78,4 @@ Khi chạy mô phỏng, bấm chuột vào nút BUTTON để nhấn. Nếu muố
 | 5 | Bấm nút RESET | **Bình thường**: LED xanh, còi tắt, quạt tắt, servo về 0°, van mở lại, bíp ngắn 0,3 s |
 | 6 | Kéo nồng độ để ADC > 2000, giữ nguyên rồi bấm RESET | Còi tắt; vẫn LED đỏ, quạt chạy, van đóng |
 | 7 | Rút dây vào GPIO34 (ADC ≈ 0) | Sau 3 s: chuyển sang **rò gas** (LED đỏ, van đóng) vì không đo được nồng độ. Bấm RESET chỉ tắt còi, phải nối dây lại rồi bấm lần nữa mới về bình thường |
-| 8 | Ngắt công tắc nguồn 12V adapter | Serial Monitor: `dien_luoi = 0` |
+| 8 | Ngắt công tắc SW1 (mất điện) | Mạch tắt, relay nhả, đèn 12V tắt: van đóng |

@@ -7,7 +7,7 @@ Hệ thống chỉ dùng một ngưỡng, mặc định `2000`. Đây chỉ là 
 Firmware in ra Serial (115200 baud) một dòng CSV mỗi giây:
 
 ```
-ms,adc_tho,adc_loc,trang_thai,van_mo,quat,goc_cua,dien_luoi,ap_pin,wifi
+ms,adc_tho,adc_loc,trang_thai,van_mo,quat,goc_cua,wifi
 ```
 
 `trang_thai`: 0 = khởi động, 1 = bình thường, 2 = rò gas.
@@ -53,14 +53,13 @@ Công thức sai số tương đối: ε = |X_đo − X_chuẩn| / X_chuẩn × 
 | Từ lúc đổi trạng thái đến lúc nhận tin Telegram | Đồng hồ điện thoại | ... s |
 | Phát hiện lỗi khi rút dây AO | Theo thiết kế: 3 s | ... s |
 
-### 3.3 Nguồn dự phòng, khóa van và tin nhắn cảnh báo
+### 3.3 Khóa van và tin nhắn cảnh báo
 
 | Kịch bản | Kết quả mong đợi | Đạt? |
 |---|---|---|
-| Rút adapter khi đang chạy | Không khởi động lại; nhận tin "Mất điện lưới" | |
-| Cắm lại adapter | Nhận tin "Đã có điện lưới trở lại" | |
 | Ngắt Wi-Fi rồi tạo cảnh báo | Còi, quạt, van vẫn hoạt động; có mạng lại thì nhận đủ tin | |
 | Gas tan nhưng chưa bấm RESET | Vẫn LED đỏ, van đóng, quạt chạy; nhận tin "Nồng độ đã xuống dưới ngưỡng" | |
 | Bấm nút RESET sau khi gas tan | LED xanh, quạt tắt, cửa đóng, van mở; nhận tin "Đã RESET" | |
 | Bấm nút RESET khi còn gas | Còi tắt, vẫn LED đỏ, van đóng, quạt chạy; nhận tin "Đã tắt còi" | |
-| Rút toàn bộ nguồn | Van tự đóng (van thường đóng) | |
+| Rút adapter khi đang chạy | Hệ thống tắt, van tự đóng (van thường đóng) | |
+| Cắm lại adapter | Làm nóng 30 s, van vẫn đóng; xong thì về bình thường, nhận tin "Hệ thống đã khởi động" | |

@@ -39,12 +39,6 @@ namespace {
       case LoaiSuKien::HET_GAS_CHO_RESET:
         return "✅ Nồng độ gas đã xuống dưới ngưỡng" + adc + ".\n"
                "Hệ thống vẫn giữ đèn đỏ, van đóng, quạt chạy. Kiểm tra bếp rồi bấm nút RESET để hoạt động lại bình thường.";
-      case LoaiSuKien::MAT_DIEN_LUOI:
-        return "🔌 Mất điện lưới! Hệ thống đang chạy bằng pin dự phòng (" + String(k.phanTramPin) + "%).";
-      case LoaiSuKien::CO_DIEN_LAI:
-        return "🔌 Đã có điện lưới trở lại. Pin đang được sạc.";
-      case LoaiSuKien::PIN_YEU:
-        return "🪫 Pin dự phòng yếu (" + String(k.phanTramPin) + "%). Khi pin cạn, van gas thường đóng sẽ tự đóng lại.";
       case LoaiSuKien::DA_RESET:
         return "🔄 Đã RESET: đèn xanh, quạt tắt, cửa sổ đóng, van gas mở lại. Hệ thống hoạt động bình thường.";
       case LoaiSuKien::TAT_COI_CON_GAS:

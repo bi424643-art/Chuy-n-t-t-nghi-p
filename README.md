@@ -1,12 +1,11 @@
 # Hệ thống cảnh báo rò rỉ khí gas và tự động khóa van khu vực nhà bếp (ESP32)
 
-Hệ thống dùng ESP32 và cảm biến MQ-2 để phát hiện rò rỉ gas, cảnh báo tại chỗ bằng LED và còi, mở cửa sổ bằng servo, hút khí bằng quạt qua L298N. Ngoài ra hệ thống có ba chức năng:
+Hệ thống dùng ESP32 và cảm biến MQ-2 để phát hiện rò rỉ gas, cảnh báo tại chỗ bằng LED và còi, mở cửa sổ bằng servo, hút khí bằng quạt qua L298N. Ngoài ra hệ thống có hai chức năng:
 
 | Chức năng | Giải quyết vấn đề |
 |---|---|
-| 📱 **Gửi tin nhắn cảnh báo qua Telegram** | Vắng nhà vẫn biết bếp đang rò gas, mất điện hoặc pin yếu |
-| 🔒 **Van điện từ khóa gas (thường đóng)** | Cắt tận gốc nguồn gas khi rò gas, khi cảm biến hỏng hoặc khi mất điện hoàn toàn |
-| 🔋 **Nguồn dự phòng UPS 3 × 18650** | Hệ thống vẫn chạy khi mất điện lưới; báo mất điện và pin yếu; pin cạn thì van thường đóng tự đóng |
+| 📱 **Gửi tin nhắn cảnh báo qua Telegram** | Vắng nhà vẫn biết bếp đang rò gas hoặc cảm biến bị lỗi |
+| 🔒 **Van điện từ khóa gas (thường đóng)** | Cắt tận gốc nguồn gas khi rò gas, khi cảm biến hỏng hoặc khi mất điện |
 
 Hệ thống chỉ có 2 trạng thái (xanh: bình thường, đỏ: rò gas) với 1 ngưỡng, và 1 nút RESET để đưa hệ thống về bình thường sau sự cố. Phần mềm còn có: vùng trễ (hysteresis) cho điều kiện RESET; tự phát hiện lỗi cảm biến; tách phần gửi tin Telegram sang lõi 0 của ESP32 để mất mạng không ảnh hưởng xử lý tại chỗ.
 
@@ -20,7 +19,6 @@ firmware/                     Code ESP32 (PlatformIO + Arduino IDE)
     CauHinh.h                 Chân kết nối, ngưỡng, thời gian (chỉnh tại đây)
     CamBienGas.*              Đọc MQ-2, lọc trung bình trượt, phát hiện lỗi
     ChapHanh.*                LED, còi, servo, quạt L298N, van gas
-    NguonDuPhong.*            Giám sát điện lưới và pin
     CanhBaoTuXa.*             Wi-Fi + gửi tin Telegram (tác vụ FreeRTOS, lõi 0)
     ChiaSe.h                  Kiểu dữ liệu dùng chung giữa 2 lõi
     BiMat_mau.h               Mẫu thông tin Wi-Fi / token (copy thành BiMat.h)

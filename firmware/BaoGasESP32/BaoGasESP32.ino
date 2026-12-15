@@ -2,7 +2,7 @@
  * ===========================================================================
  *  HE THONG GIAM SAT RO RI KHI GAS NHA BEP
  *  Canh bao tai cho + thong gio tu dong + khoa van gas + gui canh bao qua
- *  Telegram + nguon du phong UPS - Vi dieu khien ESP32
+ *  Telegram - Vi dieu khien ESP32
  * ===========================================================================
  *  Kien truc phan mem:
  *   - Loi 1 (loop): doc MQ-2 moi 100 ms, loc trung binh truot, xet nguong,
@@ -27,12 +27,10 @@
 #include "ChiaSe.h"
 #include "CamBienGas.h"
 #include "ChapHanh.h"
-#include "NguonDuPhong.h"
 #include "CanhBaoTuXa.h"
 
 CamBienGas   camBien;
 ChapHanh     chapHanh;
-NguonDuPhong nguon;
 
 TrangThai   trangThai = TrangThai::KHOI_DONG;
 LyDoBaoDong lyDo = LyDoBaoDong::KHONG;
@@ -43,12 +41,9 @@ bool     daBaoHetGas = false;        // Da nhan "gas da tan, hay bam RESET" chua
 uint32_t bipXacNhanDen = 0;          // Tieng bip phan hoi khi bam nut
 uint32_t lanNhacLaiCuoi = 0;
 
-bool coDienLuoiTruoc = true;
-bool daBaoPinYeu = false;
-
 // ---------------------------------------------------------------------------
 void phatSuKien(LoaiSuKien loai) {
-  SuKien k{loai, trangThai, lyDo, camBien.adcLoc(), nguon.phanTramPin(), camBien.dangLoi()};
+  SuKien k{loai, trangThai, lyDo, camBien.adcLoc(), camBien.dangLoi()};
   CanhBaoTuXa::guiSuKien(k);
 }
 
@@ -126,21 +121,6 @@ void xuLyNutReset(uint32_t bayGio) {
   }
 }
 
-void giamSatNguon(uint32_t bayGio) {
-  if (!CO_MODULE_UPS || !nguon.capNhat(bayGio)) return;
-
-  if (nguon.coDienLuoi() != coDienLuoiTruoc) {
-    coDienLuoiTruoc = nguon.coDienLuoi();
-    phatSuKien(coDienLuoiTruoc ? LoaiSuKien::CO_DIEN_LAI : LoaiSuKien::MAT_DIEN_LUOI);
-    if (coDienLuoiTruoc) daBaoPinYeu = false;
-  }
-  // Van thuong dong (NC) tu dong lai khi pin can, nen chi can bao truoc
-  if (!nguon.coDienLuoi() && nguon.pinYeu() && !daBaoPinYeu) {
-    daBaoPinYeu = true;
-    phatSuKien(LoaiSuKien::PIN_YEU);
-  }
-}
-
 // ---------------------------------------------------------------------------
 // Xuat tin hieu ra co cau chap hanh theo trang thai hien tai.
 void dieuKhienDauRa(uint32_t bayGio) {
@@ -188,10 +168,10 @@ void ghiLog(uint32_t bayGio) {
   // Dong CSV de ve do thi bang Serial Plotter / Excel khi lam bao cao
   if (bayGio - lanLogCuoi >= CHU_KY_GHI_LOG_MS) {
     lanLogCuoi = bayGio;
-    Serial.printf("%lu,%u,%u,%u,%d,%u,%u,%d,%.2f,%d\n",
+    Serial.printf("%lu,%u,%u,%u,%d,%u,%u,%d\n",
                   (unsigned long)bayGio, camBien.adcTho(), camBien.adcLoc(),
                   (unsigned)trangThai, chapHanh.vanDangMo(), chapHanh.tocDoQuat(),
-                  chapHanh.gocCua(), nguon.coDienLuoi(), nguon.dienApPin(),
+                  chapHanh.gocCua(),
                   CanhBaoTuXa::daKetNoiWifi());
   }
 }
@@ -203,19 +183,17 @@ void setup() {
   pinMode(PIN_NUT_RESET, INPUT_PULLUP);
 
   camBien.batDau();
-  if (CO_MODULE_UPS) nguon.batDau();
   CanhBaoTuXa::batDau();
 
   thoiDiemKhoiDong = millis();
   Serial.println("# He thong bao gas ESP32 - dang lam nong cam bien MQ-2...");
-  Serial.println("ms,adc_tho,adc_loc,trang_thai,van_mo,quat,goc_cua,dien_luoi,ap_pin,wifi");
+  Serial.println("ms,adc_tho,adc_loc,trang_thai,van_mo,quat,goc_cua,wifi");
 }
 
 void loop() {
   uint32_t bayGio = millis();
 
   if (camBien.capNhat(bayGio)) capNhatTrangThai(bayGio);
-  giamSatNguon(bayGio);
   xuLyNutReset(bayGio);
   nhacLaiKhiRoGas(bayGio);
   dieuKhienDauRa(bayGio);

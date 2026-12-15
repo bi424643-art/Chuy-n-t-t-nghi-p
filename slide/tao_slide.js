@@ -173,7 +173,7 @@ async function suaDoanVan(file) {
           { text: "Mã số sinh viên: ……………………………", options: { breakLine: true } },
           { text: "Giảng viên hướng dẫn: ……………………………" }],
      { x: 0.6, y: 3.95, w: 8.8, h: 1.0, fontSize: 15, color: "CBD2D9", paraSpaceAfter: 4 });
-  s.addNotes("Giới thiệu tên đề tài. Hệ thống dùng ESP32 và cảm biến MQ-2 để phát hiện rò rỉ gas, tự cảnh báo và thông gió tại chỗ, tự động khóa van gas bằng van điện từ 12V thường đóng, có nguồn dự phòng UPS để chạy khi mất điện, và gửi tin nhắn cảnh báo về điện thoại qua Telegram.");
+  s.addNotes("Giới thiệu tên đề tài. Hệ thống dùng ESP32 và cảm biến MQ-2 để phát hiện rò rỉ gas, tự cảnh báo và thông gió tại chỗ, tự động khóa van gas bằng van điện từ 12V thường đóng và gửi tin nhắn cảnh báo về điện thoại qua Telegram.");
 
   // =================================================================== 2. LY DO
   s = noiDung("Lý do chọn đề tài", "Mở đầu");
@@ -187,26 +187,25 @@ async function suaDoanVan(file) {
     { h: "Hạn chế của các giải pháp hiện có" },
     { b: ["Phụ thuộc con người:", " phần lớn gia đình phát hiện rò rỉ bằng cách ngửi mùi, không có tác dụng vào ban đêm hoặc khi vắng nhà."] },
     { b: ["Đầu báo gas độc lập:", " chỉ hú còi tại chỗ, không thông gió và không cắt được nguồn gas."] },
-    { b: ["Mô hình tự chế dùng vi điều khiển:", " thường chỉ báo tại chỗ hoặc thêm quạt hút, chưa báo được về điện thoại, chưa khóa van gas và ngừng hoạt động khi mất điện."] },
+    { b: ["Mô hình tự chế dùng vi điều khiển:", " thường chỉ báo tại chỗ hoặc thêm quạt hút, chưa báo được về điện thoại và chưa khóa được van gas."] },
     { h: "Tính cấp thiết" },
-    { p: "Bếp gia đình cần một hệ thống phát hiện rò rỉ sớm, tự thông gió, tự cô lập nguồn gas, báo cho chủ nhà khi vắng nhà và vẫn chạy khi mất điện lưới. Đề tài hướng tới một hệ thống đáp ứng đủ các yêu cầu đó với chi phí phù hợp hộ gia đình." },
+    { p: "Bếp gia đình cần một hệ thống phát hiện rò rỉ sớm, tự thông gió, tự cô lập nguồn gas, báo cho chủ nhà khi vắng nhà và vẫn khóa được gas khi mất điện. Đề tài hướng tới một hệ thống đáp ứng đủ các yêu cầu đó với chi phí phù hợp hộ gia đình." },
   ], { x: 5.1, y: 1.0, w: 4.4, h: 4.1, fontSize: 13 });
-  s.addNotes("Trình bày thực trạng, cơ chế gây nổ của LPG, rồi đi qua từng hạn chế. Các hạn chế thường gặp (không báo về điện thoại, không khóa van, mất điện thì tắt) là những điểm đề tài tập trung giải quyết.");
+  s.addNotes("Trình bày thực trạng, cơ chế gây nổ của LPG, rồi đi qua từng hạn chế. Các hạn chế thường gặp (không báo về điện thoại, không khóa van) là những điểm đề tài tập trung giải quyết.");
 
   // =================================================================== 3. MUC TIEU
   s = noiDung("Mục tiêu đề tài", "Mở đầu");
   vb(s, [
     { h: "1. Mục tiêu tổng quát" },
-    { p: "Nghiên cứu, thiết kế và thi công mô hình hệ thống cảnh báo rò rỉ khí gas cho bếp gia đình dùng vi điều khiển ESP32 và cảm biến MQ-2. Hệ thống tự xử lý tại chỗ (cảnh báo, thông gió, khóa van gas), gửi cảnh báo về điện thoại qua Telegram và tiếp tục hoạt động khi mất điện lưới nhờ nguồn dự phòng." },
+    { p: "Nghiên cứu, thiết kế và thi công mô hình hệ thống cảnh báo rò rỉ khí gas cho bếp gia đình dùng vi điều khiển ESP32 và cảm biến MQ-2. Hệ thống tự xử lý tại chỗ (cảnh báo, thông gió, khóa van gas), gửi cảnh báo về điện thoại qua Telegram. Van gas loại thường đóng nên khi mất điện gas vẫn được khóa." },
     { h: "2. Mục tiêu cụ thể" },
     { b: ["Thu nhận và xử lý tín hiệu:", " đọc điện áp ngõ ra MQ-2 bằng ADC 12-bit, lọc nhiễu bằng trung bình trượt, so với một ngưỡng hiệu chuẩn thực nghiệm để phân 2 trạng thái: bình thường và rò gas."] },
     { b: ["Cảnh báo và thông gió tại chỗ:", " điều khiển LED xanh, đỏ, còi báo, servo MG90S mở cửa sổ 90° và quạt hút qua mạch cầu H L298N."] },
-    { b: ["Tự động khóa van gas:", " dùng van điện từ 12V thường đóng điều khiển qua relay; van đóng khi rò gas, khi lỗi cảm biến, khi mất điện hoàn toàn và chỉ mở lại khi người dùng bấm nút RESET."] },
-    { b: ["Gửi cảnh báo về điện thoại:", " nhắn tin Telegram cho chủ nhà khi phát hiện rò gas, khi mất điện và khi pin yếu."] },
-    { b: ["Nguồn dự phòng:", " mạch UPS 12V với 3 pin 18650, ESP32 giám sát điện lưới và dung lượng pin, báo pin yếu khi còn dưới 20%."] },
+    { b: ["Tự động khóa van gas:", " dùng van điện từ 12V thường đóng điều khiển qua relay; van đóng khi rò gas, khi lỗi cảm biến, khi mất điện và chỉ mở lại khi người dùng bấm nút RESET."] },
+    { b: ["Gửi cảnh báo về điện thoại:", " nhắn tin Telegram cho chủ nhà khi phát hiện rò gas hoặc lỗi cảm biến, và khi gas đã tan để chủ nhà kiểm tra rồi bấm RESET."] },
     { b: ["Độ tin cậy:", " phân tích nhiễu, sai số ADC, độ trễ; xây dựng cơ chế phát hiện lỗi cảm biến và hạn chế báo động giả."] },
   ], { x: 0.5, y: 1.0, w: 9.0, h: 4.15, fontSize: 13 });
-  s.addNotes("Đi lần lượt sáu mục tiêu cụ thể: thu nhận tín hiệu, cảnh báo và thông gió tại chỗ, khóa van, gửi cảnh báo về điện thoại, nguồn dự phòng và độ tin cậy.");
+  s.addNotes("Đi lần lượt năm mục tiêu cụ thể: thu nhận tín hiệu, cảnh báo và thông gió tại chỗ, khóa van, gửi cảnh báo về điện thoại và độ tin cậy.");
 
   // =================================================================== 4. DOI TUONG: KHU VUC BEP DUNG GAS LPG
   s = noiDung("Đối tượng nghiên cứu: khu vực bếp dùng gas LPG", "Mở đầu");
@@ -228,13 +227,13 @@ async function suaDoanVan(file) {
     [5.15, 3.1, "Yêu cầu đặt ra cho hệ thống", H.accent2, [
       { b: "Đặt cảm biến ở thấp, gần bình gas và bếp." },
       { b: "Tự xử lý tại chỗ khi không có người: khóa van gas, mở cửa sổ, hút khí ra ngoài." },
-      { b: "Báo về điện thoại khi chủ nhà vắng; vẫn hoạt động khi mất điện lưới." },
+      { b: "Báo về điện thoại khi chủ nhà vắng; mất điện thì van phải tự khóa gas." },
     ]],
   ].forEach(([x, y, t, mau, nd], i) => {
     the(s, x, y, 4.35, 1.95, { ten: "the-doi-tuong-" + i, vien: mau, nen: "FFFFFF" });
     vb(s, [{ h: t }, ...nd], { x: x + 0.15, y: y + 0.08, w: 4.05, h: 1.8, fontSize: 13 });
   });
-  s.addNotes("Đối tượng của đề tài là khu vực bếp dùng gas LPG. Khí LPG nặng hơn không khí nên khi rò rỉ sẽ đọng ở sát sàn; chỉ cần nồng độ khoảng 1,8 % thể tích và một tia lửa là có thể cháy nổ. Rò rỉ thường đến từ ống dẫn, khớp nối, van điều áp, hoặc lửa bị tắt khi van còn mở. Từ đó đặt ra các yêu cầu: cảm biến đặt thấp, hệ thống tự khóa van và thông gió, báo về điện thoại và chạy được khi mất điện.");
+  s.addNotes("Đối tượng của đề tài là khu vực bếp dùng gas LPG. Khí LPG nặng hơn không khí nên khi rò rỉ sẽ đọng ở sát sàn; chỉ cần nồng độ khoảng 1,8 % thể tích và một tia lửa là có thể cháy nổ. Rò rỉ thường đến từ ống dẫn, khớp nối, van điều áp, hoặc lửa bị tắt khi van còn mở. Từ đó đặt ra các yêu cầu: cảm biến đặt thấp, hệ thống tự khóa van và thông gió, báo về điện thoại, và khi mất điện thì van tự khóa gas.");
 
   // =================================================================== 4b. PHAM VI
   s = noiDung("Phạm vi nghiên cứu", "Mở đầu");
@@ -245,7 +244,6 @@ async function suaDoanVan(file) {
     { b: "Cảm biến khí MQ-2, vi điều khiển ESP32 DevKit V1." },
     { b: "Cảnh báo tại chỗ bằng LED và còi; servo MG90S mở cửa sổ; quạt hút DC 12V qua mạch cầu H L298N." },
     { b: "Van điện từ 12V thường đóng điều khiển qua relay." },
-    { b: "Nguồn dự phòng: mạch UPS 12V dùng pin Li-ion 18650." },
     { b: "Gửi tin nhắn cảnh báo qua Telegram." },
   ], { x: 0.7, y: 1.2, w: 3.95, h: 3.05, fontSize: 14 });
   vb(s, [
@@ -254,8 +252,9 @@ async function suaDoanVan(file) {
     { b: "So sánh giá trị ADC với một ngưỡng hiệu chuẩn trên mô hình, chia 2 trạng thái bình thường và rò gas; không đo nồng độ ppm tuyệt đối." },
     { b: "Tin nhắn cảnh báo chỉ gửi được khi có Wi-Fi và Internet." },
     { b: "Quạt hút, relay trong mô hình là loại thông thường, chưa đạt chuẩn chống cháy nổ." },
+    { b: "Không có nguồn dự phòng: mất điện thì van tự đóng, còi và quạt ngừng." },
   ], { x: 5.35, y: 1.2, w: 3.95, h: 3.05, fontSize: 14 });
-  s.addNotes("Nêu rõ giới hạn của mô hình để hội đồng nắm phạm vi: không đo ppm, cần Wi-Fi để gửi tin nhắn cảnh báo, linh kiện chấp hành chưa đạt chuẩn chống cháy nổ.");
+  s.addNotes("Nêu rõ giới hạn của mô hình để hội đồng nắm phạm vi: không đo ppm, cần Wi-Fi để gửi tin nhắn cảnh báo, linh kiện chấp hành chưa đạt chuẩn chống cháy nổ, không có pin dự phòng nên an toàn khi mất điện dựa vào van thường đóng.");
 
   // =================================================================== 6. CO SO LY THUYET - MQ-2
   pres.addSection({ title: "Cơ sở lý thuyết" });
@@ -286,7 +285,7 @@ async function suaDoanVan(file) {
     { h: "Thông số chính của ESP32 DevKit V1" },
     { b: "CPU Xtensa LX6 hai lõi, xung nhịp tối đa 240 MHz, 520 KB SRAM, bộ nhớ Flash 4 MB." },
     { b: "Tích hợp Wi-Fi 802.11 b/g/n và Bluetooth, không cần module mạng rời." },
-    { b: "Hai bộ ADC 12-bit kiểu SAR, giá trị 0–4095. ADC2 dùng chung phần cứng với Wi-Fi nên không đọc được khi Wi-Fi đang bật; đề tài chỉ dùng các chân ADC1 (GPIO34, 35, 39)." },
+    { b: "Hai bộ ADC 12-bit kiểu SAR, giá trị 0–4095. ADC2 dùng chung phần cứng với Wi-Fi nên không đọc được khi Wi-Fi đang bật; đề tài chỉ dùng chân ADC1 (GPIO34) cho cảm biến." },
     { b: "Bộ LEDC tạo PWM bằng phần cứng, 16 kênh, tần số và độ phân giải chỉnh được; dùng cho servo (50 Hz) và quạt (1 kHz)." },
     { b: "Chạy hệ điều hành thời gian thực FreeRTOS, cho phép tạo tác vụ và gán tác vụ cho từng lõi." },
   ], { x: 0.5, y: 1.0, w: 5.0, h: 4.15, fontSize: 13 });
@@ -316,9 +315,9 @@ async function suaDoanVan(file) {
   the(s, 6.15, 1.0, 3.35, 4.1, { nen: CAM, ten: "the-ly-do-nc" });
   vb(s, [
     { h: "Lý do chọn loại thường đóng" },
-    { p: "Van thường đóng an toàn khi có sự cố (fail-safe): mất điện lưới và hết pin, ESP32 bị treo hoặc khởi động lại, đứt dây điều khiển relay thì van đều tự đóng, gas bị cô lập." },
+    { p: "Van thường đóng an toàn khi có sự cố (fail-safe): mất điện, ESP32 bị treo hoặc khởi động lại, đứt dây điều khiển relay thì van đều tự đóng, gas bị cô lập." },
     { h: "Nhược điểm và cách xử lý" },
-    { b: "Phải cấp điện liên tục để giữ van mở, công suất khoảng 6 W, cuộn dây nóng lên khi làm việc lâu. Khi chạy bằng pin, phần này chiếm phần lớn điện năng nên hệ thống tự khóa van khi pin yếu." },
+    { b: "Phải cấp điện liên tục để giữ van mở, công suất khoảng 6 W, cuộn dây nóng lên khi làm việc lâu; cần chọn van có cuộn dây chịu được cấp điện liên tục." },
     { b: "Khi ngắt, cuộn dây sinh điện áp cảm ứng lớn; diode 1N4007 mắc song song ngược với cuộn dây để dập xung này, bảo vệ tiếp điểm relay." },
   ], { x: 6.35, y: 1.15, w: 3.0, h: 3.85, fontSize: 12.5 });
   s.addNotes("Nhấn mạnh lý do chọn van thường đóng: mọi sự cố làm mất điện cuộn van đều dẫn đến khóa gas. Phân biệt van tác động trực tiếp và gián tiếp để giải thích yêu cầu chọn van.");
@@ -338,19 +337,18 @@ async function suaDoanVan(file) {
     const ML = (x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, { x: Math.min(x1, x2), y: Math.min(y1, y2),
       w: Math.abs(x2 - x1) || 0.0001, h: Math.abs(y2 - y1) || 0.0001, flipH: x2 < x1, flipV: y2 < y1,
       line: { color: "000000", width: 2.25, endArrowType: "triangle" } });
-    khoiSD(0.6, 1.4, 2.3, 0.7, "KHỐI CẢM BIẾN", "(MQ-2)", false, "sd-cam-bien");
-    khoiSD(0.6, 2.45, 2.3, 0.7, "KHỐI NHẬP LỆNH", "(nút RESET)", true, "sd-nut");
-    khoiSD(0.6, 3.5, 2.3, 0.7, "KHỐI GIÁM SÁT NGUỒN", "(điện lưới, điện áp pin)", true, "sd-giam-sat");
+    khoiSD(0.6, 1.6, 2.3, 0.7, "KHỐI CẢM BIẾN", "(MQ-2)", false, "sd-cam-bien");
+    khoiSD(0.6, 3.1, 2.3, 0.7, "KHỐI NHẬP LỆNH", "(nút RESET)", true, "sd-nut");
     khoiSD(3.85, 1.4, 2.3, 2.8, "KHỐI XỬ LÝ\nTRUNG TÂM", "(ESP32)", false, "sd-esp32");
     khoiSD(7.1, 1.4, 2.4, 1.2, "KHỐI CHẤP HÀNH", "(LED, còi, servo mở cửa,\nquạt hút, van điện từ 12V)", false, "sd-chap-hanh");
     khoiSD(7.1, 3.0, 2.4, 1.2, "KHỐI GỬI CẢNH BÁO", "(Wi-Fi, Telegram,\nđiện thoại chủ nhà)", true, "sd-tu-xa");
-    khoiSD(3.85, 4.45, 2.3, 0.6, "KHỐI NGUỒN", "(adapter 12V, UPS, LM2596)", true, "sd-nguon");
-    ML(2.9, 1.75, 3.85, 1.75); ML(2.9, 2.8, 3.85, 2.8); ML(2.9, 3.85, 3.85, 3.85);
+    khoiSD(3.85, 4.45, 2.3, 0.6, "KHỐI NGUỒN", "(adapter 12V, LM2596)", true, "sd-nguon");
+    ML(2.9, 1.95, 3.85, 1.95); ML(2.9, 3.45, 3.85, 3.45);
     ML(6.15, 2.0, 7.1, 2.0);
     ML(6.15, 3.6, 7.1, 3.6);
     ML(5.0, 4.45, 5.0, 4.2);
   }
-  s.addNotes("Hệ thống gồm khối cảm biến, khối xử lý trung tâm và khối chấp hành, cùng các khối: nút RESET để đưa hệ thống về bình thường, giám sát nguồn để biết mất điện lưới và mức pin, khối gửi cảnh báo qua Telegram, và khối nguồn có UPS. Khối chấp hành có thêm van điện từ 12V thường đóng. Sơ đồ khối chi tiết có số chân: docs/hinh/so-do-khoi.png.");
+  s.addNotes("Hệ thống gồm khối cảm biến, khối xử lý trung tâm và khối chấp hành, cùng các khối: nút RESET để đưa hệ thống về bình thường, khối gửi cảnh báo qua Telegram và khối nguồn (adapter 12V, mạch hạ áp LM2596). Khối chấp hành có thêm van điện từ 12V thường đóng. Sơ đồ khối chi tiết có số chân: docs/hinh/so-do-khoi.png.");
 
   // =================================================================== 13. CHUC NANG CAC KHOI
   s = noiDung("Chức năng các khối", "Thiết kế hệ thống");
@@ -361,11 +359,10 @@ async function suaDoanVan(file) {
     ["Nhập lệnh", "Nút RESET (GPIO32)", "Về bình thường khi ADC < 1880: tắt quạt, đóng cửa, mở van"],
     ["Cảnh báo tại chỗ", "LED xanh, đỏ; còi 5V qua S8050", "Xanh: bình thường; đỏ và còi hú: rò gas"],
     ["Thông gió", "Servo MG90S; quạt 12V qua L298N", "Mở cửa sổ 90°, hút gas ra ngoài với tốc độ tối đa"],
-    ["Cô lập nguồn gas", "Relay 5V, van điện từ 12V thường đóng, 1N4007", "Đóng van khi rò gas, lỗi cảm biến hoặc mất hết nguồn"],
-    ["Giám sát nguồn", "Cầu chia 47 kΩ/10 kΩ vào GPIO35, GPIO39", "Phát hiện mất điện lưới, đo điện áp và phần trăm pin"],
-    ["Nguồn", "Adapter 12V-2A, UPS 3 × 18650, LM2596", "12 V cho quạt, van; 5 V cho ESP32, cảm biến, servo, relay"],
-    ["Gửi cảnh báo", "Router Wi-Fi, Telegram", "Nhắn tin báo rò gas, mất điện, pin yếu về điện thoại"],
-  ], { dam0: true, bang: { colW: [1.75, 3.0, 4.25], rowH: 0.39, fontSize: 12 } });
+    ["Cô lập nguồn gas", "Relay 5V, van điện từ 12V thường đóng, 1N4007", "Đóng van khi rò gas, lỗi cảm biến hoặc mất điện"],
+    ["Nguồn", "Adapter 12V-2A, LM2596", "12 V cho quạt, van; 5 V cho ESP32, cảm biến, servo, relay"],
+    ["Gửi cảnh báo", "Router Wi-Fi, Telegram", "Nhắn tin báo rò gas, lỗi cảm biến về điện thoại"],
+  ], { dam0: true, bang: { colW: [1.75, 3.0, 4.25], rowH: 0.42, fontSize: 12 } });
   s.addNotes("Đi lần lượt từng khối theo sơ đồ khối.");
 
   // =================================================================== 14. BANG CHAN
@@ -373,19 +370,17 @@ async function suaDoanVan(file) {
   bang(s, [
     ["Chân ESP32", "Nối tới", "Ghi chú"],
     ["GPIO34 (ADC1)", "MQ-2 AO qua cầu chia 10 kΩ/20 kΩ", "Tụ lọc 100 nF xuống GND"],
-    ["GPIO35 (ADC1)", "Adapter 12V qua cầu chia 47 kΩ/10 kΩ", "Phát hiện mất điện lưới"],
-    ["GPIO39 (ADC1)", "Cực dương khối pin 3S qua cầu chia 47 kΩ/10 kΩ", "Tính phần trăm pin dự phòng"],
     ["GPIO32", "Nút RESET xuống GND", "INPUT_PULLUP, chống dội 40 ms"],
     ["GPIO18, 21", "LED xanh, đỏ", "Nối tiếp 220 Ω"],
     ["GPIO23", "Còi 5V qua transistor S8050", "Điện trở nền 1 kΩ"],
     ["GPIO13", "Servo MG90S (dây tín hiệu màu cam)", "PWM 50 Hz, 0° và 90°"],
     ["GPIO14, 27, 26", "L298N: ENA, IN1, IN2", "ENA nhận PWM 1 kHz"],
     ["GPIO16", "Module relay, tiếp điểm NO cấp 12 V cho van", "Kích mức thấp; relay hút thì van mở"],
-    ["VIN, GND", "5 V từ LM2596, GND chung toàn mạch", "Tải 12 V lấy trực tiếp từ UPS"],
-  ], { bang: { colW: [1.8, 3.9, 3.3], rowH: 0.34, fontSize: 12 } });
+    ["VIN, GND", "5 V từ LM2596, GND chung toàn mạch", "Quạt, van lấy 12 V trực tiếp từ adapter"],
+  ], { bang: { colW: [1.8, 3.9, 3.3], rowH: 0.38, fontSize: 12 } });
   chu(s, "Sơ đồ nối dây chi tiết: docs/hinh/so-do-noi-day.png",
      { x: 0.5, y: 5.0, w: 9.0, h: 0.22, fontSize: 10.5, color: C.accent6, italic: true });
-  s.addNotes("Tín hiệu analog chỉ dùng ADC1 (GPIO34, 35, 39) vì ADC2 không dùng được khi bật Wi-Fi. GPIO34, 35, 39 là chân chỉ vào, không có điện trở kéo trong, phù hợp đọc analog.");
+  s.addNotes("Tín hiệu cảm biến đưa vào GPIO34 thuộc ADC1 vì ADC2 không dùng được khi bật Wi-Fi. GPIO34 là chân chỉ vào, không có điện trở kéo trong, phù hợp đọc analog.");
 
   // =================================================================== 15. NGUYEN LY 1
   s = noiDung("Sơ đồ nguyên lý: khối cảm biến và khối cảnh báo", "Thiết kế hệ thống");
@@ -415,23 +410,6 @@ async function suaDoanVan(file) {
   ], { x: 5.1, y: 3.3, w: 4.4, h: 1.85, fontSize: 12.5 });
   s.addNotes("Cách nối van vào tiếp điểm NO là chủ ý: trạng thái mặc định của mọi linh kiện khi có sự cố (relay nhả, van không có điện) đều là khóa gas.");
 
-  // =================================================================== 17. NGUON DU PHONG
-  s = noiDung("Sơ đồ nguyên lý: khối nguồn dự phòng", "Thiết kế hệ thống");
-  await anh(s, "nguyen-ly-nguon-ups.png", 0.5, 0.95, 5.4, 2.05, "nl-nguon");
-  await anh(s, "bieu-do-thoi-gian-pin.png", 6.1, 0.95, 3.4, 2.05, "bd-pin");
-  vb(s, [
-    { h: "Ước tính công suất và thời gian chạy pin" },
-    { p: "Tải nền gồm ESP32 (có Wi-Fi), sợi đốt MQ-2, relay, LED khoảng 2,2 W; van giữ mở thêm khoảng 6 W. Với khoảng 24 Wh pin dùng được, hệ thống chạy khoảng 2,9 giờ khi van mở (8,2 W) và khoảng 11 giờ khi van đóng (2,2 W). Đây là số tính toán lý thuyết, cần đo kiểm chứng trên mô hình." },
-  ], { x: 0.5, y: 3.15, w: 4.5, h: 2.0, fontSize: 12.5 });
-  the(s, 5.25, 3.15, 4.25, 1.95, { nen: CAM, ten: "the-chinh-sach-pin" });
-  vb(s, [
-    { h: "Chính sách năng lượng khi mất điện" },
-    { b: "Mất điện lưới: chuyển sang pin, gửi Telegram báo mất điện." },
-    { b: "Pin còn ≤ 20%: báo pin yếu. Pin cạn hẳn thì van thường đóng tự đóng lại." },
-    { b: "Có điện lại: báo Telegram, pin được sạc lại." },
-  ], { x: 5.4, y: 3.25, w: 4.0, h: 1.8, fontSize: 12.5 });
-  s.addNotes("Pin 2600 mAh, dùng 85%, tổng khoảng 24 Wh. Van chiếm phần lớn điện năng: khi rò gas van đóng nên thời gian chạy pin kéo dài gần gấp 4 lần.");
-
   // =================================================================== 18. PROTEUS
   s = noiDung("Mô phỏng trên Proteus", "Thiết kế hệ thống");
   await anh(s, "so-do-mach-proteus.png", 0.5, 1.0, 4.45, 3.6, "so-do-mach-proteus");
@@ -441,7 +419,6 @@ async function suaDoanVan(file) {
     { h: "Linh kiện thay thế khi mô phỏng" },
     { b: "MQ-2 lấy từ thư viện ngoài; kéo thanh nồng độ trên module để đổi mức gas. Không có thư viện thì thay A0 bằng biến trở 10 kΩ." },
     { b: "Relay và đèn 12 V (LAMP) thay van điện từ: đèn sáng là van mở." },
-    { b: "Công tắc thay tín hiệu có hoặc mất điện lưới vào GPIO35." },
     { b: "Wi-Fi và Telegram không mô phỏng được, kiểm tra trên mạch thật." },
     { b: "Nút RESET: BUTTON nối GPIO32 xuống GND, thêm 10 kΩ kéo lên 3,3 V." },
     { h: "Kịch bản kiểm tra" },
@@ -575,7 +552,7 @@ async function suaDoanVan(file) {
     { h: "Sai số do điện trở chia áp" },
     { p: "Điện trở dung sai ±1% làm hệ số ⅔ lệch tối đa khoảng ±0,7%. Sai lệch này được bù khi hiệu chuẩn ngưỡng trực tiếp trên mô hình." },
     { h: "Vùng phi tuyến của ADC ESP32" },
-    { p: "Dưới khoảng 0,15 V và trên khoảng 3,1 V ADC của ESP32 sai lệch lớn, nên ngưỡng được đặt ở giữa dải. Ngưỡng rò gas 2000 tương ứng V_ADC 1,61 V (V_AO 2,42 V); mức cho phép RESET 1880 tương ứng V_ADC 1,52 V (V_AO 2,27 V). Điện áp nguồn và pin đọc bằng analogReadMilliVolts() có hiệu chuẩn eFuse." },
+    { p: "Dưới khoảng 0,15 V và trên khoảng 3,1 V ADC của ESP32 sai lệch lớn, nên ngưỡng được đặt ở giữa dải. Ngưỡng rò gas 2000 tương ứng V_ADC 1,61 V (V_AO 2,42 V); mức cho phép RESET 1880 tương ứng V_ADC 1,52 V (V_AO 2,27 V)." },
   ], { x: 0.7, y: 1.12, w: 3.95, h: 3.9, fontSize: 12.5 });
   await anh(s, "bieu-do-chia-ap.png", 5.0, 1.0, 4.5, 4.1, "bd-chia-ap");
   s.addNotes("Công thức quy đổi: V_ADC = ADC × 3,3 / 4095; V_AO = V_ADC × 1,5.");
@@ -617,9 +594,8 @@ async function suaDoanVan(file) {
   vb(s, [
     { h: "Kết quả đạt được" },
     { b: "Giám sát MQ-2 qua ADC 12-bit, lọc trung bình trượt, định thời bằng millis(); 1 ngưỡng và 2 trạng thái (xanh, đỏ) dễ vận hành. Cảnh báo bằng LED và còi, mở cửa sổ bằng servo, hút khí bằng quạt qua L298N." },
-    { b: "Gửi tin nhắn Telegram về điện thoại khi phát hiện rò gas, mất điện, pin yếu." },
-    { b: "Tự động khóa van gas bằng van điện từ 12V thường đóng, có cơ chế chốt: van chỉ mở lại khi gas đã dưới ngưỡng và người dùng bấm nút RESET." },
-    { b: "Nguồn dự phòng UPS 3 × 18650, giám sát điện lưới và dung lượng pin, báo pin yếu." },
+    { b: "Gửi tin nhắn Telegram về điện thoại khi phát hiện rò gas hoặc lỗi cảm biến." },
+    { b: "Tự động khóa van gas bằng van điện từ 12V thường đóng, có cơ chế chốt: van chỉ mở lại khi gas đã dưới ngưỡng và người dùng bấm nút RESET. Mất điện thì van tự đóng." },
     { b: "Tăng độ tin cậy bằng vùng trễ, xác nhận lỗi cảm biến, tách phần gửi tin nhắn sang lõi riêng." },
   ], { x: 0.5, y: 1.0, w: 5.5, h: 4.15, fontSize: 12.5 });
   the(s, 6.25, 1.0, 3.25, 4.1, { ten: "the-han-che" });
@@ -629,7 +605,7 @@ async function suaDoanVan(file) {
     { b: "Tin nhắn cảnh báo phụ thuộc Wi-Fi và Internet của gia đình." },
     { b: "Quạt, relay trong mô hình chưa đạt chuẩn chống cháy nổ." },
     { b: "Proteus không mô phỏng được Wi-Fi và Telegram." },
-    { b: "Thời gian chạy pin hiện là số tính toán, cần đo kiểm chứng." },
+    { b: "Không có pin dự phòng: mất điện thì chỉ còn van tự khóa gas, không còn còi, quạt và tin nhắn." },
   ], { x: 6.45, y: 1.15, w: 2.9, h: 3.85, fontSize: 12.5 });
   s.addNotes("Tóm tắt kết quả theo đúng các mục tiêu đã đặt ra, sau đó nêu thẳng các hạn chế còn lại.");
 

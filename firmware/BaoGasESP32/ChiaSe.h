@@ -34,9 +34,6 @@ enum class LoaiSuKien : uint8_t {
   PHAT_HIEN_RO_GAS,     // Vao trang thai RO GAS (do nong do hoac loi cam bien)
   NHAC_LAI_RO_GAS,
   HET_GAS_CHO_RESET,    // Dang RO GAS nhung nong do da xuong duoi nguong: nhac bam RESET
-  MAT_DIEN_LUOI,
-  CO_DIEN_LAI,
-  PIN_YEU,
   DA_RESET,             // Reset thanh cong: ve BINH THUONG
   TAT_COI_CON_GAS       // Bam RESET luc con gas / cam bien loi: chi tat coi, giu nguyen RO GAS
 };
@@ -46,6 +43,5 @@ struct SuKien {
   TrangThai   trangThai;
   LyDoBaoDong lyDo;
   uint16_t    adc;
-  uint8_t     phanTramPin;
   bool        loiCamBien;
 };

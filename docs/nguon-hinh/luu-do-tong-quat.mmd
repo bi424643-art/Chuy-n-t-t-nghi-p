@@ -11,12 +11,11 @@ flowchart TD
   T -- RÒ GAS --> G["Giữ nguyên RÒ GAS<br/>(gas tan thì nhắn Telegram: hãy bấm RESET)"]
   G --> K
   J2 & I --> K{"Bấm nút RESET?"}
-  K -- Không --> P
+  K -- Không --> D
   K -- Có --> R{"ADC &lt; 1880<br/>và cảm biến không lỗi?"}
   R -- Có --> R1["Về BÌNH THƯỜNG: LED xanh, tắt quạt,<br/>servo đóng cửa 0°, MỞ VAN, bíp 0,3 s"]
   R -- Không --> R2["Chỉ tắt còi<br/>giữ nguyên RÒ GAS"]
-  R1 & R2 --> P["Đo điện lưới / pin mỗi 1 s"]
-  P --> D
+  R1 & R2 --> D
   classDef nguy fill:#FFE3E3,stroke:#C92A2A,color:#1F2A37
   classDef an fill:#D3F9D8,stroke:#2F9E44,color:#1F2A37
   classDef default fill:#FFFFFF,stroke:#1F2A37,color:#1F2A37

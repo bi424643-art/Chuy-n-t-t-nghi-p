@@ -94,19 +94,4 @@ ax.set_xlim(0, 5); ax.set_ylim(0, 3.6)
 ax.set_title("Quy đổi ngưỡng qua cầu chia áp 10 kΩ / 20 kΩ", loc="left", fontweight="bold", color=TOI)
 luu(fig, "chia-ap")
 
-# 4) Uoc tinh thoi gian duy tri bang pin du phong
-dung_luong_wh = 3 * 3.6 * 2.6 * 0.85          # 3 cell 2600 mAh, dung duoc ~85%
-tai = {"ESP32 + Wi-Fi": 0.65, "Sợi đốt MQ-2": 0.75, "Relay + LED + còi chờ": 0.45, "Van điện từ (đang mở)": 6.0}
-hieu_suat_buck = 0.85
-p5 = (tai["ESP32 + Wi-Fi"] + tai["Sợi đốt MQ-2"] + tai["Relay + LED + còi chờ"]) / hieu_suat_buck
-kich_ban = {"Van đang MỞ\n(giữ gas cho bếp)": p5 + tai["Van điện từ (đang mở)"], "Van ĐÓNG\n(chỉ giám sát)": p5}
-fig, ax = plt.subplots(figsize=(7.5, 4.2))
-ten = list(kich_ban); gio = [dung_luong_wh / kich_ban[k] for k in ten]
-bars = ax.barh(ten, gio, color=[CAM, TOI], height=0.5)
-for b, g, k in zip(bars, gio, ten):
-    ax.text(b.get_width() + 0.2, b.get_y() + b.get_height() / 2, f"≈ {g:.1f} giờ  ({kich_ban[k]:.1f} W)", va="center", fontsize=12)
-ax.set_xlim(0, max(gio) * 1.45)
-ax.set_title("Ước tính thời gian chạy bằng pin 3 × 18650 (2600 mAh)", loc="left", fontweight="bold", color=TOI)
-ax.set_xlabel(f"Thời gian duy trì (giờ)  —  tính toán lý thuyết, dung lượng dùng được ≈ {dung_luong_wh:.0f} Wh")
-luu(fig, "thoi-gian-pin")
 print("Da ve:", sorted(f for f in os.listdir(RA) if f.startswith("bieu-do")))

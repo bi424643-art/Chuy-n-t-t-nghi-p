@@ -85,7 +85,7 @@ with schemdraw.Drawing(show=False) as d:
     elm.Line().left(1.0).at(rl.GND)
     elm.Ground()
     elm.Line().right(1.4).at(rl.COM)
-    elm.Vdd().label("+12V (UPS)")
+    elm.Vdd().label("+12V (adapter)")
     elm.Line().right(1.4).at(rl.NO)
     a = elm.Dot()
     elm.Line().right(2.6)
@@ -98,19 +98,13 @@ with schemdraw.Drawing(show=False) as d:
     elm.Line().left(2.6).to(g.end)
     luu(d, "van-gas")
 
-# 4) Khoi nguon du phong + mach do dien luoi (phan mo rong)
+# 4) Khoi nguon: adapter 12V -> 12V cho quat, van; LM2596 ha xuong 5V
 with schemdraw.Drawing(show=False) as d:
     d.config(unit=2.2)
     ad = hop([("+", "right", "2/2"), ("–", "right", "1/2")], "ADAPTER 12V-2A", 2.8, 2.0, CAM)
     elm.Line().right(0.5).at(ad["–"])
     elm.Ground()
     elm.Line().right(1.6).at(ad["+"])
-    dmain = elm.Dot()
-    elm.Line().right(1.4)
-    up = hop([("IN", "left", "2/2"), ("BAT+", "bottom", "1/1"), ("OUT", "right", "2/2")], "MẠCH UPS 12V", 3.0, 2.0, CAM).anchor("IN")
-    elm.Battery().down().at(up["BAT+"]).label("3 × 18650\n(3S, 12,6 V)", loc="bottom").color(CAM)
-    elm.Ground()
-    elm.Line().right(1.6).at(up.OUT)
     d12 = elm.Dot()
     elm.Line().right(1.6)
     bk = hop([("IN", "left", "1/1"), ("OUT", "right", "1/1")], "LM2596 (hạ áp)", 2.6, 1.6).anchor("IN")
@@ -118,17 +112,7 @@ with schemdraw.Drawing(show=False) as d:
     elm.Dot(open=True).label("+5V → ESP32,\nservo, còi, relay", loc="right")
     elm.Line().down(2.4).at(d12.end)
     elm.Dot(open=True).label("+12V → L298N, van gas", loc="right")
-    # Cau chia do dien luoi
-    elm.Line().down(1.2).at(dmain.end)
-    elm.Resistor().down().label("47 kΩ", loc="bottom")
-    m1 = elm.Dot()
-    elm.Line().left(1.0).color(CAM)
-    elm.Dot(open=True).label("GPIO35", loc="left", color=CAM)
-    elm.Resistor().down().at(m1.end).label("10 kΩ", loc="bottom")
-    elm.Ground()
-    elm.Label().at((up.OUT[0] + 4.5, up.OUT[1] - 5.6)).label(
-        "Đo pin: (+) pin → 47 kΩ → GPIO39, 10 kΩ xuống GND (mạch tương tự)", fontsize=11, color=XAM)
-    luu(d, "nguon-ups")
+    luu(d, "nguon")
 
 # 5) Khoi L298N + quat hut
 with schemdraw.Drawing(show=False) as d:
@@ -141,7 +125,7 @@ with schemdraw.Drawing(show=False) as d:
         elm.Dot(open=True).label(g, loc="left")
     elm.Line().right(6.0).at(l["+12V"])
     v = elm.Dot()
-    elm.Vdd().label("+12V (UPS)")
+    elm.Vdd().label("+12V (adapter)")
     elm.Capacitor(polar=True).down().at(v.end).label("470 µF", loc="bottom")
     elm.Ground()
     x = l.OUT1[0] + 1.6

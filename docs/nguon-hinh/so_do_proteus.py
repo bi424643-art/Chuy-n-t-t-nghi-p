@@ -249,7 +249,7 @@ phai = ["D23", "D22", "TX0", "RX0", "D21", "D19", "D18", "D5", "TX2", "RX2", "D4
 ch = [("trai", 30 + 30 * i, n, i + 1) for i, n in enumerate(trai)] + [("phai", 30 + 30 * i, n, 30 - i) for i, n in enumerate(phai)]
 u1 = khoi(900, 330, 230, 480, "U1", "ESP32 DEVKIT V1", ch, giua="ESP32-WROOM-32")
 P = lambda canh, n: u1[(canh, n)]
-for n, nm in (("VN", "AP_PIN"), ("D34", "GAS_AO"), ("D35", "DIEN_LUOI"), ("D32", "NUT_RESET"),
+for n, nm in (("D34", "GAS_AO"), ("D32", "NUT_RESET"),
               ("D26", "IN2"), ("D27", "IN1"), ("D14", "ENA"), ("D13", "SERVO")):
     nhan_mang(P("trai", n)[0], P("trai", n)[1], 800, nm)
 for n, nm in (("GND", "GND"), ("VIN", "+5V")):
@@ -302,29 +302,14 @@ n2 = (600, y); L(n1, n2); dot(*n2)
 tu_doc(600, y, "C_FILT", "100nF", dai=60); gnd(600, y + 60, dai=10)
 L(n2, (740, y)); term(740, y, "GAS_AO", "trai")
 
-# =============================== NGUON 12V + GIAM SAT ===============================
-j1 = khoi(70, 380, 110, 90, "J1", "DC 12V", [("phai", 25, "+", 1), ("phai", 65, "−", 2)])
+# =============================== NGUON 12V ===============================
+j1 = khoi(70, 560, 110, 90, "J1", "DC 12V", [("phai", 25, "+", 1), ("phai", 65, "−", 2)])
 x, y = j1[("phai", "−")]; L((x, y), (230, y)); gnd(230, y)
 x, y = j1[("phai", "+")]
 L((x, y), (240, y)); cong_tac(240, y, "SW1", "SW-SPST")
-a = (370, y); L((320, y), a); dot(*a)
+a = (370, y); L((320, y), a)
 L(a, (400, y)); diode(400, y, 0); T(435, y - 30, "D5", size=12.5, ha="center"); T(435, y + 24, "1N4007", size=9, ha="center")
 k = (530, y); L((470, y), k); dot(*k); pwr(530, y, "+12V")
-dien_tro_doc(370, y, "R3", "47k")
-m = (370, y + 100); L((370, y + 80), m); dot(*m)
-dien_tro_doc(370, m[1], "R4", "10k"); gnd(370, m[1] + 80)
-L(m, (530, m[1])); term(530, m[1], "DIEN_LUOI", "trai")
-
-pin_acquy(130, 700, "BAT1", "12V")
-gnd(130, 780)
-L((130, 700), (130, 670), (370, 670))
-p = (370, 670); dot(*p)
-L(p, (400, 670)); diode(400, 670, 0); T(435, 640, "D6", size=12.5, ha="center"); T(435, 694, "1N4007", size=9, ha="center")
-k2 = (530, 670); L((470, 670), k2); dot(*k2); pwr(530, 670, "+12V")
-dien_tro_doc(370, 670, "R5", "47k")
-q = (370, 770); L((370, 750), q); dot(*q)
-dien_tro_doc(370, q[1], "R6", "10k"); gnd(370, q[1] + 80)
-L(q, (530, q[1])); term(530, q[1], "AP_PIN", "trai")
 
 # =============================== NUT RESET ===============================
 pwr(330, 1010, "+3V3")
