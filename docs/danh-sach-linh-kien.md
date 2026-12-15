@@ -1,33 +1,29 @@
 # Danh sách linh kiện (BOM)
 
-Giá là **ước tính** theo mặt bằng các shop linh kiện điện tử ở Việt Nam, chưa khảo sát lại ở thời điểm làm đề tài. Hãy cập nhật theo hóa đơn thật trước khi đưa vào báo cáo.
+Bản đầy đủ, có lưu ý chọn đúng từng linh kiện: [danh-sach-linh-kien-can-mua.docx](danh-sach-linh-kien-can-mua.docx) (tạo lại bằng `node nguon-hinh/tao_ds_linh_kien.js`).
 
-## Khối điều khiển, cảm biến và chấp hành
+Giá là mức tham khảo ở các shop linh kiện điện tử, có thể chênh tùy nơi bán. Khi đưa vào báo cáo, ghi lại theo hóa đơn thực tế.
 
-| # | Linh kiện | SL | Giá ước tính (VNĐ) |
+| # | Linh kiện | SL | Giá ước tính (đ) |
 |---|---|---|---|
-| 1 | ESP32 DevKit V1 (30 chân) | 1 | 100.000 – 130.000 |
-| 2 | Module cảm biến khí gas MQ-2 | 1 | 25.000 – 35.000 |
-| 3 | Servo MG90S | 1 | 40.000 – 55.000 |
-| 4 | Module L298N | 1 | 35.000 – 50.000 |
-| 5 | Quạt DC 12V 8 cm | 1 | 25.000 – 40.000 |
-| 6 | Còi chủ động 5V, transistor S8050, diode 1N4148 | 1 bộ | 5.000 – 10.000 |
-| 7 | LED 5 mm xanh/đỏ, điện trở các loại, tụ 100 nF / 470 µF | 1 bộ | 10.000 – 20.000 |
-| 8 | Mạch hạ áp LM2596 | 1 | 15.000 – 25.000 |
-| 9 | Board test, dây cắm, mô hình nhà bếp (mica/formex) | 1 bộ | 50.000 – 100.000 |
+| 1 | ESP32 DevKit V1 (30 chân) + cáp USB dữ liệu | 1 | 100.000 – 130.000 |
+| 2 | Module MQ-2 (4 chân, có AO) | 1 | 25.000 – 35.000 |
+| 3 | Van điện từ 12 V DC **thường đóng (N/C)**; mô hình có thể dùng van nước nhựa 12 V NC | 1 | 50.000 – 250.000 |
+| 4 | Module relay 1 kênh 5 V có opto, kích mức thấp | 1 | 15.000 – 25.000 |
+| 5 | Servo MG90S | 1 | 40.000 – 55.000 |
+| 6 | Module L298N | 1 | 35.000 – 50.000 |
+| 7 | Quạt DC 12 V 8 cm | 1 | 25.000 – 40.000 |
+| 8 | Còi chủ động 5 V | 1 | 3.000 – 5.000 |
+| 9 | LED 5 mm đỏ, xanh lá | 2 | 1.000 – 2.000 |
+| 10 | Adapter 12 V – 2 A + jack DC cái | 1 | 40.000 – 60.000 |
+| 11 | Mạch hạ áp LM2596 | 1 | 15.000 – 25.000 |
+| 12 | Công tắc nguồn | 1 | 3.000 – 5.000 |
+| 13 | Transistor S8050, diode 1N4148 ×1, diode 1N4007 ×2 | 1 bộ | 2.000 |
+| 14 | Điện trở 10 kΩ ×2, 20 kΩ ×1, 1 kΩ ×1, 220 Ω ×2 | 6 | 3.000 – 5.000 |
+| 15 | Tụ 100 nF, tụ hóa 470 µF 25 V, tụ hóa 100 µF 16 V | 3 | 3.000 – 5.000 |
+| 16 | Nút nhấn nhả RESET | 1 | 2.000 – 5.000 |
+| 17 | Board test hoặc PCB đục lỗ, dây cắm, dây điện, vật liệu mô hình | 1 bộ | 65.000 – 120.000 |
 
-## Khối khóa van, nguồn dự phòng và nút nhấn
+**Tổng ước tính:** khoảng 430.000 – 820.000 đ.
 
-| # | Linh kiện | SL | Giá ước tính (VNĐ) | Ghi chú |
-|---|---|---|---|---|
-| 10 | Van điện từ 12V DC **thường đóng (NC)**, ren 1/2" hoặc 1/4" | 1 | 120.000 – 250.000 | Chọn loại cho khí gas |
-| 11 | Module relay 1 kênh 5V có opto | 1 | 15.000 – 25.000 | |
-| 12 | Diode 1N4007 | 2 | 1.000 | Dập xung ngược cho cuộn van |
-| 13 | Mạch UPS mini 12V (dùng cho modem Wi-Fi) | 1 | 120.000 – 200.000 | Có sẵn hộp pin 3 × 18650 |
-| 14 | Pin 18650 2600 mAh | 3 | 60.000 – 120.000 | Nên dùng pin có thương hiệu, cùng lô |
-| 15 | Adapter 12V-2A | 1 | 40.000 – 60.000 | |
-| 16 | Nút nhấn RESET, điện trở 47 kΩ ×2, 10 kΩ ×2 | 1 bộ | 4.000 – 6.000 | |
-
-**Tổng ước tính:** khoảng 660.000 – 1.130.000 VNĐ. Khối điều khiển, cảm biến và chấp hành khoảng 305.000 – 465.000 VNĐ; khối khóa van, nguồn dự phòng và nút nhấn khoảng 360.000 – 660.000 VNĐ.
-
-So sánh: bộ báo gas thông minh có ngõ ra khóa van ngoài thị trường khoảng 1,05 – 1,6 triệu VNĐ, và **không** có thông gió chủ động.
+Hệ thống không dùng nguồn dự phòng. Khi mất điện, relay nhả nên van thường đóng tự khóa gas; còi, quạt và tin nhắn ngừng cho đến khi có điện lại.
