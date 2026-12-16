@@ -174,7 +174,7 @@ async function suaDoanVan(file) {
     const dong = (ds) => ds.map((t, i) => ({ text: t, options: { breakLine: i < ds.length - 1 } }));
     const kieu = { y: 3.55, h: 1.5, fontSize: 15, color: "CBD2D9", paraSpaceAfter: 4, valign: "top", margin: 0 };
     chu(s, dong(["Nhóm thực hiện:", "Sinh viên thực hiện:", " ", "Giảng viên hướng dẫn:"]), { ...kieu, x: 0.6, w: 2.4 });
-    chu(s, dong(["Nhóm 27", "Phan Văn Chương  (MSSV: 3122510007)", "Lâm Quốc Quang  (MSSV: 3122510047)", "……………………………"]),
+    chu(s, dong(["Nhóm 27", "Phan Văn Chương  (MSSV: 3122510007)", "Lâm Quốc Quang  (MSSV: 3122510047)", "Nguyễn Hữu Phúc"]),
        { ...kieu, x: 3.0, w: 6.4, bold: true, color: "FFFFFF" });
   }
   s.addNotes("Giới thiệu tên đề tài. Hệ thống dùng ESP32 và cảm biến MQ-2 để phát hiện rò rỉ gas, tự cảnh báo và thông gió tại chỗ, tự động khóa van gas bằng van điện từ 12V thường đóng và gửi tin nhắn cảnh báo về điện thoại qua Telegram.");
