@@ -10,7 +10,7 @@ const sharp = require("sharp");
 const fa = require("react-icons/fa6");
 
 const HINH = path.join(__dirname, "..", "docs", "hinh");
-const RA = path.join(__dirname, "BaoGasESP32_ThuyetTrinh.pptx");
+const RA = path.join(__dirname, "Baocao_CDTN3_N27.pptx");
 const APPLY_THEME = process.env.APPLY_THEME; // duong dan toi apply_theme.js (tuy chon)
 
 const THEME = {
@@ -169,10 +169,14 @@ async function suaDoanVan(file) {
   let s = pres.addSlide({ masterName: "TIEU_DE", sectionTitle: "Mở đầu" });
   s.addText("Hệ thống cảnh báo rò rỉ khí gas và tự động khóa van khu vực nhà bếp", { placeholder: "title" });
   s.addText("Ứng dụng vi điều khiển ESP32", { placeholder: "body" });
-  chu(s, [{ text: "Sinh viên thực hiện: ……………………………", options: { breakLine: true } },
-          { text: "Mã số sinh viên: ……………………………", options: { breakLine: true } },
-          { text: "Giảng viên hướng dẫn: ……………………………" }],
-     { x: 0.6, y: 3.95, w: 8.8, h: 1.0, fontSize: 15, color: "CBD2D9", paraSpaceAfter: 4 });
+  {
+    // Hai cot nhan / noi dung, cung co chu va gian dong de cac dong thang hang
+    const dong = (ds) => ds.map((t, i) => ({ text: t, options: { breakLine: i < ds.length - 1 } }));
+    const kieu = { y: 3.55, h: 1.5, fontSize: 15, color: "CBD2D9", paraSpaceAfter: 4, valign: "top", margin: 0 };
+    chu(s, dong(["Nhóm thực hiện:", "Sinh viên thực hiện:", " ", "Giảng viên hướng dẫn:"]), { ...kieu, x: 0.6, w: 2.4 });
+    chu(s, dong(["Nhóm 27", "Phan Văn Chương  (MSSV: 3122510007)", "Lâm Quốc Quang  (MSSV: 3122510047)", "……………………………"]),
+       { ...kieu, x: 3.0, w: 6.4, bold: true, color: "FFFFFF" });
+  }
   s.addNotes("Giới thiệu tên đề tài. Hệ thống dùng ESP32 và cảm biến MQ-2 để phát hiện rò rỉ gas, tự cảnh báo và thông gió tại chỗ, tự động khóa van gas bằng van điện từ 12V thường đóng và gửi tin nhắn cảnh báo về điện thoại qua Telegram.");
 
   // =================================================================== 2. LY DO
