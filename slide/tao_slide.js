@@ -256,9 +256,8 @@ async function suaDoanVan(file) {
     { b: "So sánh giá trị ADC với một ngưỡng hiệu chuẩn trên mô hình, chia 2 trạng thái bình thường và rò gas; không đo nồng độ ppm tuyệt đối." },
     { b: "Tin nhắn cảnh báo chỉ gửi được khi có Wi-Fi và Internet." },
     { b: "Quạt hút, relay trong mô hình là loại thông thường, chưa đạt chuẩn chống cháy nổ." },
-    { b: "Không có nguồn dự phòng: mất điện thì van tự đóng, còi và quạt ngừng." },
   ], { x: 5.35, y: 1.2, w: 3.95, h: 3.05, fontSize: 14 });
-  s.addNotes("Nêu rõ giới hạn của mô hình để hội đồng nắm phạm vi: không đo ppm, cần Wi-Fi để gửi tin nhắn cảnh báo, linh kiện chấp hành chưa đạt chuẩn chống cháy nổ, không có pin dự phòng nên an toàn khi mất điện dựa vào van thường đóng.");
+  s.addNotes("Nêu rõ giới hạn của mô hình để hội đồng nắm phạm vi: không đo ppm, cần Wi-Fi để gửi tin nhắn cảnh báo, linh kiện chấp hành chưa đạt chuẩn chống cháy nổ.");
 
   // =================================================================== 6. CO SO LY THUYET - MQ-2
   pres.addSection({ title: "Cơ sở lý thuyết" });
@@ -360,7 +359,7 @@ async function suaDoanVan(file) {
     ["Khối", "Thành phần", "Chức năng"],
     ["Cảm biến", "MQ-2, cầu chia 10 kΩ/20 kΩ, tụ 100 nF", "Đổi nồng độ khí thành điện áp, hạ về dưới 3,3 V, lọc nhiễu"],
     ["Xử lý trung tâm", "ESP32 DevKit V1", "Lõi 1: đọc cảm biến, xét trạng thái, điều khiển; lõi 0: gửi tin Telegram"],
-    ["Nhập lệnh", "Nút RESET (GPIO32)", "Về bình thường khi ADC < 1880: tắt quạt, đóng cửa, mở van"],
+    ["Nhập lệnh", "Nút RESET (GPIO32)", "Còn gas: tắt còi. Gas dưới 1880: về bình thường, mở van"],
     ["Cảnh báo tại chỗ", "LED xanh, đỏ; còi 5V qua S8050", "Xanh: bình thường; đỏ và còi hú: rò gas"],
     ["Thông gió", "Servo MG90S; quạt 12V qua L298N", "Mở cửa sổ 90°, hút gas ra ngoài với tốc độ tối đa"],
     ["Cô lập nguồn gas", "Relay 5V, van điện từ 12V thường đóng, 1N4007", "Đóng van khi rò gas, lỗi cảm biến hoặc mất điện"],
@@ -488,15 +487,16 @@ async function suaDoanVan(file) {
   s.addNotes("Bảng tóm tắt đáp ứng của từng trạng thái. Hệ thống dùng một ngưỡng để dễ vận hành, có van khóa gas và nút RESET.");
 
   // =================================================================== 21b. NUT RESET
-  s = noiDung("Nút RESET: đưa hệ thống về hoạt động bình thường", "Thuật toán điều khiển");
+  s = noiDung("Nút RESET: tắt còi và đưa hệ thống về bình thường", "Thuật toán điều khiển");
   vb(s, [
     { h: "Mục đích" },
-    { p: "Hệ thống chỉ có một nút. Sau sự cố, khi người dùng đã kiểm tra và xử lý nguyên nhân rò rỉ, bấm RESET một lần là hệ thống trở lại bình thường." },
-    { h: "Khi bấm RESET (gas đã dưới ngưỡng)" },
-    { b: "LED đỏ tắt, LED xanh sáng; còi tắt." },
-    { b: "Quạt hút tắt; servo đóng cửa sổ về 0°." },
-    { b: "Relay hút, van gas mở lại." },
-    { b: "Còi bíp ngắn 0,3 s; Telegram gửi tin \"Đã RESET\"." },
+    { p: "Hệ thống chỉ có một nút. Tác dụng của nút tùy vào nồng độ gas lúc bấm." },
+    { h: "Bấm khi còn gas (ADC ≥ 1880) hoặc cảm biến lỗi" },
+    { b: "Chỉ tắt còi; Telegram gửi tin \"Đã tắt còi\"." },
+    { b: "LED đỏ, quạt hút, cửa sổ mở và van đóng giữ nguyên để tiếp tục thoát khí." },
+    { h: "Bấm khi gas đã dưới ngưỡng (ADC < 1880)" },
+    { b: "LED xanh sáng, quạt tắt, servo đóng cửa sổ về 0°." },
+    { b: "Relay hút, van gas mở lại; còi bíp ngắn 0,3 s; Telegram gửi tin \"Đã RESET\"." },
     { h: "Phần cứng" },
     { p: "Nút nhấn thường hở giữa GPIO32 và GND, điện trở 10 kΩ kéo lên 3,3 V (bật thêm kéo lên nội), chống dội 40 ms." },
   ], { x: 0.5, y: 1.0, w: 4.2, h: 4.15, fontSize: 12.5 });
@@ -511,7 +511,7 @@ async function suaDoanVan(file) {
   the(s, 4.95, 4.2, 4.55, 0.9, { nen: CAM, ten: "the-reset-an-toan" });
   chu(s, "Khi còn gas, quạt và cửa sổ đang thoát khí, mở van lúc này sẽ cấp thêm gas, nên bấm RESET chỉ tắt còi. Gas xuống dưới ngưỡng mới về bình thường.",
      { x: 5.07, y: 4.2, w: 4.35, h: 0.9, fontSize: 11.5, valign: "middle" });
-  s.addNotes("Nút RESET là thao tác duy nhất của người dùng tại chỗ. Bấm một lần là đèn xanh, quạt tắt, cửa đóng, van mở. Nếu còn gas hoặc cảm biến lỗi thì bấm RESET chỉ tắt còi, đèn đỏ, quạt, cửa và van giữ nguyên; khi nồng độ đã dưới ngưỡng trừ vùng trễ thì bấm lại để về bình thường.");
+  s.addNotes("Nút RESET là thao tác duy nhất của người dùng tại chỗ. Lúc còn gas hoặc cảm biến lỗi, bấm RESET chỉ để tắt còi; đèn đỏ, quạt, cửa và van giữ nguyên. Khi nồng độ đã xuống dưới 1880 thì bấm lại, hệ thống về bình thường: đèn xanh, quạt tắt, cửa đóng, van mở.");
 
   // =================================================================== 24. NHIEU
   pres.addSection({ title: "Phân tích và tối ưu" });
@@ -609,7 +609,6 @@ async function suaDoanVan(file) {
     { b: "Tin nhắn cảnh báo phụ thuộc Wi-Fi và Internet của gia đình." },
     { b: "Quạt, relay trong mô hình chưa đạt chuẩn chống cháy nổ." },
     { b: "Proteus không mô phỏng được Wi-Fi và Telegram." },
-    { b: "Không có pin dự phòng: mất điện thì chỉ còn van tự khóa gas, không còn còi, quạt và tin nhắn." },
   ], { x: 6.45, y: 1.15, w: 2.9, h: 3.85, fontSize: 12.5 });
   s.addNotes("Tóm tắt kết quả theo đúng các mục tiêu đã đặt ra, sau đó nêu thẳng các hạn chế còn lại.");
 
