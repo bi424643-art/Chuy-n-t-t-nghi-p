@@ -92,7 +92,7 @@ const noiDung = [
     ["8", "Keo nến + súng bắn keo", "Thanh keo nhỏ 7 mm", "1 bộ", "Dán các vách, cố định linh kiện"],
     ["9", "Băng dính 2 mặt, dây rút", "Loại dày", "1", "Cố định board, bó dây"],
     ["10", "Lon gas mini", "Lon nạp bật lửa (butan)", "1", "Chỉ dùng để chạy thử"],
-    ["11", "Dây nối dài servo", "3 sợi, dài 60 cm (hoặc dây cắm đực–cái)", "1", "Servo ở vách trái cách hộp khá xa"],
+    ["11", "Dây nối dài servo", "Loại 100 cm, 1 đầu đực 1 đầu cái, có sẵn giắc", "1", "Servo ở vách trái, đường dây tới hộp khoảng 90 cm"],
   ]),
   tieuDe2("2.2. Dụng cụ"),
   gach("Dao rọc giấy loại lớn và vài lưỡi dự phòng, thước sắt 50 cm, ê ke vuông, bút chì."),
@@ -175,7 +175,7 @@ const noiDung = [
   bang(["Thiết bị", "Đường dây", "Nối vào"], [2200, 3900, 3538], [
     ["MQ-2", "3 dây dọc chân vách sau, qua lỗ dây ở vách ngăn", "AO qua cầu chia 10k/20k → GPIO34; VCC → 5V; GND"],
     ["Quạt", "2 dây 0,5 mm² dọc chân vách sau, qua lỗ dây", "OUT1, OUT2 của L298N"],
-    ["Servo", "Nối dài 60 cm, đi dọc mép trên vách trái, vách sau rồi xuống lỗ dây", "Cam → GPIO13; Đỏ → 5V; Nâu → GND"],
+    ["Servo", "Dây nối dài servo 100 cm, đi xuống chân vách trái, dọc chân vách sau tới lỗ dây", "Cam → GPIO13; Đỏ → 5V; Nâu → GND"],
     ["Van", "2 dây trong hộp", "Một dây → NO của relay; dây kia → GND 12 V; diode 1N4007 song song cuộn van"],
     ["LED, còi, nút", "Dây dài 20 cm từ nắp xuống board", "GPIO18, GPIO21, GPIO23 (qua S8050), GPIO32"],
     ["Nguồn", "Jack DC → công tắc", "+12 V tới L298N, LM2596 IN, COM của relay"],
