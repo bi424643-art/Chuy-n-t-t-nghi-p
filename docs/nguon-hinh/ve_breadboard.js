@@ -207,11 +207,52 @@ rect((x(50) + x(53)) / 2 - 12, yB("f") - 5, 24, 10, "#e57373", { rx: 4, stroke: 
 rect((x(50) + x(53)) / 2 + 6, yB("f") - 5, 4, 10, "#222");
 txt(x(53) + 10, yB("f") + 4, "1N4148 (có thể bỏ)", { size: 10, bold: true, halo: true });
 
+// Tu hoa 100 uF tren ray 5V: (+) cot 33 ray +, (-) cot 34 ray -
+{
+  const [xp, yp] = ray("A+", 33), [xm, ym] = ray("A-", 34);
+  const cx = (xp + xm) / 2, day_ = RAY["A+"] - 16;
+  add(`<polyline points="${xp},${day_} ${xp},${yp}" fill="none" stroke="#757575" stroke-width="2.5"/>`);
+  add(`<polyline points="${xm - 4},${day_} ${xm - 4},${day_ + 5} ${xm + 9},${day_ + 9} ${xm + 9},${ym - 8} ${xm},${ym}" fill="none" stroke="#757575" stroke-width="2.5"/>`);
+  rect(cx - 15, day_ - 40, 30, 40, "#1a237e", { rx: 4, stroke: "#0d1240" });
+  rect(cx + 6, day_ - 40, 9, 40, "#cfd8dc", { rx: 2 });
+  txt(cx + 10.5, day_ - 16, "−", { size: 11, bold: true, anchor: "middle" });
+  txt(cx - 20, day_ - 2, "+", { size: 13, bold: true, color: "#d32f2f", anchor: "end" });
+  txt(cx + 21, day_ - 24, "Tụ hóa", { size: 11, bold: true });
+  txt(cx + 21, day_ - 10, "100 µF", { size: 11, bold: true });
+  for (const [X, Y] of [[xp, yp], [xm, ym]]) add(`<circle cx="${X}" cy="${Y}" r="3.2" fill="#9e9e9e" stroke="#424242" stroke-width="1"/>`);
+}
+
+// Duong 12V vao LM2596 va tu hoa 470 uF (khong cam len breadboard)
+{
+  const y1 = YR + 22, y2 = YR + 66, xa = 160, xb = 390, cx = 262, cy = (y1 + y2) / 2;
+  rect(40, YR, 112, 88, "#424242", { rx: 6, stroke: "#00000066" });
+  txt(96, YR + 40, "Adapter 12V", { size: 13, bold: true, color: "#fff", anchor: "middle" });
+  txt(96, YR + 56, "(qua công tắc)", { size: 10, color: "#ffffffcc", anchor: "middle" });
+  rect(xb + 8, YR, 112, 88, "#1565c0", { rx: 6, stroke: "#00000066" });
+  txt(xb + 70, YR + 48, "LM2596", { size: 13, bold: true, color: "#fff", anchor: "middle" });
+  txt(xb + 14, y1 + 4, "IN+", { size: 10, bold: true, color: "#fff" });
+  txt(xb + 14, y2 + 4, "IN−", { size: 10, bold: true, color: "#fff" });
+  for (const y of [y1, y2]) { rect(152, y - 5, 8, 10, "#c9a227", { stroke: "#7a6315" }); rect(xb, y - 5, 8, 10, "#c9a227", { stroke: "#7a6315" }); }
+  day([[xa, y1], [xb, y1]], "do");
+  day([[xa, y2], [xb, y2]], "den");
+  // than tu nam ngang, 2 chan ra ben phai
+  add(`<polyline points="${cx},${cy - 6} ${cx + 16},${cy - 6} ${cx + 16},${y1}" fill="none" stroke="#757575" stroke-width="2.5"/>`);
+  add(`<polyline points="${cx},${cy + 6} ${cx + 16},${cy + 6} ${cx + 16},${y2}" fill="none" stroke="#757575" stroke-width="2.5"/>`);
+  for (const y of [y1, y2]) add(`<circle cx="${cx + 16}" cy="${y}" r="4" fill="#9e9e9e" stroke="#424242"/>`);
+  rect(cx - 50, cy - 14, 50, 28, "#1a237e", { rx: 4, stroke: "#0d1240" });
+  rect(cx - 50, cy + 5, 50, 9, "#cfd8dc", { rx: 2 });
+  txt(cx - 25, cy + 13, "−   −", { size: 10, bold: true, anchor: "middle" });
+  txt(cx + 5, cy - 9, "+", { size: 12, bold: true, color: "#d32f2f" });
+  txt(cx + 26, cy - 3, "Tụ hóa", { size: 11, bold: true });
+  txt(cx + 26, cy + 11, "470 µF 25V", { size: 11, bold: true });
+}
+
 // ---------- chu giai ----------
 const YG = YR + 120;
 const ghi = [
   "• Xoay 2 board cho cổng USB quay sang trái. Số cột trong hình là số in ở hàng f–j của board 2. Board 1 thì gióng thẳng từ board 2 lên, không đọc số in trên board 1.",
   "• Ray + là 5V từ LM2596, ray − là GND chung. Hai dây đỏ, đen bên phải nối ray của 2 board. Cắm theo dấu + − in trên board. GND adapter 12V cũng phải về ray −.",
+  "• Tụ hóa có cực: chân dài là +, chân nằm bên vạch in dấu − là −. Cắm ngược có thể nổ tụ. Con 100 µF loại 16V cắm trên ray 5V. Con 470 µF loại 25V đấu ở ngõ vào LM2596, không cắm lên breadboard.",
   "• LED, còi, nút RESET gắn ở nắp hộp: hàn dây 20 cm từ chân linh kiện rồi cắm vào đúng lỗ trong hình.",
   "• Đường 12V (adapter → L298N, quạt; COM/NO relay → van) đấu bằng dây 0,3–0,5 mm² vào cầu đấu vặn vít, không đi qua breadboard.",
 ];
