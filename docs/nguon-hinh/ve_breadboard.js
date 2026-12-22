@@ -17,14 +17,15 @@ const A_J = yA("j");
 const B_A = A_J + 3 * P;               // ghep sat: tu hang j board A toi hang a board B = 3 lo
 const yB = (h) => { const i = HANG.indexOf(h); return B_A + (i < 5 ? i : i + 2) * P; };
 const B_J = yB("j");
-// Board that: cot 1 ben trai thi hang j o tren, hang a o duoi. Trong code hang van dem tu tren xuong (a..j),
-// chi doi chu in ra (NHAN). Ray canh j: + trong, - ngoai. Ray canh a: - trong, + ngoai.
-const NHAN = (h) => HANG[9 - HANG.indexOf(h)];
-const DINH = A_A - 2.6 * P, DAY_RAY = B_J + 2.6 * P;   // hang lo ngoai cung cua 2 ray
-const RAY = { "A-": DINH, "A+": A_A - 1.6 * P, "B-": B_J + 1.6 * P, "B+": DAY_RAY };
+const RAY = { "A+": A_A - 2.6 * P, "A-": A_A - 1.6 * P, "B+": B_J + 1.6 * P, "B-": B_J + 2.6 * P };
 const x = (c) => X0 + (c - 1) * P;
 const lo = (bo, c, h) => [x(c), bo === "A" ? yA(h) : yB(h)];
-const ray = (r, c) => [x(c), RAY[r]];
+const ray = (r, c) => { if (!coLoRay(c)) throw new Error(`Ray ${r} khong co lo o cot ${c}`); return [x(c), RAY[r]]; };
+
+// Theo anh chup board that: cong USB ben trai la dau so 63, cot c (dem tu trai) ung voi so in 64 - c tren board 2.
+const SO = (c) => 64 - c;
+// Lo ray nguon: nhom 5 lo, bat dau tu cot 3
+const coLoRay = (c) => c >= 3 && c <= 61 && c % 6 !== 2;
 
 let s = "";
 const add = (t) => { s += t; };
@@ -33,8 +34,8 @@ const rect = (X, Y, w, h, fill, o = {}) => add(`<rect x="${X}" y="${Y}" width="$
 
 // ---------- ve breadboard ----------
 function veBoard(bo) {
-  const yTren = bo === "A" ? DINH - P : yB("a") - 0.9 * P;
-  const yDuoi = bo === "A" ? yA("j") + 0.9 * P : DAY_RAY + P;
+  const yTren = bo === "A" ? RAY["A+"] - P : yB("a") - 0.9 * P;
+  const yDuoi = bo === "A" ? yA("j") + 0.9 * P : RAY["B-"] + P;
   rect(X0 - 1.6 * P, yTren, (COT + 2.2) * P, yDuoi - yTren, "#f1f0ea", { stroke: "#c9c6bb", rx: 6 });
   // ranh giua
   const ya = bo === "A" ? yA : yB;
@@ -46,19 +47,19 @@ function veBoard(bo) {
   for (const r of rays) {
     const mau = r.endsWith("+") ? "#d32f2f" : "#1565c0";
     const yr = RAY[r];
-    const yv = r === "A+" || r === "B+" ? yr + 0.6 * P : yr - 0.6 * P;
+    const yv = r === "A+" || r === "B+" ? yr - 0.6 * P : yr + 0.6 * P;
     add(`<line x1="${X0 - P}" y1="${yv}" x2="${x(COT) + P * 0.4}" y2="${yv}" stroke="${mau}" stroke-width="2"/>`);
     txt(X0 - 1.25 * P, yr + 5, r.endsWith("+") ? "+" : "−", { size: 16, bold: true, color: mau, anchor: "middle" });
-    for (let c = 1; c <= COT; c++) if ((c - 1) % 6 !== 5) add(`<rect x="${x(c) - 3}" y="${yr - 3}" width="6" height="6" fill="#55524a" rx="1"/>`);
+    for (let c = 1; c <= COT; c++) if (coLoRay(c)) add(`<rect x="${x(c) - 3}" y="${yr - 3}" width="6" height="6" fill="#55524a" rx="1"/>`);
   }
   // nhan hang, cot
-  for (const h of HANG) { const [, Y] = lo(bo, 1, h); txt(X0 - 0.9 * P, Y + 4, NHAN(h), { size: 10, color: "#8a877d", anchor: "middle" }); txt(x(COT) + 0.9 * P, Y + 4, NHAN(h), { size: 10, color: "#8a877d", anchor: "middle" }); }
-  for (const c of [1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60]) {
-    if (bo === "A" && (c === 25 || c === 30)) continue;
+  for (const h of HANG) { const [, Y] = lo(bo, 1, h); txt(X0 - 0.9 * P, Y + 4, h, { size: 10, color: "#8a877d", anchor: "middle" }); txt(x(COT) + 0.9 * P, Y + 4, h, { size: 10, color: "#8a877d", anchor: "middle" }); }
+  for (const c of [60, 55, 50, 45, 40, 35, 30, 25, 20, 15, 10, 5].map(SO)) {
+    if (bo === "A" && SO(c) === 35) continue;
     const Y = bo === "A" ? yA("a") - 0.62 * P : yB("j") + 0.95 * P;
-    txt(x(c), Y, String(c), { size: 9, color: "#8a877d", anchor: "middle" });
+    txt(x(c), Y, String(SO(c)), { size: 10, color: "#8a877d", anchor: "middle" });
   }
-  txt(x(COT) + 1.8 * P, (yTren + yDuoi) / 2, `BREADBOARD ${bo === "A" ? "1" : "2"}`, { size: 13, bold: true, color: "#8a877d", anchor: "middle", rot: 90 });
+  txt(x(COT) + 1.8 * P, (yTren + yDuoi) / 2, bo === "A" ? "BOARD 1 (chữ in hoa)" : "BOARD 2 (chữ thường)", { size: 13, bold: true, color: "#8a877d", anchor: "middle", rot: 90 });
 }
 veBoard("A");
 veBoard("B");
@@ -125,27 +126,27 @@ const mq = modun(260, YM, 150, 80, "#0d47a1", "MQ-2", ["VCC", "GND", "DO", "AO"]
 const sv = modun(470, YM, 130, 80, "#37474f", "Servo MG90S", ["Nâu", "Đỏ", "Cam"], { phu: "(cửa sổ)" });
 const l2 = modun(650, YM, 200, 80, "#b71c1c", "L298N", ["ENA", "IN1", "IN2", "GND"], { phu: "rút jumper ENA" });
 const nut = modun(900, YM, 120, 80, "#283593", "Nút RESET", ["1", "2"], { phu: "DS-212 (trên nắp)" });
-const YR = DAY_RAY + 3.2 * P;
+const YR = RAY["B-"] + 3.2 * P;
 const rl = modun(560, YR, 200, 80, "#1f5fae", "Relay 5V", ["IN", "VCC", "GND"], { chanTren: true, yTen: 42, phu: "COM, NO → van 12V" });
 
 // ---------- noi day ----------
 const len = (p, dy) => [p[0], p[1] + dy];
 // Nguon
-day([lm["OUT+"], [lm["OUT+"][0], DINH - 40], [x(1), DINH - 40], ray("A+", 1)], "do");
-day([lm["OUT−"], [lm["OUT−"][0], DINH - 28], [x(2), DINH - 28], ray("A-", 2)], "den");
+day([lm["OUT+"], [lm["OUT+"][0], RAY["A+"] - 28], [x(4), RAY["A+"] - 28], ray("A+", 4)], "do");
+day([lm["OUT−"], [lm["OUT−"][0], RAY["A+"] - 42], [x(6), RAY["A+"] - 42], ray("A-", 6)], "den");
 // ESP32 VIN, GND -> ray board 1
 day([lo("A", 3, "f"), ray("A+", 3)], "do");
 day([lo("A", 4, "g"), ray("A-", 4)], "den");
 // Noi 2 ray board 1 voi board 2 (ben phai)
-day([ray("A+", 63), [x(63) + 2.6 * P, RAY["A+"]], [x(63) + 2.6 * P, RAY["B+"]], ray("B+", 63)], "do");
-day([ray("A-", 62), [x(63) + 3.4 * P, RAY["A-"]], [x(63) + 3.4 * P, RAY["B-"]], ray("B-", 62)], "den");
+day([ray("A+", 61), [x(63) + 2.6 * P, RAY["A+"]], [x(63) + 2.6 * P, RAY["B+"]], ray("B+", 61)], "do");
+day([ray("A-", 60), [x(63) + 3.4 * P, RAY["A-"]], [x(63) + 3.4 * P, RAY["B-"]], ray("B-", 60)], "den");
 // GND ESP32 phia board 2
 day([lo("B", 4, "h"), ray("B-", 4)], "den");
 
 // MQ-2 va cau chia ap
-day([mq.VCC, [mq.VCC[0], DINH - 16], [x(14), DINH - 16], ray("A+", 14)], "do");
-day([mq.GND, [mq.GND[0], DINH - 8], [x(17), DINH - 8], [x(17), RAY["A-"] - 6], ray("A-", 17)], "den");
-day([mq.AO, [mq.AO[0], DINH - 48], [x(23), DINH - 48], lo("A", 23, "a")], "cam");
+day([mq.VCC, [mq.VCC[0], RAY["A+"] - 16], [x(15), RAY["A+"] - 16], ray("A+", 15)], "do");
+day([mq.GND, [mq.GND[0], RAY["A+"] - 8], [x(17), RAY["A+"] - 8], [x(17), RAY["A-"] - 6], ray("A-", 17)], "den");
+day([mq.AO, [mq.AO[0], RAY["A+"] - 48], [x(23), RAY["A+"] - 48], lo("A", 23, "a")], "cam");
 dienTro(lo("A", 23, "c"), lo("A", 27, "c"), "R1 10k", ["#8d4b2b", "#111", "#f57c00", "#c9a227"]);
 dienTro(lo("A", 27, "a"), ray("A-", 27), "", ["#d32f2f", "#111", "#f57c00", "#c9a227"]);
 txt(x(27) - 10, (RAY["A-"] + yA("a")) / 2 + 4, "R2 20k", { size: 11, bold: true, halo: true, anchor: "end" });
@@ -156,24 +157,24 @@ txt(x(29) + 12, (yA("a") + RAY["A-"]) / 2 + 4, "C 100nF", { size: 11, bold: true
 day([lo("A", 27, "e"), [x(27), yA("f") - 2], [x(14), yA("f") - 2], lo("A", 14, "h")], "cam");
 
 // Servo
-day([sv["Cam"], [sv["Cam"][0], DINH - 56], [x(5), DINH - 56], [x(5), yA("e")], lo("A", 5, "i")], "cam");
-day([sv["Đỏ"], [sv["Đỏ"][0], DINH - 24], [x(20), DINH - 24], ray("A+", 20)], "do");
-day([sv["Nâu"], [sv["Nâu"][0], DINH - 34], [x(19), DINH - 34], [x(19), RAY["A-"] - 6], ray("A-", 19)], "nau");
+day([sv["Cam"], [sv["Cam"][0], RAY["A+"] - 56], [x(5), RAY["A+"] - 56], [x(5), yA("e")], lo("A", 5, "i")], "cam");
+day([sv["Đỏ"], [sv["Đỏ"][0], RAY["A+"] - 24], [x(21), RAY["A+"] - 24], ray("A+", 21)], "do");
+day([sv["Nâu"], [sv["Nâu"][0], RAY["A+"] - 34], [x(19), RAY["A+"] - 34], [x(19), RAY["A-"] - 6], ray("A-", 19)], "nau");
 
 // L298N
-day([l2.ENA, [l2.ENA[0], DINH - 72], [x(7), DINH - 72], [x(7), yA("e")], lo("A", 7, "g")], "vang");
-day([l2.IN1, [l2.IN1[0], DINH - 64], [x(8), DINH - 64], [x(8), yA("e")], lo("A", 8, "h")], "xanh");
-day([l2.IN2, [l2.IN2[0], DINH - 80], [x(9), DINH - 80], [x(9), yA("e")], lo("A", 9, "g")], "lam");
-day([l2.GND, [l2.GND[0], DINH - 6], [x(41), DINH - 6], [x(41), RAY["A-"] - 6], ray("A-", 41)], "den");
+day([l2.ENA, [l2.ENA[0], RAY["A+"] - 72], [x(7), RAY["A+"] - 72], [x(7), yA("e")], lo("A", 7, "g")], "vang");
+day([l2.IN1, [l2.IN1[0], RAY["A+"] - 64], [x(8), RAY["A+"] - 64], [x(8), yA("e")], lo("A", 8, "h")], "xanh");
+day([l2.IN2, [l2.IN2[0], RAY["A+"] - 80], [x(9), RAY["A+"] - 80], [x(9), yA("e")], lo("A", 9, "g")], "lam");
+day([l2.GND, [l2.GND[0], RAY["A+"] - 6], [x(41), RAY["A+"] - 6], [x(41), RAY["A-"] - 6], ray("A-", 41)], "den");
 
 // Nut RESET
-day([nut["1"], [nut["1"][0], DINH - 88], [x(12), DINH - 88], [x(12), yA("e")], lo("A", 12, "g")], "tim");
-day([nut["2"], [nut["2"][0], DINH - 14], [x(52), DINH - 14], [x(52), RAY["A-"] - 6], ray("A-", 52)], "den");
+day([nut["1"], [nut["1"][0], RAY["A+"] - 88], [x(12), RAY["A+"] - 88], [x(12), yA("e")], lo("A", 12, "g")], "tim");
+day([nut["2"], [nut["2"][0], RAY["A+"] - 14], [x(52), RAY["A+"] - 14], [x(52), RAY["A-"] - 6], ray("A-", 52)], "den");
 
 // Relay
-day([lo("B", 8, "i"), [x(8), yB("j") + 0.5 * P], [x(8) + 6, DAY_RAY + 1.6 * P], [rl.IN[0], DAY_RAY + 1.6 * P], rl.IN], "ngoc");
-day([ray("B+", 29), [x(29), DAY_RAY + 1.0 * P], [rl.VCC[0], DAY_RAY + 1.0 * P], rl.VCC], "do");
-day([ray("B-", 33), [x(33), DAY_RAY + 1.0 * P], [rl.GND[0], DAY_RAY + 1.0 * P], rl.GND], "den");
+day([lo("B", 8, "i"), [x(8), yB("j") + 0.5 * P], [x(8) + 6, RAY["B-"] + 1.6 * P], [rl.IN[0], RAY["B-"] + 1.6 * P], rl.IN], "ngoc");
+day([ray("B+", 29), [x(29), RAY["B-"] + 1.0 * P], [rl.VCC[0], RAY["B-"] + 1.0 * P], rl.VCC], "do");
+day([ray("B-", 33), [x(33), RAY["B-"] + 1.0 * P], [rl.GND[0], RAY["B-"] + 1.0 * P], rl.GND], "den");
 
 // LED xanh (D18), LED do (D21)
 day([lo("B", 11, "g"), [x(11), yB("g") + 0.5 * P], [x(24), yB("g") + 0.5 * P], lo("B", 24, "c")], "xanh");
@@ -209,10 +210,10 @@ txt(x(53) + 10, yB("f") + 4, "1N4148 (có thể bỏ)", { size: 10, bold: true, 
 // ---------- chu giai ----------
 const YG = YR + 120;
 const ghi = [
-  "• Để cột 1 bên trái, hàng j ở trên. Tháo thanh nguồn cạnh a của board 1 và cạnh j của board 2 rồi ghép sát. ESP32 cắm hàng a board 1 và hàng e board 2.",
-  "• Ray + là 5V từ LM2596, ray − là GND chung. Hai dây đỏ, đen bên phải nối ray của 2 board với nhau. Cắm theo dấu + − in trên board. GND adapter 12V cũng phải về ray −.",
-  "• LED, còi, nút RESET trên mô hình gắn ở nắp hộp: thay vì cắm thẳng lên board như hình, hàn dây dài 20 cm từ chân linh kiện rồi cắm vào đúng lỗ đó.",
-  "• Đường 12V (adapter → L298N, quạt; COM/NO relay → van) đấu bằng dây 0,5 mm² vào cầu đấu vặn vít, không đi qua breadboard.",
+  "• Xoay 2 board cho cổng USB quay sang trái. Số cột trong hình là số in ở hàng f–j của board 2. Board 1 thì gióng thẳng từ board 2 lên, không đọc số in trên board 1.",
+  "• Ray + là 5V từ LM2596, ray − là GND chung. Hai dây đỏ, đen bên phải nối ray của 2 board. Cắm theo dấu + − in trên board. GND adapter 12V cũng phải về ray −.",
+  "• LED, còi, nút RESET gắn ở nắp hộp: hàn dây 20 cm từ chân linh kiện rồi cắm vào đúng lỗ trong hình.",
+  "• Đường 12V (adapter → L298N, quạt; COM/NO relay → van) đấu bằng dây 0,3–0,5 mm² vào cầu đấu vặn vít, không đi qua breadboard.",
 ];
 ghi.forEach((t, i) => txt(40, YG + i * 22, t, { size: 13.5 }));
 
