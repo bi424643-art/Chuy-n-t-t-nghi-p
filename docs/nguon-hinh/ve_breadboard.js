@@ -165,7 +165,7 @@ day([sv["Nâu"], [sv["Nâu"][0], RAY["A+"] - 34], [x(19), RAY["A+"] - 34], [x(19
 day([l2.ENA, [l2.ENA[0], RAY["A+"] - 72], [x(7), RAY["A+"] - 72], [x(7), yA("e")], lo("A", 7, "g")], "vang");
 day([l2.IN1, [l2.IN1[0], RAY["A+"] - 64], [x(8), RAY["A+"] - 64], [x(8), yA("e")], lo("A", 8, "h")], "xanh");
 day([l2.IN2, [l2.IN2[0], RAY["A+"] - 80], [x(9), RAY["A+"] - 80], [x(9), yA("e")], lo("A", 9, "g")], "lam");
-day([l2.GND, [l2.GND[0], RAY["A+"] - 6], [x(41), RAY["A+"] - 6], [x(41), RAY["A-"] - 6], ray("A-", 41)], "den");
+txt(l2.GND[0] - 14, l2.GND[1] + 14, "GND về mối nối −12V", { size: 11, bold: true });
 
 // Nut RESET
 day([nut["1"], [nut["1"][0], RAY["A+"] - 88], [x(12), RAY["A+"] - 88], [x(12), yA("e")], lo("A", 12, "g")], "tim");
@@ -226,8 +226,8 @@ txt(x(53) + 10, yB("f") + 4, "1N4148 (có thể bỏ)", { size: 10, bold: true, 
 {
   const y1 = YR + 22, y2 = YR + 66, xa = 160, xb = 390, cx = 262, cy = (y1 + y2) / 2;
   rect(40, YR, 112, 88, "#424242", { rx: 6, stroke: "#00000066" });
-  txt(96, YR + 40, "Adapter 12V", { size: 13, bold: true, color: "#fff", anchor: "middle" });
-  txt(96, YR + 56, "(qua công tắc)", { size: 10, color: "#ffffffcc", anchor: "middle" });
+  txt(96, YR + 40, "Giắc DC 12V", { size: 13, bold: true, color: "#fff", anchor: "middle" });
+  txt(96, YR + 56, "(cắm adapter)", { size: 10, color: "#ffffffcc", anchor: "middle" });
   rect(xb + 8, YR, 112, 88, "#1565c0", { rx: 6, stroke: "#00000066" });
   txt(xb + 70, YR + 48, "LM2596", { size: 13, bold: true, color: "#fff", anchor: "middle" });
   txt(xb + 14, y1 + 4, "IN+", { size: 10, bold: true, color: "#fff" });
@@ -251,7 +251,7 @@ txt(x(53) + 10, yB("f") + 4, "1N4148 (có thể bỏ)", { size: 10, bold: true, 
 const YG = YR + 120;
 const ghi = [
   "• Xoay 2 board cho cổng USB quay sang trái. Số cột trong hình là số in ở hàng f–j của board 2. Board 1 thì gióng thẳng từ board 2 lên, không đọc số in trên board 1.",
-  "• Ray + là 5V từ LM2596, ray − là GND chung. Hai dây đỏ, đen bên phải nối ray của 2 board. Cắm theo dấu + − in trên board. GND adapter 12V cũng phải về ray −.",
+  "• Ray + là 5V từ LM2596, ray − là GND chung. Hai dây đỏ, đen bên phải nối ray của 2 board. Cắm theo dấu + − in trên board. GND của L298N về mối nối −12V, chung đất qua LM2596.",
   "• Tụ hóa có cực: chân dài là +, chân nằm bên vạch in dấu − là −. Cắm ngược có thể nổ tụ. Con 100 µF loại 16V cắm trên ray 5V. Con 470 µF loại 25V đấu ở ngõ vào LM2596, không cắm lên breadboard.",
   "• LED, còi, nút RESET gắn ở nắp hộp: hàn dây 20 cm từ chân linh kiện rồi cắm vào đúng lỗ trong hình.",
   "• Đường 12V (adapter → L298N, quạt; COM/NO relay → van) đấu bằng dây 0,3–0,5 mm² vào cầu đấu vặn vít, không đi qua breadboard.",

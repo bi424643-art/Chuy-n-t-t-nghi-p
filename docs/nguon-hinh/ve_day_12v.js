@@ -30,7 +30,6 @@ day([[170, 465], [220, 465], [220, 575], [270, 575]], DEN);
 day([[320, 545], [440, 545], [440, 165], [620, 165]], DEN);
 day([[320, 575], [475, 575], [475, 440], [620, 440]], DEN);
 day([[320, 605], [380, 605], [380, 870], [620, 870]], DEN);
-day([[620, 172], [585, 172], [585, 266], [620, 266]], DEN, 4);
 // ---- NO -> van, quat, 5V, tin hieu relay
 day([[620, 695], [590, 695], [590, 800], [620, 800]], CAM);
 day([[840, 125], [975, 125]], DO); day([[840, 165], [975, 165]], DEN);
@@ -53,12 +52,15 @@ txt(262, 652, "MỐI NỐI −12V", { bold: true, anchor: "middle" }); txt(262, 
 
 // ---- thiet bi
 hop(620, 90, 220, 150, "#b71c1c", "L298N", "", [["12V", 125], ["GND", 165], ["5V (bỏ trống)", 208]], [["OUT1", 125], ["OUT2", 165]]);
-rect(620, 252, 220, 28, "#eceff1"); txt(730, 271, "Ray − của breadboard", { bold: true, anchor: "middle" });
 add(`<circle cx="1020" cy="145" r="48" fill="#455a64" stroke="#263238"/>`);
 txt(1020, 143, "QUẠT", { size: 15, bold: true, color: "#fff", anchor: "middle" }); txt(1020, 160, "12V", { size: 12, color: "#fff", anchor: "middle" });
 txt(905, 115, "dây đỏ", { size: 11.5, anchor: "middle" }); txt(905, 184, "dây đen", { size: 11.5, anchor: "middle" });
 
 hop(620, 340, 220, 130, "#1565c0", "LM2596", "chỉnh ra 5,0 V trước", [["IN+", 370], ["IN−", 440]], [["OUT+", 370], ["OUT−", 440]]);
+// dat chung di qua LM2596
+add(`<path d="M668,440 L782,440" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 4"/>`);
+txt(730, 490, "IN− và OUT− thông nhau sẵn trong mạch", { size: 12, bold: true, anchor: "middle" });
+txt(910, 462, "dây đất chung", { size: 12, bold: true, anchor: "middle" });
 rect(980, 345, 210, 120, "#f1f0ea", { stroke: "#a9a69b" });
 txt(995, 375, "Ray + (5V)", { bold: true, color: DO }); txt(995, 445, "Ray −", { bold: true }); txt(1085, 411, "BREADBOARD", { bold: true, color: "#8a877d", anchor: "middle" });
 
@@ -82,10 +84,11 @@ txt(572, 826, "vạch trắng ở phía NO", { size: 12, bold: true, anchor: "en
 [
   "• Rút adapter ra khỏi ổ điện rồi mới nối dây. Chỗ hai dây cắt ngang nhau trong hình là KHÔNG nối với nhau.",
   "• Mỗi mối nối gồm 4 đầu dây: xoắn lại, hàn thiếc, bọc băng keo điện (hoặc dùng cút nối 5 lỗ). Mối + và mối − không được chạm nhau.",
+  "• L298N chung đất với ESP32 qua LM2596 (IN− → OUT− → ray −), nên dây OUT− phải hàn chắc và cắm sâu, không được lỏng.",
   "• Thứ tự lỗ trên mạch của bạn có thể khác hình, luôn nối theo chữ in trên mạch. Không đưa dây 12V vào breadboard.",
 ].forEach((t, i) => txt(40, 932 + i * 24, t, { size: 14.5 }));
 
-const W = 1240, H = 1000;
+const W = 1240, H = 1024;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" font-family="Arial, Helvetica, sans-serif"><rect width="${W}" height="${H}" fill="#fff"/><text x="${W / 2}" y="42" font-size="24" font-weight="bold" fill="#1f2a37" text-anchor="middle">SƠ ĐỒ NỐI DÂY NGUỒN 12V</text>${s}</svg>`;
 (async () => {
   const b = await chromium.launch();
