@@ -4,6 +4,7 @@
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <UniversalTelegramBot.h>
+#include <esp_task_wdt.h>
 
 // Thong tin bi mat (Wi-Fi, token bot) nam trong BiMat.h - KHONG dua len Git.
 #if __has_include("BiMat.h")
@@ -58,10 +59,22 @@ namespace {
     return "";
   }
 
+  // Khi gui loi, thu vien Telegram lap lien tuc toi 8 s khong nhuong CPU, lam watchdog cua
+  // loi 0 (mac dinh 5 s) khoi dong lai ESP32. Noi len 30 s, van giu watchdog phong khi treo that.
+  void noiThoiGianWatchdog() {
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+    esp_task_wdt_config_t cauHinh = {};
+    cauHinh.timeout_ms = 30000;
+    cauHinh.idle_core_mask = 1 << 0;   // Chi canh loi 0, giong mac dinh cua Arduino
+    cauHinh.trigger_panic = true;
+    esp_task_wdt_reconfigure(&cauHinh);
+#else
+    esp_task_wdt_init(30, true);
+#endif
+  }
+
   void tacVuTelegram(void*) {
-    // Khi gui loi, thu vien Telegram lap lien tuc toi 8 s khong nhuong CPU, lam watchdog cua
-    // loi 0 (5 s) khoi dong lai ESP32. Tat watchdog loi 0; loop() chay o loi 1 khong bi anh huong.
-    disableCore0WDT();
+    noiThoiGianWatchdog();
     const bool coTelegram = daCauHinhTelegram();
     if (!coTelegram) Serial.println("# Chua dien token/chat id Telegram trong BiMat.h -> khong gui tin");
 
