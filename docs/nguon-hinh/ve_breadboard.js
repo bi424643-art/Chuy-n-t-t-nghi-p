@@ -48,7 +48,9 @@ function veBoard(bo) {
     const mau = r.endsWith("+") ? "#d32f2f" : "#1565c0";
     const yr = RAY[r];
     const yv = r === "A+" || r === "B+" ? yr - 0.6 * P : yr + 0.6 * P;
-    add(`<line x1="${X0 - P}" y1="${yv}" x2="${x(COT) + P * 0.4}" y2="${yv}" stroke="${mau}" stroke-width="2"/>`);
+    // Ray cua board that bi ngat o giua (cot 32)
+    for (const [x1, x2] of [[X0 - P, x(31) + 0.5 * P], [x(33) - 0.5 * P, x(COT) + P * 0.4]])
+      add(`<line x1="${x1}" y1="${yv}" x2="${x2}" y2="${yv}" stroke="${mau}" stroke-width="2"/>`);
     txt(X0 - 1.25 * P, yr + 5, r.endsWith("+") ? "+" : "−", { size: 16, bold: true, color: mau, anchor: "middle" });
     for (let c = 1; c <= COT; c++) if (coLoRay(c)) add(`<rect x="${x(c) - 3}" y="${yr - 3}" width="6" height="6" fill="#55524a" rx="1"/>`);
   }
@@ -140,6 +142,11 @@ day([lo("A", 4, "g"), ray("A-", 4)], "den");
 // Noi 2 ray board 1 voi board 2 (ben phai)
 day([ray("A+", 61), [x(63) + 2.6 * P, RAY["A+"]], [x(63) + 2.6 * P, RAY["B+"]], ray("B+", 61)], "do");
 day([ray("A-", 60), [x(63) + 3.4 * P, RAY["A-"]], [x(63) + 3.4 * P, RAY["B-"]], ray("B-", 60)], "den");
+// Bac cau cho ray bi ngat o giua board
+for (const [r, c1, c2, cong] of [["A+", 31, 34, 9], ["A-", 31, 33, 9], ["B+", 31, 33, -9], ["B-", 30, 34, -9]]) {
+  const [xa, y] = ray(r, c1), [xb] = ray(r, c2);
+  day([[xa, y], [xa + 7, y + cong], [xb - 7, y + cong], [xb, y]], r.endsWith("+") ? "do" : "den");
+}
 // GND ESP32 phia board 2
 day([lo("B", 4, "h"), ray("B-", 4)], "den");
 
@@ -252,6 +259,7 @@ const YG = YR + 120;
 const ghi = [
   "• Xoay 2 board cho cổng USB quay sang trái. Số cột trong hình là số in ở hàng f–j của board 2. Board 1 thì gióng thẳng từ board 2 lên, không đọc số in trên board 1.",
   "• Ray + là 5V từ LM2596, ray − là GND chung. Hai dây đỏ, đen bên phải nối ray của 2 board. Cắm theo dấu + − in trên board. GND của L298N về mối nối −12V, chung đất qua LM2596.",
+  "• Ray nguồn bị ngắt ở giữa mỗi board (vạch đỏ, xanh đứt quãng): cắm 4 dây ngắn bắc cầu ở giữa, + nối +, − nối −. Thiếu cầu thì còi và nút RESET không có nguồn hoặc GND.",
   "• Tụ hóa có cực: chân dài là +, chân nằm bên vạch in dấu − là −. Cắm ngược có thể nổ tụ. Con 100 µF loại 16V cắm trên ray 5V. Con 470 µF loại 25V đấu ở ngõ vào LM2596, không cắm lên breadboard.",
   "• LED, còi, nút RESET gắn ở nắp hộp: hàn dây 20 cm từ chân linh kiện rồi cắm vào đúng lỗ trong hình.",
   "• Đường 12V (adapter → L298N, quạt; COM/NO relay → van) đấu bằng dây 0,3–0,5 mm² vào cầu đấu vặn vít, không đi qua breadboard.",
