@@ -20,7 +20,14 @@ namespace {
   QueueHandle_t  hangSuKien = nullptr;
   volatile bool  wifiOk = false;
 
-  constexpr uint8_t SO_SU_KIEN_TOI_DA = 12;
+  constexpr uint8_t  SO_SU_KIEN_TOI_DA = 12;
+  constexpr uint32_t THU_LAI_GUI_MS = 5000;   // Gui loi thi nghi 5 s roi moi thu lai
+
+  // Token hoac chat id con de trong / con la gia tri mau -> khong gui Telegram
+  bool daCauHinhTelegram() {
+    String token = TELEGRAM_BOT_TOKEN, chat = TELEGRAM_CHAT_ID;
+    return token.length() >= 30 && !token.startsWith("123456789:") && chat.length() > 0 && chat != "123456789";
+  }
 
   String noiDungSuKien(const SuKien& k) {
     String adc = " (ADC = " + String(k.adc) + ")";
@@ -52,12 +59,20 @@ namespace {
   }
 
   void tacVuTelegram(void*) {
+    // Khi gui loi, thu vien Telegram lap lien tuc toi 8 s khong nhuong CPU, lam watchdog cua
+    // loi 0 (5 s) khoi dong lai ESP32. Tat watchdog loi 0; loop() chay o loi 1 khong bi anh huong.
+    disableCore0WDT();
+    const bool coTelegram = daCauHinhTelegram();
+    if (!coTelegram) Serial.println("# Chua dien token/chat id Telegram trong BiMat.h -> khong gui tin");
+
     WiFi.mode(WIFI_STA);
     WiFi.setAutoReconnect(true);
     WiFi.begin(WIFI_SSID, WIFI_MAT_KHAU);
     ketNoiTls.setCACert(TELEGRAM_CERTIFICATE_ROOT);  // Chung chi goc cua api.telegram.org (co san trong thu vien)
 
     uint32_t lanThuWifi = millis();
+    uint32_t lanGuiLoi = 0;
+    bool     guiLoi = false;
 
     for (;;) {
       if (WiFi.status() != WL_CONNECTED) {
@@ -74,8 +89,14 @@ namespace {
 
       // Gui cac su kien dang cho. Chi xoa khoi hang doi khi gui thanh cong.
       SuKien k;
-      while (xQueuePeek(hangSuKien, &k, 0) == pdTRUE) {
-        if (!bot.sendMessage(TELEGRAM_CHAT_ID, noiDungSuKien(k), "")) break;
+      while (coTelegram && !(guiLoi && millis() - lanGuiLoi < THU_LAI_GUI_MS) &&
+             xQueuePeek(hangSuKien, &k, 0) == pdTRUE) {
+        guiLoi = !bot.sendMessage(TELEGRAM_CHAT_ID, noiDungSuKien(k), "");
+        if (guiLoi) {
+          lanGuiLoi = millis();
+          Serial.println("# Gui Telegram that bai (kiem tra token, chat id, mang)");
+          break;
+        }
         xQueueReceive(hangSuKien, &k, 0);
       }
 
@@ -88,8 +109,8 @@ namespace CanhBaoTuXa {
 
 void batDau() {
   hangSuKien = xQueueCreate(SO_SU_KIEN_TOI_DA, sizeof(SuKien));
-  // Ngan xep 10 KB: TLS (mbedTLS) can nhieu bo nho. Uu tien thap hon loop().
-  xTaskCreatePinnedToCore(tacVuTelegram, "Telegram", 10240, nullptr, 1, nullptr, 0);
+  // Ngan xep 16 KB: TLS (mbedTLS) can nhieu bo nho. Chay o loi 0, tach khoi loop() o loi 1.
+  xTaskCreatePinnedToCore(tacVuTelegram, "Telegram", 16384, nullptr, 1, nullptr, 0);
 }
 
 void guiSuKien(const SuKien& s) {
