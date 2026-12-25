@@ -55,8 +55,8 @@ constexpr uint32_t THOI_GIAN_LAM_NONG_MS = 10000;  // Wokwi: rut con 10 s (mach 
 constexpr uint32_t CHONG_DOI_NUT_MS      = 40;
 
 // ======================= CO CAU CHAP HANH =======================
-constexpr uint8_t GOC_CUA_DONG = 90;  // Binh thuong: cua dong, servo dung o 90 do
-constexpr uint8_t GOC_CUA_MO   = 0;   // Su co: servo quay ve 0 do -> cua mo ra 90 do
+constexpr uint8_t GOC_CUA_DONG = 180; // Binh thuong: cua dong, servo dung o 180 do
+constexpr uint8_t GOC_CUA_MO   = 0;   // Su co: servo quay ve 0 do -> mo cua
 constexpr uint16_t SERVO_XUNG_MIN_US = 500;   // MG90S: 0 do
 constexpr uint16_t SERVO_XUNG_MAX_US = 2400;  // MG90S: 180 do
 
@@ -502,7 +502,7 @@ bool daKetNoiWifi() { return wifiOk; }
  *   RO_GAS --(bam nut RESET, ADC < NGUONG - VUNG_TRE)--> BINH_THUONG
  *
  *   BINH_THUONG: den xanh, van gas mo, quat tat, cua so dong, coi tat.
- *   RO_GAS:      den do, coi hu, van gas DONG, servo mo cua 90 do, quat 100 %.
+ *   RO_GAS:      den do, coi hu, van gas DONG, servo ve 0 do (mo cua), quat 100 %.
  *                Trang thai nay duoc GIU NGUYEN ke ca khi gas da tan, cho den
  *                khi nguoi dung bam RESET. Neu bam RESET luc nong do chua
  *                xuong duoi nguong thi chi TAT COI, cac dau ra khac giu nguyen.

@@ -17,7 +17,7 @@
  *   RO_GAS --(bam nut RESET, ADC < NGUONG - VUNG_TRE)--> BINH_THUONG
  *
  *   BINH_THUONG: den xanh, van gas mo, quat tat, cua so dong, coi tat.
- *   RO_GAS:      den do, coi hu, van gas DONG, servo mo cua 90 do, quat 100 %.
+ *   RO_GAS:      den do, coi hu, van gas DONG, servo ve 0 do (mo cua), quat 100 %.
  *                Trang thai nay duoc GIU NGUYEN ke ca khi gas da tan, cho den
  *                khi nguoi dung bam RESET. Neu bam RESET luc nong do chua
  *                xuong duoi nguong thi chi TAT COI, cac dau ra khac giu nguyen.

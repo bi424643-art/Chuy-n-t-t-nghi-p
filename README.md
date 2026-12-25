@@ -57,7 +57,7 @@ Bot chỉ gửi tin nhắn cảnh báo, không nhận lệnh. Mọi thao tác v�
 |---|---|---|---|---|---|---|
 | Khởi động | 30 s đầu (làm nóng MQ-2) | Xanh nhấp nháy | – | Đóng | Tắt | **Đóng** |
 | Bình thường | ADC ≤ 2000 | **Xanh** | – | Đóng | Tắt | Mở |
-| Rò gas | ADC > 2000, hoặc cảm biến lỗi (ADC < 50 hay > 4090 liên tục 3 s) | **Đỏ** | Hú liên tục | 90° | 100% | **Đóng** |
+| Rò gas | ADC > 2000, hoặc cảm biến lỗi (ADC < 50 hay > 4090 liên tục 3 s) | **Đỏ** | Hú liên tục | Mở (servo về 0°) | 100% | **Đóng** |
 
 Khi đã vào **rò gas**, hệ thống giữ nguyên trạng thái này kể cả khi gas đã tan, để người dùng biết vừa có sự cố và kiểm tra bếp. Khi nồng độ xuống dưới ngưỡng, Telegram nhắn "hãy bấm RESET".
 
