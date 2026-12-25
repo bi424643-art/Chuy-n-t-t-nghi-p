@@ -4,6 +4,7 @@ Chay: python3 wokwi/tao_sketch.py   -> tao wokwi/sketch.ino
 Khac biet so voi mach that (chi trong ban Wokwi):
   - Wi-Fi dung mang ao "Wokwi-GUEST" cua Wokwi.
   - Coi piezo cua Wokwi can xung moi keu -> datCoi() phat tone 2 kHz.
+  - Relay giu kieu kich muc thap (mach that de jumper H, kich muc cao).
   - Thoi gian lam nong MQ-2 rut con 10 s cho do phai cho.
 """
 import os
@@ -57,6 +58,8 @@ def main():
          "  truoc = bat;\n"
          "  if (bat) tone(PIN_COI, 2000); else noTone(PIN_COI);\n"
          "}")
+    thay("constexpr bool    RELAY_KICH_MUC_THAP = false;",
+         "constexpr bool    RELAY_KICH_MUC_THAP = true; // Mo hinh relay Wokwi (mach that: jumper H, kich muc cao)")
     thay("constexpr uint32_t THOI_GIAN_LAM_NONG_MS = 30000;",
          "constexpr uint32_t THOI_GIAN_LAM_NONG_MS = 10000;  // Wokwi: rut con 10 s (mach that 30 s)")
 

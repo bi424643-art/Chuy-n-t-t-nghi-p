@@ -28,7 +28,7 @@ constexpr uint8_t PIN_L298_IN1 = 27;
 constexpr uint8_t PIN_L298_IN2 = 26;
 
 constexpr uint8_t PIN_RELAY_VAN = 16;     // Relay cap dien cho van dien tu gas 12V (thuong dong - NC)
-constexpr bool    RELAY_KICH_MUC_THAP = true; // Module relay opto pho bien: IN = LOW thi relay hut
+constexpr bool    RELAY_KICH_MUC_THAP = true; // Mo hinh relay Wokwi (mach that: jumper H, kich muc cao)
 
 constexpr uint8_t PIN_NUT_RESET = 32;     // Nut RESET xuong GND (dung dien tro keo len noi): tat quat, dong cua, mo lai van
 
