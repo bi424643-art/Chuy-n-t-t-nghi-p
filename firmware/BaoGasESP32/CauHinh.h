@@ -49,8 +49,8 @@ constexpr uint32_t THOI_GIAN_LAM_NONG_MS = 30000;  // Cho MQ-2 on dinh sau khi c
 constexpr uint32_t CHONG_DOI_NUT_MS      = 40;
 
 // ======================= CO CAU CHAP HANH =======================
-constexpr uint8_t GOC_CUA_DONG = 0;
-constexpr uint8_t GOC_CUA_MO   = 90;
+constexpr uint8_t GOC_CUA_DONG = 90;  // Binh thuong: cua dong, servo dung o 90 do
+constexpr uint8_t GOC_CUA_MO   = 0;   // Su co: servo quay ve 0 do -> cua mo ra 90 do
 constexpr uint16_t SERVO_XUNG_MIN_US = 500;   // MG90S: 0 do
 constexpr uint16_t SERVO_XUNG_MAX_US = 2400;  // MG90S: 180 do
 

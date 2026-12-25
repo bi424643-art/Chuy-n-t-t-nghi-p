@@ -36,8 +36,8 @@ Wokwi không có động cơ DC, L298N và van điện từ nên dùng LED để
 ## Kịch bản chạy thử
 
 1. **Khởi động (10 giây đầu):** LED xanh nhấp nháy, Serial Monitor in dữ liệu cảm biến.
-2. **Bình thường:** LED xanh sáng, LED vàng sáng (van mở), servo ở 0° (cửa đóng), quạt tắt.
-3. **Rò gas:** bấm vào cảm biến gas, kéo thanh ppm lên cao (khoảng 5000 ppm trở lên). Hệ thống chuyển sang báo động: LED đỏ sáng, còi kêu ngắt quãng, LED xanh dương sáng (quạt chạy), servo quay 90° (mở cửa), relay nhả nên LED vàng tắt (van khóa).
+2. **Bình thường:** LED xanh sáng, LED vàng sáng (van mở), servo ở 90° (cửa đóng), quạt tắt.
+3. **Rò gas:** bấm vào cảm biến gas, kéo thanh ppm lên cao (khoảng 5000 ppm trở lên). Hệ thống chuyển sang báo động: LED đỏ sáng, còi kêu ngắt quãng, LED xanh dương sáng (quạt chạy), servo quay về 0° (mở cửa), relay nhả nên LED vàng tắt (van khóa).
 4. **Bấm RESET khi còn gas:** chỉ tắt còi, các thứ khác giữ nguyên.
 5. **Kéo ppm xuống thấp** (khoảng 400 ppm) rồi bấm RESET: hệ thống về bình thường, mở lại van.
 

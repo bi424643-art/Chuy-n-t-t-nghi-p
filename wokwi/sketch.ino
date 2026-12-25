@@ -55,8 +55,8 @@ constexpr uint32_t THOI_GIAN_LAM_NONG_MS = 10000;  // Wokwi: rut con 10 s (mach 
 constexpr uint32_t CHONG_DOI_NUT_MS      = 40;
 
 // ======================= CO CAU CHAP HANH =======================
-constexpr uint8_t GOC_CUA_DONG = 0;
-constexpr uint8_t GOC_CUA_MO   = 90;
+constexpr uint8_t GOC_CUA_DONG = 90;  // Binh thuong: cua dong, servo dung o 90 do
+constexpr uint8_t GOC_CUA_MO   = 0;   // Su co: servo quay ve 0 do -> cua mo ra 90 do
 constexpr uint16_t SERVO_XUNG_MIN_US = 500;   // MG90S: 0 do
 constexpr uint16_t SERVO_XUNG_MAX_US = 2400;  // MG90S: 180 do
 
@@ -343,6 +343,7 @@ void ChapHanh::datVanGas(bool moVan) {
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <UniversalTelegramBot.h>
+#include <esp_task_wdt.h>
 
 // Thong tin bi mat (Wi-Fi, token bot) nam trong BiMat.h - KHONG dua len Git.
 // ---- Thong tin Wi-Fi / Telegram cho ban mo phong Wokwi ----
@@ -360,7 +361,14 @@ namespace {
   QueueHandle_t  hangSuKien = nullptr;
   volatile bool  wifiOk = false;
 
-  constexpr uint8_t SO_SU_KIEN_TOI_DA = 12;
+  constexpr uint8_t  SO_SU_KIEN_TOI_DA = 12;
+  constexpr uint32_t THU_LAI_GUI_MS = 5000;   // Gui loi thi nghi 5 s roi moi thu lai
+
+  // Token hoac chat id con de trong / con la gia tri mau -> khong gui Telegram
+  bool daCauHinhTelegram() {
+    String token = TELEGRAM_BOT_TOKEN, chat = TELEGRAM_CHAT_ID;
+    return token.length() >= 30 && !token.startsWith("123456789:") && chat.length() > 0 && chat != "123456789";
+  }
 
   String noiDungSuKien(const SuKien& k) {
     String adc = " (ADC = " + String(k.adc) + ")";
@@ -391,13 +399,33 @@ namespace {
     return "";
   }
 
+  // Khi gui loi, thu vien Telegram lap lien tuc toi 8 s khong nhuong CPU, lam watchdog cua
+  // loi 0 (mac dinh 5 s) khoi dong lai ESP32. Noi len 30 s, van giu watchdog phong khi treo that.
+  void noiThoiGianWatchdog() {
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+    esp_task_wdt_config_t cauHinh = {};
+    cauHinh.timeout_ms = 30000;
+    cauHinh.idle_core_mask = 1 << 0;   // Chi canh loi 0, giong mac dinh cua Arduino
+    cauHinh.trigger_panic = true;
+    esp_task_wdt_reconfigure(&cauHinh);
+#else
+    esp_task_wdt_init(30, true);
+#endif
+  }
+
   void tacVuTelegram(void*) {
+    noiThoiGianWatchdog();
+    const bool coTelegram = daCauHinhTelegram();
+    if (!coTelegram) Serial.println("# Chua dien token/chat id Telegram trong BiMat.h -> khong gui tin");
+
     WiFi.mode(WIFI_STA);
     WiFi.setAutoReconnect(true);
     WiFi.begin(WIFI_SSID, WIFI_MAT_KHAU);
     ketNoiTls.setCACert(TELEGRAM_CERTIFICATE_ROOT);  // Chung chi goc cua api.telegram.org (co san trong thu vien)
 
     uint32_t lanThuWifi = millis();
+    uint32_t lanGuiLoi = 0;
+    bool     guiLoi = false;
 
     for (;;) {
       if (WiFi.status() != WL_CONNECTED) {
@@ -414,8 +442,14 @@ namespace {
 
       // Gui cac su kien dang cho. Chi xoa khoi hang doi khi gui thanh cong.
       SuKien k;
-      while (xQueuePeek(hangSuKien, &k, 0) == pdTRUE) {
-        if (!bot.sendMessage(TELEGRAM_CHAT_ID, noiDungSuKien(k), "")) break;
+      while (coTelegram && !(guiLoi && millis() - lanGuiLoi < THU_LAI_GUI_MS) &&
+             xQueuePeek(hangSuKien, &k, 0) == pdTRUE) {
+        guiLoi = !bot.sendMessage(TELEGRAM_CHAT_ID, noiDungSuKien(k), "");
+        if (guiLoi) {
+          lanGuiLoi = millis();
+          Serial.println("# Gui Telegram that bai (kiem tra token, chat id, mang)");
+          break;
+        }
         xQueueReceive(hangSuKien, &k, 0);
       }
 
@@ -428,8 +462,8 @@ namespace CanhBaoTuXa {
 
 void batDau() {
   hangSuKien = xQueueCreate(SO_SU_KIEN_TOI_DA, sizeof(SuKien));
-  // Ngan xep 10 KB: TLS (mbedTLS) can nhieu bo nho. Uu tien thap hon loop().
-  xTaskCreatePinnedToCore(tacVuTelegram, "Telegram", 10240, nullptr, 1, nullptr, 0);
+  // Ngan xep 16 KB: TLS (mbedTLS) can nhieu bo nho. Chay o loi 0, tach khoi loop() o loi 1.
+  xTaskCreatePinnedToCore(tacVuTelegram, "Telegram", 16384, nullptr, 1, nullptr, 0);
 }
 
 void guiSuKien(const SuKien& s) {
