@@ -123,8 +123,8 @@ function modun(X, Y, w, h, nen, ten, chan, o = {}) {
   return kq;
 }
 const YM = 70;
-const lm = modun(40, YM, 150, 80, "#1565c0", "LM2596", ["OUT+", "OUT−"], { phu: "chỉnh ra 5,0 V" });
-const mq = modun(260, YM, 150, 80, "#0d47a1", "MQ-2", ["VCC", "GND", "DO", "AO"], { phu: "(trên vách sau)" });
+const lm = modun(40, YM, 150, 80, "#1565c0", "LM2596", ["OUT+", "OUT−"], { phu: "chỉnh ra 5,0–5,2 V" });
+const mq = modun(260, YM, 150, 80, "#0d47a1", "MQ-2", ["GND", "5V", "SIG"], { phu: "(loại 3 chân)" });
 const sv = modun(470, YM, 130, 80, "#37474f", "Servo MG90S", ["Nâu", "Đỏ", "Cam"], { phu: "(cửa sổ)" });
 const l2 = modun(650, YM, 200, 80, "#b71c1c", "L298N", ["ENA", "IN1", "IN2", "GND"], { phu: "rút jumper ENA" });
 const nut = modun(900, YM, 120, 80, "#283593", "Nút RESET", ["1", "2"], { phu: "DS-212 (trên nắp)" });
@@ -151,9 +151,9 @@ for (const [r, c1, c2, cong] of [["A+", 31, 34, 9], ["A-", 31, 33, 9], ["B+", 31
 day([lo("B", 4, "h"), ray("B-", 4)], "den");
 
 // MQ-2 va cau chia ap
-day([mq.VCC, [mq.VCC[0], RAY["A+"] - 16], [x(15), RAY["A+"] - 16], ray("A+", 15)], "do");
+day([mq["5V"], [mq["5V"][0], RAY["A+"] - 16], [x(15), RAY["A+"] - 16], ray("A+", 15)], "do");
 day([mq.GND, [mq.GND[0], RAY["A+"] - 8], [x(17), RAY["A+"] - 8], [x(17), RAY["A-"] - 6], ray("A-", 17)], "den");
-day([mq.AO, [mq.AO[0], RAY["A+"] - 48], [x(23), RAY["A+"] - 48], lo("A", 23, "a")], "cam");
+day([mq.SIG, [mq.SIG[0], RAY["A+"] - 48], [x(23), RAY["A+"] - 48], lo("A", 23, "a")], "cam");
 dienTro(lo("A", 23, "c"), lo("A", 27, "c"), "R1 10k", ["#8d4b2b", "#111", "#f57c00", "#c9a227"]);
 dienTro(lo("A", 27, "a"), ray("A-", 27), "", ["#d32f2f", "#111", "#f57c00", "#c9a227"]);
 txt(x(27) - 10, (RAY["A-"] + yA("a")) / 2 + 4, "R2 20k", { size: 11, bold: true, halo: true, anchor: "end" });
@@ -207,12 +207,12 @@ day([lo("B", 50, "e"), lo("B", 50, "g")], "xam", { w: 3 });
 add(`<circle cx="${(x(50) + x(53)) / 2}" cy="${yB("h") - 2}" r="${1.9 * P}" fill="#1b1b1b" stroke="#000"/><circle cx="${(x(50) + x(53)) / 2}" cy="${yB("h") - 2}" r="5" fill="#555"/>`);
 txt(x(55), yB("i") + 4, "Còi 5V", { size: 11, bold: true, halo: true });
 txt(x(53) + 0.9 * P, yB("h") + 4, "+", { size: 12, bold: true });
-day([lo("B", 53, "j"), ray("B+", 53)], "do", { w: 3.5 });
-// diode 1N4148 song song coi (hang f)
-add(`<line x1="${x(50)}" y1="${yB("f")}" x2="${x(53)}" y2="${yB("f")}" stroke="#9e9e9e" stroke-width="2"/>`);
-rect((x(50) + x(53)) / 2 - 12, yB("f") - 5, 24, 10, "#e57373", { rx: 4, stroke: "#b71c1c" });
-rect((x(50) + x(53)) / 2 + 6, yB("f") - 5, 4, 10, "#222");
-txt(x(53) + 10, yB("f") + 4, "1N4148 (có thể bỏ)", { size: 10, bold: true, halo: true });
+// Coi (+) ve thang hang VIN, vong ben trai va duoi board 2
+{
+  const xt = X0 - 2.6 * P, yd = RAY["B-"] + 2.1 * P;
+  day([lo("A", 3, "h"), [xt, yA("h")], [xt, yd], [x(53), yd], lo("B", 53, "j")], "hong");
+  txt(x(47), yd + 16, "Còi (+) → hàng VIN", { size: 11, bold: true, color: MAU.hong });
+}
 
 // Tu hoa 100 uF tren ray 5V: (+) cot 33 ray +, (-) cot 34 ray -
 {
@@ -259,8 +259,9 @@ const YG = YR + 120;
 const ghi = [
   "• Xoay 2 board cho cổng USB quay sang trái. Số cột trong hình là số in ở hàng f–j của board 2. Board 1 thì gióng thẳng từ board 2 lên, không đọc số in trên board 1.",
   "• Ray + là 5V từ LM2596, ray − là GND chung. Hai dây đỏ, đen bên phải nối ray của 2 board. Cắm theo dấu + − in trên board. GND của L298N về mối nối −12V, chung đất qua LM2596.",
-  "• Ray nguồn bị ngắt ở giữa mỗi board (vạch đỏ, xanh đứt quãng): cắm 4 dây ngắn bắc cầu ở giữa, + nối +, − nối −. Thiếu cầu thì còi và nút RESET không có nguồn hoặc GND.",
+  "• Ray nguồn bị ngắt ở giữa mỗi board (vạch đỏ, xanh đứt quãng): cắm 4 dây ngắn bắc cầu ở giữa, + nối +, − nối −. Thiếu cầu thì S8050 và nút RESET mất GND, còi không kêu.",
   "• Tụ hóa có cực: chân dài là +, chân nằm bên vạch in dấu − là −. Cắm ngược có thể nổ tụ. Con 100 µF loại 16V cắm trên ray 5V. Con 470 µF loại 25V đấu ở ngõ vào LM2596, không cắm lên breadboard.",
+  "• Còi: chân + (dây hồng) về hàng VIN, chân − về chân C của S8050. S8050 nhìn mặt phẳng có chữ, từ trái qua: E, B, C.",
   "• LED, còi, nút RESET gắn ở nắp hộp: hàn dây 20 cm từ chân linh kiện rồi cắm vào đúng lỗ trong hình.",
   "• Đường 12V (adapter → L298N, quạt; COM/NO relay → van) đấu bằng dây 0,3–0,5 mm² vào cầu đấu vặn vít, không đi qua breadboard.",
 ];
