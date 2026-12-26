@@ -62,7 +62,7 @@ Bot chỉ gửi tin nhắn cảnh báo, không nhận lệnh. Mọi thao tác v�
 
 Khi gas đã tan (ADC < 1880 liên tục 10 s, `CHO_HET_GAS_MS`), hệ thống **tự tắt còi, tắt quạt, đóng cửa sổ**, nhưng **van gas vẫn khóa và LED đỏ vẫn sáng** cho tới khi có người kiểm tra bếp và bấm RESET. Telegram nhắn báo việc này. Nếu gas tăng lại quá 2000 hoặc cảm biến lỗi thì báo động lại từ đầu; cảm biến còn lỗi thì không tự tắt.
 
-**Nút RESET (GPIO32):** bấm một lần để về **bình thường**: LED xanh, còi tắt, quạt tắt, servo đóng cửa về 0°, van gas mở lại, gửi tin "Đã RESET" qua Telegram. Nút chỉ có tác dụng khi ADC < 1880 (ngưỡng trừ vùng trễ 120) và cảm biến không lỗi. Nếu còn gas hoặc cảm biến lỗi, bấm RESET chỉ **tắt còi** (đèn đỏ, quạt, cửa sổ, van đóng giữ nguyên, Telegram báo lý do), vì lúc đó quạt và cửa sổ đang thoát khí, mở van là nguy hiểm.
+**Nút RESET (GPIO32):** bấm một lần để về **bình thường**: LED xanh, còi tắt, quạt tắt, servo đóng cửa về 0°, van gas mở lại, gửi tin "Đã RESET" qua Telegram. Nút chỉ có tác dụng khi ADC < 1880 (ngưỡng trừ vùng trễ 120) và cảm biến không lỗi. Đã tắt còi mà gas tăng thêm (ADC tăng 300 so với mức thấp nhất từ lúc tắt, hoặc vượt lại 2000) thì còi kêu lại. Nếu còn gas hoặc cảm biến lỗi, bấm RESET chỉ **tắt còi** (đèn đỏ, quạt, cửa sổ, van đóng giữ nguyên, Telegram báo lý do), vì lúc đó quạt và cửa sổ đang thoát khí, mở van là nguy hiểm.
 
 Xem thêm sơ đồ trạng thái tại `docs/hinh/so-do-trang-thai.png` và lưu đồ tại `docs/hinh/luu-do-tong-quat.png`.
 

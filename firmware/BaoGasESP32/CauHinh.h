@@ -38,6 +38,9 @@ constexpr uint16_t NGUONG_RO_GAS = 2000;
 // tranh reset xong lai bao dong ngay vi nong do dao dong sat nguong.
 constexpr uint16_t VUNG_TRE      = 120;
 
+// Da bam RESET tat coi ma ADC tang them chung nay (so voi muc thap nhat tu luc tat) -> coi keu lai
+constexpr uint16_t TANG_THEM_KEU_LAI = 300;
+
 // ======================= LOI CAM BIEN =======================
 constexpr uint16_t ADC_LOI_THAP = 50;     // < 50: dut day AO / mat nguon 5V cam bien
 constexpr uint16_t ADC_LOI_CAO  = 4090;   // > 4090: chap len nguon / ho dien tro chia ap xuong GND

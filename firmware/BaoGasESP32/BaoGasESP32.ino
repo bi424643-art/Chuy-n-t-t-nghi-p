@@ -22,6 +22,7 @@
  *                cua; den do va van DONG van giu cho den khi bam RESET.
  *                Gas tang lai qua nguong hoac loi cam bien: bao dong lai tu dau.
  *                Bam RESET luc nong do chua xuong duoi nguong: chi TAT COI.
+ *                Da tat coi ma gas tang them: coi KEU LAI.
  * ===========================================================================
  */
 #include "CauHinh.h"
@@ -37,7 +38,8 @@ TrangThai   trangThai = TrangThai::KHOI_DONG;
 LyDoBaoDong lyDo = LyDoBaoDong::KHONG;
 uint32_t    thoiDiemKhoiDong = 0;
 
-bool     dangTatCoi = false;         // Da bam RESET luc con gas: tat coi, het tac dung khi RESET xong
+bool     dangTatCoi = false;         // Da bam RESET luc con gas: tat coi cho den khi gas tang them
+uint16_t adcThapNhat = 0;            // ADC thap nhat tu luc tat coi, de biet gas co tang lai khong
 bool     daHetGas = false;           // Gas da tan: coi, quat tat, cua dong; van va den do cho RESET
 bool     dangDemAnToan = false;      // Dang dem thoi gian nong do an toan lien tuc
 uint32_t batDauAnToan = 0;
@@ -88,6 +90,19 @@ void capNhatTrangThai(uint32_t bayGio) {
     return;
   }
 
+  // Da tat coi nhung gas tang lai: vuot nguong lan nua, hoac tang them ro ret -> coi keu lai
+  if (dangTatCoi) {
+    uint16_t adc = camBien.adcLoc();
+    if (adc < adcThapNhat) adcThapNhat = adc;
+    bool vuotLai = adcThapNhat < NGUONG_RO_GAS - VUNG_TRE;
+    if (adc > NGUONG_RO_GAS && (vuotLai || adc >= adcThapNhat + TANG_THEM_KEU_LAI)) {
+      dangTatCoi = false;
+      lanNhacLaiCuoi = bayGio;
+      phatSuKien(LoaiSuKien::NHAC_LAI_RO_GAS);
+      Serial.printf("# Gas tang lai -> coi keu lai (ADC=%u)\n", adc);
+    }
+  }
+
   // Nong do an toan lien tuc du lau -> tat coi, quat, dong cua. Van va den do cho RESET.
   if (!nongDoDaAnToan()) {
     dangDemAnToan = false;
@@ -109,6 +124,7 @@ void resetHeThong(uint32_t bayGio) {
   if (trangThai == TrangThai::KHOI_DONG) return;   // Dang lam nong: bo qua
   if (!nongDoDaAnToan()) {
     if (trangThai == TrangThai::RO_GAS && !dangTatCoi && !daHetGas) {
+      adcThapNhat = camBien.adcLoc();
       dangTatCoi = true;               // Con gas: chi tat coi, den do/quat/cua/van giu nguyen
       phatSuKien(LoaiSuKien::TAT_COI_CON_GAS);
       Serial.printf("# RESET luc con gas -> tat coi (ADC=%u, loi=%d)\n", camBien.adcLoc(), camBien.dangLoi());

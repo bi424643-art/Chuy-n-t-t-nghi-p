@@ -503,7 +503,7 @@ async function suaDoanVan(file) {
     { h: "Mục đích" },
     { p: "Hệ thống chỉ có một nút. Tác dụng của nút tùy vào nồng độ gas lúc bấm." },
     { h: "Bấm khi còn gas (ADC ≥ 1880) hoặc cảm biến lỗi" },
-    { b: "Chỉ tắt còi; Telegram gửi tin \"Đã tắt còi\"." },
+    { b: "Chỉ tắt còi; gas tăng thêm thì còi kêu lại." },
     { b: "LED đỏ, quạt hút, cửa sổ mở và van đóng giữ nguyên để tiếp tục thoát khí." },
     { h: "Bấm khi gas đã dưới ngưỡng (ADC < 1880)" },
     { b: "LED xanh sáng; quạt tắt, cửa đóng nếu chưa tự tắt." },
@@ -522,7 +522,7 @@ async function suaDoanVan(file) {
   the(s, 4.95, 4.2, 4.55, 0.9, { nen: CAM, ten: "the-reset-an-toan" });
   chu(s, "Không bấm RESET: gas tan 10 s thì còi, quạt tự tắt và cửa tự đóng, nhưng van vẫn khóa. Phải có người kiểm tra bếp rồi bấm RESET thì van mới mở.",
      { x: 5.07, y: 4.2, w: 4.35, h: 0.9, fontSize: 11.5, valign: "middle" });
-  s.addNotes("Nút RESET là thao tác duy nhất của người dùng tại chỗ. Lúc còn gas hoặc cảm biến lỗi, bấm RESET chỉ để tắt còi; đèn đỏ, quạt, cửa và van giữ nguyên. Khi nồng độ đã xuống dưới 1880 liên tục 10 s, còi và quạt tự tắt, cửa tự đóng, nhưng van vẫn khóa vì chỗ rò có thể chưa được sửa. Người dùng kiểm tra rồi bấm RESET thì đèn xanh, van mở lại.");
+  s.addNotes("Nút RESET là thao tác duy nhất của người dùng tại chỗ. Lúc còn gas hoặc cảm biến lỗi, bấm RESET chỉ để tắt còi; đèn đỏ, quạt, cửa và van giữ nguyên. Đã tắt còi mà gas tăng thêm (ADC tăng 300, hoặc vượt lại ngưỡng 2000) thì còi kêu lại. Khi nồng độ đã xuống dưới 1880 liên tục 10 s, còi và quạt tự tắt, cửa tự đóng, nhưng van vẫn khóa vì chỗ rò có thể chưa được sửa. Người dùng kiểm tra rồi bấm RESET thì đèn xanh, van mở lại.");
 
   // =================================================================== 24. NHIEU
   pres.addSection({ title: "Phân tích và tối ưu" });
