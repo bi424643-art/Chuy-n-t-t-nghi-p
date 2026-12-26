@@ -8,16 +8,18 @@ flowchart TD
   T -- BÌNH THƯỜNG --> H{"ADC &gt; 2000<br/>hoặc lỗi cảm biến?"}
   H -- Không --> J2["BÌNH THƯỜNG<br/>LED xanh, van MỞ<br/>cửa đóng, quạt tắt, còi tắt"]
   H -- Có --> I["RÒ GAS<br/>LED đỏ, còi hú, ĐÓNG VAN GAS<br/>cửa 90°, quạt 100%<br/>gửi cảnh báo Telegram"]
-  T -- RÒ GAS --> G["Giữ nguyên RÒ GAS<br/>(gas tan thì nhắn Telegram: hãy bấm RESET)"]
-  G --> K
+  T -- RÒ GAS --> G{"ADC &lt; 1880<br/>liên tục 10 s?"}
+  G -- Có --> G1["Tự tắt còi, quạt, đóng cửa<br/>LED đỏ, VAN VẪN ĐÓNG<br/>nhắn Telegram: hãy bấm RESET"]
+  G1 --> K
+  G -- "Không, giữ nguyên" --> K
   J2 & I --> K{"Bấm nút RESET?"}
   K -- Không --> D
   K -- Có --> R{"ADC &lt; 1880<br/>và cảm biến không lỗi?"}
   R -- Có --> R1["Về BÌNH THƯỜNG: LED xanh, tắt quạt,<br/>servo đóng cửa 0°, MỞ VAN, bíp 0,3 s"]
-  R -- Không --> R2["Chỉ tắt còi<br/>giữ nguyên RÒ GAS"]
+  R -- Không --> R2["Chỉ tắt còi<br/>van vẫn ĐÓNG"]
   R1 & R2 --> D
   classDef nguy fill:#FFE3E3,stroke:#C92A2A,color:#1F2A37
   classDef an fill:#D3F9D8,stroke:#2F9E44,color:#1F2A37
   classDef default fill:#FFFFFF,stroke:#1F2A37,color:#1F2A37
-  class I,G,R2 nguy
+  class I,G1,R2 nguy
   class J2,R1 an

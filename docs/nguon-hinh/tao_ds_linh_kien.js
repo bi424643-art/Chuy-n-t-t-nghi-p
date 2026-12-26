@@ -24,7 +24,7 @@ const NHOM = [
        "Lắp vào bình gas thật thì phải dùng van chuyên dùng cho gas, gioăng NBR, tác động trực tiếp (làm việc từ 0 bar)."]],
     ["Module relay 1 kênh 5 V", "Có opto cách ly; chân IN, VCC, GND; tiếp điểm COM, NO, NC chịu 10 A", "1", "15.000 – 25.000",
       ["Chọn loại cuộn hút 5 V (in chữ SRD-05VDC trên relay), không lấy loại 12 V.",
-       "Code mặc định cho relay kích mức thấp (low level trigger). Module có jumper H/L thì gạt về L."]],
+       "Chọn module có jumper H/L, gạt về H (kích mức cao) cho hợp mức 3,3 V của ESP32."]],
     ["Servo MG90S", "5 V, bánh răng kim loại, góc quay 180°, kèm tay đòn", "1", "40.000 – 55.000",
       ["Lấy MG90S (bánh răng kim loại), không lấy SG90 (bánh răng nhựa, yếu, dễ trượt răng khi đẩy cửa)."]],
     ["Module L298N", "Mạch cầu H kép, có tản nhiệt, ổn áp 5 V và jumper ENA", "1", "35.000 – 50.000",
@@ -140,7 +140,7 @@ const doc = new Document({
       gach("Van: phải là thường đóng (N/C) và 12 V DC. Mua nhầm van thường mở thì khi mất điện van lại mở, mất tác dụng an toàn."),
       gach("MQ-2: phải có chân AO. Loại chỉ có DO chỉ báo có hoặc không, không đặt được ngưỡng 2000."),
       gach("Còi: phải là còi chủ động. Còi thụ động cần phát xung mới kêu, code của đề tài không phát xung."),
-      gach("Relay: cuộn hút 5 V, kích mức thấp. Mua loại kích mức cao thì sửa RELAY_KICH_MUC_THAP = false trong CauHinh.h."),
+      gach("Relay: cuộn hút 5 V, có jumper H/L để chọn kích mức cao (code đang để kích mức cao)."),
       gach("Servo: MG90S chứ không phải SG90."),
 
       tieuDe("Kiểm tra sau khi mua về"),

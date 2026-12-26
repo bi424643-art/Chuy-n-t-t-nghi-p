@@ -9,7 +9,7 @@ Giá là mức tham khảo ở các shop linh kiện điện tử, có thể ch�
 | 1 | ESP32 DevKit V1 (30 chân) + cáp USB dữ liệu | 1 | 100.000 – 130.000 |
 | 2 | Module MQ-2 (4 chân, có AO) | 1 | 25.000 – 35.000 |
 | 3 | Van điện từ 12 V DC **thường đóng (N/C)**; mô hình có thể dùng van nước nhựa 12 V NC | 1 | 50.000 – 250.000 |
-| 4 | Module relay 1 kênh 5 V có opto, kích mức thấp | 1 | 15.000 – 25.000 |
+| 4 | Module relay 1 kênh 5 V có opto, có jumper H/L (gạt về H) | 1 | 15.000 – 25.000 |
 | 5 | Servo MG90S | 1 | 40.000 – 55.000 |
 | 6 | Module L298N | 1 | 35.000 – 50.000 |
 | 7 | Quạt DC 12 V 8 cm | 1 | 25.000 – 40.000 |

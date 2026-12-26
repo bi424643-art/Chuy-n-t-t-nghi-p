@@ -1,5 +1,4 @@
 // Tao slide thuyet trinh: node tao_slide.js  (can: npm i pptxgenjs react react-dom react-icons sharp jszip)
-// Bo cuc va trinh tu theo slide de tai goc, noi dung viet lai day du va mo rong.
 const path = require("path");
 const fs = require("fs");
 const pptxgen = require("pptxgenjs");
@@ -24,7 +23,7 @@ const THEME = {
   },
 };
 const H = THEME.colors; // ma hex cho cac tuy chon chi nhan hex
-const CAM = "FFF1E6";   // nen nhat danh dau phan mo rong
+const CAM = "FFF1E6";   // nen nhat de lam noi
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9"; // 10 x 5.625 in
@@ -385,7 +384,7 @@ async function suaDoanVan(file) {
     ["GPIO23", "Còi 5V qua transistor S8050", "Điện trở nền 1 kΩ"],
     ["GPIO13", "Servo MG90S (dây tín hiệu màu cam)", "PWM 50 Hz, 0° và 90°"],
     ["GPIO14, 27, 26", "L298N: ENA, IN1, IN2", "ENA nhận PWM 1 kHz"],
-    ["GPIO16", "Module relay, tiếp điểm NO cấp 12 V cho van", "Kích mức thấp; relay hút thì van mở"],
+    ["GPIO16", "Module relay, tiếp điểm NO cấp 12 V cho van", "Kích mức cao; relay hút thì van mở"],
     ["VIN, GND", "5 V từ LM2596, GND chung toàn mạch", "Quạt, van lấy 12 V trực tiếp từ adapter"],
   ], { bang: { colW: [1.8, 3.9, 3.3], rowH: 0.38, fontSize: 12 } });
   chu(s, "Sơ đồ nối dây chi tiết: docs/hinh/so-do-noi-day.png",
@@ -416,7 +415,7 @@ async function suaDoanVan(file) {
   ], { x: 0.5, y: 3.3, w: 4.4, h: 1.85, fontSize: 12.5 });
   vb(s, [
     { h: "Mạch van điện từ" },
-    { p: "GPIO16 điều khiển module relay có opto, kích mức thấp. Van nối vào tiếp điểm thường hở (NO): relay hút thì van được cấp 12 V và mở; relay nhả thì van mất điện và đóng. Khi ESP32 khởi động lại, mất nguồn hoặc đứt dây điều khiển, relay luôn nhả nên van luôn về trạng thái đóng. Diode 1N4007 dập xung ngược của cuộn van." },
+    { p: "GPIO16 điều khiển module relay có opto, kích mức cao. Van nối vào tiếp điểm thường hở (NO): relay hút thì van được cấp 12 V và mở; relay nhả thì van mất điện và đóng. Khi ESP32 khởi động lại, mất nguồn hoặc đứt dây điều khiển, relay luôn nhả nên van luôn về trạng thái đóng. Diode 1N4007 dập xung ngược của cuộn van." },
   ], { x: 5.1, y: 3.3, w: 4.4, h: 1.85, fontSize: 12.5 });
   s.addNotes("Cách nối van vào tiếp điểm NO là chủ ý: trạng thái mặc định của mọi linh kiện khi có sự cố (relay nhả, van không có điện) đều là khóa gas.");
 
@@ -433,8 +432,8 @@ async function suaDoanVan(file) {
     { b: "Nút RESET: BUTTON nối GPIO32 xuống GND, thêm 10 kΩ kéo lên 3,3 V." },
     { h: "Kịch bản kiểm tra" },
     { b: "Vượt 2000: LED đỏ, còi hú, servo 90°, quạt 100%, van đóng." },
-    { b: "Kéo về mức thấp: vẫn giữ LED đỏ cho đến khi bấm RESET." },
-    { b: "Bấm RESET: LED xanh, quạt tắt, servo về 0°, van mở." },
+    { b: "Kéo về mức thấp 10 s: còi, quạt tắt, servo về 0°; LED đỏ, van vẫn đóng." },
+    { b: "Bấm RESET: LED xanh, van mở." },
     { b: "Bấm RESET khi ADC còn trên 1880: còi tắt, vẫn LED đỏ, van đóng." },
     { b: "Rút dây GPIO34: sau 3 s báo rò gas do lỗi cảm biến." },
   ], { x: 5.15, y: 1.0, w: 4.35, h: 4.15, fontSize: 12 });
@@ -463,19 +462,23 @@ async function suaDoanVan(file) {
   nhanLD("Sai", 2.38, 3.36); nhanLD("Sai", 2.38, 4.27);
   // nhanh RO GAS, tam x = 5.5
   hop(4.3, 2.75, 2.4, 0.62, "Bấm RESET và\nADC < 1880?", { hinh: KC, ten: "ld-q-reset", co: 9.5 });
-  hop(4.25, 3.58, 2.5, 0.7, "LED Đỏ, còi kêu (bấm RESET\nthì tắt còi), mở cửa 90°, bật\nquạt, đóng van gas, gửi Telegram", { ten: "ld-ro-gas", co: 9.5 });
+  hop(4.3, 3.56, 2.4, 0.62, "ADC < 1880\nliên tục 10 s?", { hinh: KC, ten: "ld-q-het-gas", co: 9.5 });
+  hop(4.25, 4.38, 2.5, 0.7, "LED Đỏ, còi kêu (bấm RESET\nthì tắt còi), mở cửa 90°, bật\nquạt, đóng van gas, gửi Telegram", { ten: "ld-ro-gas", co: 9.5 });
   M(3.5, 3.06, 4.3, 3.06); nhanLD("Đúng", 3.62, 2.82);
-  M(5.5, 3.37, 5.5, 3.58); nhanLD("Sai", 5.58, 3.36);
-  M(3.65, 3.93, 4.25, 3.93); nhanLD("Đúng", 3.72, 3.69);
-  // RESET thanh cong
+  M(5.5, 3.37, 5.5, 3.56); nhanLD("Sai", 5.58, 3.34);
+  M(5.5, 4.18, 5.5, 4.38); nhanLD("Sai", 5.58, 4.15);
+  D(3.65, 3.93, 3.95, 3.93); D(3.95, 3.93, 3.95, 4.73); M(3.95, 4.73, 4.25, 4.73); nhanLD("Đúng", 3.6, 3.69);
+  // RESET thanh cong; het gas thi tu tat coi, quat, dong cua, van van khoa
   hop(7.15, 2.75, 2.0, 0.62, "Về bình thường:\nLED Xanh, tắt quạt,\nđóng cửa, mở van", { ten: "ld-reset", co: 9.5 });
+  hop(7.15, 3.56, 2.0, 0.62, "Tự tắt còi & quạt,\nđóng cửa. LED Đỏ,\nvan gas vẫn đóng", { ten: "ld-het-gas", co: 9.5 });
   M(6.7, 3.06, 7.15, 3.06); nhanLD("Đúng", 6.74, 2.82);
-  // vong lap ben phai: RESET va RO GAS quay ve doc ADC
-  D(9.15, 3.06, 9.45, 3.06); D(6.75, 3.93, 9.45, 3.93); D(9.45, 3.93, 9.45, 2.355);
+  M(6.7, 3.87, 7.15, 3.87); nhanLD("Đúng", 6.74, 3.63);
+  // vong lap ben phai: ca 3 nhanh quay ve doc ADC
+  D(9.15, 3.06, 9.45, 3.06); D(9.15, 3.87, 9.45, 3.87); D(6.75, 4.73, 9.45, 4.73); D(9.45, 4.73, 9.45, 2.355);
   M(9.45, 2.355, 3.6, 2.355);
   // vong lap ben trai: BINH THUONG quay ve doc ADC
   D(1.0, 4.775, 0.6, 4.775); D(0.6, 4.775, 0.6, 2.355); M(0.6, 2.355, 1.0, 2.355);
-  s.addNotes("Khi cấp nguồn, chương trình đóng van trước tiên và chờ MQ-2 làm nóng 30 s. Sau đó cứ 100 ms đọc ADC một lần và lọc trung bình trượt 10 mẫu. Nếu hệ thống đang bình thường thì so với ngưỡng 2000 và kiểm tra lỗi cảm biến: vượt ngưỡng hoặc cảm biến lỗi liên tục 3 s thì chuyển sang rò gas, bật đèn đỏ, còi, mở cửa, bật quạt, đóng van và gửi Telegram. Không vượt thì giữ đèn xanh, van mở. Khi đang rò gas, hệ thống giữ nguyên dù gas đã tan, chỉ trở về bình thường khi người dùng bấm RESET (nút nhấn) lúc ADC đã dưới 1880 và cảm biến không lỗi. Sau mỗi lượt, chương trình quay lại đọc ADC; vòng lặp không dùng delay().");
+  s.addNotes("Khi cấp nguồn, chương trình đóng van trước tiên và chờ MQ-2 làm nóng 30 s. Sau đó cứ 100 ms đọc ADC một lần và lọc trung bình trượt 10 mẫu. Nếu hệ thống đang bình thường thì so với ngưỡng 2000 và kiểm tra lỗi cảm biến: vượt ngưỡng hoặc cảm biến lỗi liên tục 3 s thì chuyển sang rò gas, bật đèn đỏ, còi, mở cửa, bật quạt, đóng van và gửi Telegram. Không vượt thì giữ đèn xanh, van mở. Khi đang rò gas mà ADC xuống dưới 1880 liên tục 10 s thì hệ thống tự tắt còi, tắt quạt và đóng cửa sổ, còn van vẫn đóng, LED đỏ vẫn sáng. Van chỉ mở lại khi có người kiểm tra và bấm RESET lúc ADC dưới 1880, cảm biến không lỗi. Nếu gas tăng lại quá 2000 thì báo động lại từ đầu. Sau mỗi lượt, chương trình quay lại đọc ADC; vòng lặp không dùng delay().");
 
   // =================================================================== 20. BANG TRANG THAI
   s = noiDung("Các trạng thái hoạt động và đáp ứng đầu ra", "Thuật toán điều khiển");
@@ -485,16 +488,17 @@ async function suaDoanVan(file) {
     [tt("KHỞI ĐỘNG", H.dk1), "30 s đầu sau khi cấp nguồn, chờ MQ-2 làm nóng", "Xanh nhấp nháy", "Tắt", "Đóng", "Tắt", "Đóng"],
     [tt("BÌNH THƯỜNG", H.accent2), "ADC ≤ 2000 và cảm biến hoạt động tốt", "Xanh", "Tắt", "Đóng", "Tắt", "Mở"],
     [tt("RÒ GAS", H.accent4), "ADC > 2000, hoặc ADC < 50 hay > 4090 liên tục 3 s (lỗi cảm biến)", "Đỏ", "Kêu liên tục, bấm RESET thì tắt", "Mở 90°", "100%", "Đóng"],
-  ], { bang: { colW: [1.35, 2.75, 1.05, 1.25, 0.8, 0.6, 1.2], rowH: [0.36, 0.6, 0.6, 0.75], fontSize: 12 } });
+    [tt("RÒ GAS, gas đã tan", H.accent4), "ADC < 1880 liên tục 10 s, chưa bấm RESET", "Đỏ", "Tự tắt", "Tự đóng", "Tự tắt", "Đóng, chờ RESET"],
+  ], { bang: { colW: [1.35, 2.75, 1.05, 1.25, 0.8, 0.6, 1.2], rowH: [0.34, 0.5, 0.5, 0.7, 0.5], fontSize: 12 } });
   vb(s, [
-    { b: "Hệ thống chỉ dùng một ngưỡng (2000) và hai trạng thái làm việc, nhìn đèn là biết ngay: xanh là bình thường, đỏ là có rò gas." },
-    { b: "Cảm biến bị đứt dây hoặc chập thì không biết nồng độ thật, nên hệ thống xử lý như rò gas để an toàn; tin Telegram ghi rõ là lỗi cảm biến." },
-    { b: "Trạng thái RÒ GAS được giữ nguyên kể cả khi gas đã tan, cho đến khi người dùng bấm RESET. Mỗi lần đổi trạng thái đều gửi tin nhắn Telegram." },
-  ], { x: 0.5, y: 3.6, w: 9.0, h: 1.5, fontSize: 12.5 });
-  s.addNotes("Bảng tóm tắt đáp ứng của từng trạng thái. Hệ thống dùng một ngưỡng để dễ vận hành, có van khóa gas và nút RESET.");
+    { b: "Hệ thống dùng một ngưỡng (2000). Đèn xanh là bình thường, đèn đỏ là có sự cố và van đang khóa." },
+    { b: "Cảm biến bị đứt dây hoặc chập thì không biết nồng độ thật, nên hệ thống xử lý như rò gas và không tự tắt khi lỗi còn." },
+    { b: "Gas tan thì còi, quạt, cửa tự về; riêng van chờ người dùng kiểm tra rồi bấm RESET, tránh gas rò trở lại." },
+  ], { x: 0.5, y: 3.88, w: 9.0, h: 1.3, fontSize: 12.5 });
+  s.addNotes("Bảng tóm tắt đáp ứng của từng trạng thái. Dòng cuối là lúc gas đã tan mà chưa ai bấm RESET: còi, quạt tự tắt, cửa tự đóng, van vẫn khóa. Hệ thống dùng một ngưỡng để dễ vận hành, có van khóa gas và nút RESET.");
 
   // =================================================================== 21b. NUT RESET
-  s = noiDung("Nút RESET: tắt còi và đưa hệ thống về bình thường", "Thuật toán điều khiển");
+  s = noiDung("Nút RESET: tắt còi và mở lại van gas", "Thuật toán điều khiển");
   vb(s, [
     { h: "Mục đích" },
     { p: "Hệ thống chỉ có một nút. Tác dụng của nút tùy vào nồng độ gas lúc bấm." },
@@ -502,7 +506,7 @@ async function suaDoanVan(file) {
     { b: "Chỉ tắt còi; Telegram gửi tin \"Đã tắt còi\"." },
     { b: "LED đỏ, quạt hút, cửa sổ mở và van đóng giữ nguyên để tiếp tục thoát khí." },
     { h: "Bấm khi gas đã dưới ngưỡng (ADC < 1880)" },
-    { b: "LED xanh sáng, quạt tắt, servo đóng cửa sổ về 0°." },
+    { b: "LED xanh sáng; quạt tắt, cửa đóng nếu chưa tự tắt." },
     { b: "Relay hút, van gas mở lại; còi bíp ngắn 0,3 s; Telegram gửi tin \"Đã RESET\"." },
     { h: "Phần cứng" },
     { p: "Nút nhấn thường hở giữa GPIO32 và GND, điện trở 10 kΩ kéo lên 3,3 V (bật thêm kéo lên nội), chống dội 40 ms." },
@@ -510,15 +514,15 @@ async function suaDoanVan(file) {
   chu(s, "Kết quả khi bấm RESET", { x: 4.95, y: 1.0, w: 4.55, h: 0.3, fontSize: 13.5, bold: true, color: H.accent1 });
   bang(s, [
     ["Tình huống", "Kết quả"],
-    ["Đang RÒ GAS, ADC đã < 1880", "Về BÌNH THƯỜNG: tắt quạt, đóng cửa, mở van, LED xanh"],
+    ["Đang RÒ GAS, ADC đã < 1880", "Về BÌNH THƯỜNG: LED xanh, mở van, tắt quạt, đóng cửa"],
     ["Đang RÒ GAS, ADC còn ≥ 1880", "Chỉ tắt còi; LED đỏ, quạt, cửa mở, van đóng giữ nguyên"],
     ["Cảm biến đang lỗi", "Chỉ tắt còi; Telegram báo kiểm tra dây cảm biến"],
     ["Đang BÌNH THƯỜNG", "Vẫn BÌNH THƯỜNG; bíp ngắn xác nhận"],
   ], { cam: [2, 3], dam0: true, bang: { x: 4.95, y: 1.38, w: 4.55, colW: [1.85, 2.7], rowH: [0.34, 0.6, 0.6, 0.5, 0.5], fontSize: 11.5 } });
   the(s, 4.95, 4.2, 4.55, 0.9, { nen: CAM, ten: "the-reset-an-toan" });
-  chu(s, "Khi còn gas, quạt và cửa sổ đang thoát khí, mở van lúc này sẽ cấp thêm gas, nên bấm RESET chỉ tắt còi. Gas xuống dưới ngưỡng mới về bình thường.",
+  chu(s, "Không bấm RESET: gas tan 10 s thì còi, quạt tự tắt và cửa tự đóng, nhưng van vẫn khóa. Phải có người kiểm tra bếp rồi bấm RESET thì van mới mở.",
      { x: 5.07, y: 4.2, w: 4.35, h: 0.9, fontSize: 11.5, valign: "middle" });
-  s.addNotes("Nút RESET là thao tác duy nhất của người dùng tại chỗ. Lúc còn gas hoặc cảm biến lỗi, bấm RESET chỉ để tắt còi; đèn đỏ, quạt, cửa và van giữ nguyên. Khi nồng độ đã xuống dưới 1880 thì bấm lại, hệ thống về bình thường: đèn xanh, quạt tắt, cửa đóng, van mở.");
+  s.addNotes("Nút RESET là thao tác duy nhất của người dùng tại chỗ. Lúc còn gas hoặc cảm biến lỗi, bấm RESET chỉ để tắt còi; đèn đỏ, quạt, cửa và van giữ nguyên. Khi nồng độ đã xuống dưới 1880 liên tục 10 s, còi và quạt tự tắt, cửa tự đóng, nhưng van vẫn khóa vì chỗ rò có thể chưa được sửa. Người dùng kiểm tra rồi bấm RESET thì đèn xanh, van mở lại.");
 
   // =================================================================== 24. NHIEU
   pres.addSection({ title: "Phân tích và tối ưu" });

@@ -58,8 +58,8 @@ Công thức sai số tương đối: ε = |X_đo − X_chuẩn| / X_chuẩn × 
 | Kịch bản | Kết quả mong đợi | Đạt? |
 |---|---|---|
 | Ngắt Wi-Fi rồi tạo cảnh báo | Còi, quạt, van vẫn hoạt động; có mạng lại thì nhận đủ tin | |
-| Gas tan nhưng chưa bấm RESET | Vẫn LED đỏ, van đóng, quạt chạy; nhận tin "Nồng độ đã xuống dưới ngưỡng" | |
-| Bấm nút RESET sau khi gas tan | LED xanh, quạt tắt, cửa đóng, van mở; nhận tin "Đã RESET" | |
+| Gas tan nhưng chưa bấm RESET | Sau 10 s: còi, quạt tự tắt, cửa tự đóng; vẫn LED đỏ, van đóng; nhận tin "Nồng độ đã xuống dưới ngưỡng" | |
+| Bấm nút RESET sau khi gas tan | LED xanh, van mở; nhận tin "Đã RESET" | |
 | Bấm nút RESET khi còn gas | Còi tắt, vẫn LED đỏ, van đóng, quạt chạy; nhận tin "Đã tắt còi" | |
 | Rút adapter khi đang chạy | Hệ thống tắt, van tự đóng (van thường đóng) | |
 | Cắm lại adapter | Làm nóng 30 s, van vẫn đóng; xong thì về bình thường, nhận tin "Hệ thống đã khởi động" | |

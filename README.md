@@ -58,8 +58,9 @@ Bot chỉ gửi tin nhắn cảnh báo, không nhận lệnh. Mọi thao tác v�
 | Khởi động | 30 s đầu (làm nóng MQ-2) | Xanh nhấp nháy | – | Đóng | Tắt | **Đóng** |
 | Bình thường | ADC ≤ 2000 | **Xanh** | – | Đóng | Tắt | Mở |
 | Rò gas | ADC > 2000, hoặc cảm biến lỗi (ADC < 50 hay > 4090 liên tục 3 s) | **Đỏ** | Hú liên tục | 90° | 100% | **Đóng** |
+| Rò gas, gas đã tan | ADC < 1880 liên tục 10 s, chưa bấm RESET | **Đỏ** | Tự tắt | Tự đóng | Tự tắt | **Đóng** |
 
-Khi đã vào **rò gas**, hệ thống giữ nguyên trạng thái này kể cả khi gas đã tan, để người dùng biết vừa có sự cố và kiểm tra bếp. Khi nồng độ xuống dưới ngưỡng, Telegram nhắn "hãy bấm RESET".
+Khi gas đã tan (ADC < 1880 liên tục 10 s, `CHO_HET_GAS_MS`), hệ thống **tự tắt còi, tắt quạt, đóng cửa sổ**, nhưng **van gas vẫn khóa và LED đỏ vẫn sáng** cho tới khi có người kiểm tra bếp và bấm RESET. Telegram nhắn báo việc này. Nếu gas tăng lại quá 2000 hoặc cảm biến lỗi thì báo động lại từ đầu; cảm biến còn lỗi thì không tự tắt.
 
 **Nút RESET (GPIO32):** bấm một lần để về **bình thường**: LED xanh, còi tắt, quạt tắt, servo đóng cửa về 0°, van gas mở lại, gửi tin "Đã RESET" qua Telegram. Nút chỉ có tác dụng khi ADC < 1880 (ngưỡng trừ vùng trễ 120) và cảm biến không lỗi. Nếu còn gas hoặc cảm biến lỗi, bấm RESET chỉ **tắt còi** (đèn đỏ, quạt, cửa sổ, van đóng giữ nguyên, Telegram báo lý do), vì lúc đó quạt và cửa sổ đang thoát khí, mở van là nguy hiểm.
 

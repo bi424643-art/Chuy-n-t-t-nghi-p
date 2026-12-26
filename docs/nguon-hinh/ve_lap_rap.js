@@ -475,7 +475,7 @@ function hinhDuongOng() {
   s += text(730, Y2 - 32, "1N4007", { size: 13, anchor: "middle", bold: true });
   s += textNhieu(870, Y2 - 20, ["Vạch trắng trên diode", "quay về phía +12V", "(phía chân NO)."], { size: 13, color: C.do });
   s += textNhieu(40, Y2 + 200, [
-    "Relay hút (GPIO16 xuống mức thấp) → COM nối NO → van có 12V → van mở, gas đi qua.",
+    "Relay hút (GPIO16 lên mức cao) → COM nối NO → van có 12V → van mở, gas đi qua.",
     "Relay nhả hoặc mất điện → van mất điện → lò xo đóng van lại, gas bị chặn.",
     "Cuộn van không phân cực, nhưng diode thì có chiều: lắp ngược sẽ chập nguồn 12V khi relay đóng.",
   ], { size: 14 });

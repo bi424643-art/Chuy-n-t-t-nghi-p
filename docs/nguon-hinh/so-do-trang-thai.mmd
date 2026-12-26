@@ -4,7 +4,11 @@ stateDiagram-v2
   KHOI_DONG: KHỞI ĐỘNG<br/>làm nóng MQ-2 30 s<br/>LED xanh nhấp nháy · van đóng
   BINH_THUONG: BÌNH THƯỜNG<br/>LED xanh · van MỞ<br/>quạt tắt · cửa đóng · còi tắt
   RO_GAS: RÒ GAS<br/>LED đỏ · còi hú · van ĐÓNG<br/>cửa mở 90° · quạt 100%
+  HET_GAS: RÒ GAS, gas đã tan<br/>còi, quạt tự tắt · cửa tự đóng<br/>LED đỏ · van vẫn ĐÓNG
   KHOI_DONG --> BINH_THUONG: hết 30 s
   BINH_THUONG --> RO_GAS: ADC > 2000<br/>hoặc lỗi cảm biến ≥ 3 s
   RO_GAS --> RO_GAS: bấm RESET khi ADC ≥ 1880<br/>(chỉ tắt còi, giữ nguyên)
+  RO_GAS --> HET_GAS: ADC < 1880 liên tục 10 s
+  HET_GAS --> RO_GAS: ADC > 2000<br/>hoặc lỗi cảm biến
+  HET_GAS --> BINH_THUONG: bấm nút RESET<br/>và ADC < 1880
   RO_GAS --> BINH_THUONG: bấm nút RESET<br/>và ADC < 1880

@@ -47,6 +47,7 @@ constexpr uint32_t PHUC_HOI_LOI_MS = 5000; // Hop le lien tuc 5 s thi tu phuc ho
 // ======================= THOI GIAN =======================
 constexpr uint32_t THOI_GIAN_LAM_NONG_MS = 30000;  // Cho MQ-2 on dinh sau khi cap nguon
 constexpr uint32_t CHONG_DOI_NUT_MS      = 40;
+constexpr uint32_t CHO_HET_GAS_MS        = 10000;  // Nong do an toan lien tuc 10 s -> tu tat coi, quat, dong cua (van van dong)
 
 // ======================= CO CAU CHAP HANH =======================
 constexpr uint8_t GOC_CUA_DONG = 0;   // Khoi dong, binh thuong: cua dong

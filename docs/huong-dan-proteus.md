@@ -29,7 +29,7 @@
 
 Sơ đồ chia thành từng khối, nối với ESP32 bằng nhãn cùng tên. Trong Proteus chọn **Terminals Mode → DEFAULT**, đặt terminal cạnh chân ESP32 và cạnh linh kiện rồi đặt cùng tên (ví dụ `GPIO34`), Proteus tự hiểu là một dây. `+5V`, `+3.3V` dùng terminal **POWER**, đất dùng **GROUND**. File gốc để vẽ lại hình: `nguon-hinh/so_do_proteus.py`.
 
-> **Lưu ý relay:** trong Proteus relay được kéo bằng transistor Q2, GPIO16 mức CAO thì relay hút. Khi nạp code để mô phỏng, sửa `RELAY_KICH_MUC_THAP = false` trong `CauHinh.h`. Mạch thật dùng module relay kích mức thấp thì để `true`.
+> **Lưu ý relay:** trong Proteus relay được kéo bằng transistor Q2, GPIO16 mức CAO thì relay hút. Mạch thật cũng để jumper relay ở H (kích mức cao), nên dùng chung `RELAY_KICH_MUC_THAP = false` có sẵn trong `CauHinh.h`.
 
 ## Bảng nối dây (vẽ theo đúng bảng này)
 
@@ -74,8 +74,8 @@ Khi chạy mô phỏng, bấm chuột vào nút BUTTON để nhấn. Nếu muố
 | 1 | Chạy mô phỏng | LED xanh nhấp nháy trong lúc làm nóng; van (đèn 12V) tắt |
 | 2 | Hết thời gian làm nóng, nồng độ trên MQ-2 ở mức thấp | **Bình thường**: LED xanh sáng đứng; van mở (đèn sáng); quạt tắt; servo 0° |
 | 3 | Kéo nồng độ trên MQ-2 lên để ADC > 2000 | **Rò gas**: LED đỏ, còi hú, servo quay 90°, quạt chạy 100%, **van đóng** |
-| 4 | Kéo nồng độ về mức thấp (ADC < 1880) | Vẫn giữ **rò gas**: LED đỏ, còi, quạt, cửa và van không đổi |
-| 5 | Bấm nút RESET | **Bình thường**: LED xanh, còi tắt, quạt tắt, servo về 0°, van mở lại, bíp ngắn 0,3 s |
+| 4 | Kéo nồng độ về mức thấp (ADC < 1880) | Sau 10 s: còi tắt, quạt tắt, servo về 0°; LED đỏ vẫn sáng, **van vẫn đóng** |
+| 5 | Bấm nút RESET | **Bình thường**: LED xanh, van mở lại, bíp ngắn 0,3 s |
 | 6 | Kéo nồng độ để ADC > 2000, giữ nguyên rồi bấm RESET | Còi tắt; vẫn LED đỏ, quạt chạy, van đóng |
 | 7 | Rút dây vào GPIO34 (ADC ≈ 0) | Sau 3 s: chuyển sang **rò gas** (LED đỏ, van đóng) vì không đo được nồng độ. Bấm RESET chỉ tắt còi, phải nối dây lại rồi bấm lần nữa mới về bình thường |
 | 8 | Ngắt công tắc SW1 (mất điện) | Mạch tắt, relay nhả, đèn 12V tắt: van đóng |

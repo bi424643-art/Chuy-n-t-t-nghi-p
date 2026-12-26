@@ -166,7 +166,7 @@ const noiDung = [
   ...hinh("lap-rap-mat-bang.png", "Mặt bằng mô hình (đã bỏ trần và nắp hộp)"),
   gach([dam("Chỉnh LM2596 trước: "), chu("cấp 12 V vào LM2596, vặn biến trở cho đầu ra đúng 5,0 V (đo bằng đồng hồ), rồi mới nối vào ESP32, servo, relay, MQ-2.")]),
   gach("L298N: rút jumper ENA để nối GPIO14, giữ jumper 5V-EN vì cấp 12 V."),
-  gach("Relay: nếu có jumper H/L thì gạt về L (kích mức thấp), khớp với code."),
+  gach("Relay: nếu có jumper H/L thì gạt về H (kích mức cao), khớp với code và mức 3,3 V của ESP32."),
   gach("Đường 12 V (adapter, quạt, van, L298N) dùng dây đỏ đen 0,5 mm², không dùng dây cắm board test."),
 
   tieuDe1("9. Bước 7: Đi dây"),
@@ -194,7 +194,7 @@ const noiDung = [
   buoc("Mở mica trước, cầm lon gas, ấn đầu lon vào ống ở đầu vào, xịt 1–2 giây rồi thả. Gas ra ở bếp, tới cảm biến."),
   buoc("Vài giây sau hệ thống báo động: LED đỏ, còi kêu, quạt hút chạy, cửa sổ mở, van đóng (nghe tiếng \"tách\"), điện thoại nhận tin Telegram."),
   buoc("Xịt thêm lần nữa: gas không qua được van, ở bếp không có gas ra. Đây là phần trình diễn chính của đề tài."),
-  buoc("Bấm RESET khi gas còn: chỉ tắt còi. Chờ quạt hút hết gas (giá trị ADC xuống dưới 1880), bấm RESET lần nữa: hệ thống về bình thường, van mở lại."),
+  buoc("Bấm RESET khi gas còn: chỉ tắt còi. Chờ quạt hút hết gas (ADC dưới 1880 trong 10 giây): quạt tự tắt, cửa tự đóng, van vẫn khóa. Bấm RESET lần nữa: LED xanh, van mở lại."),
   tieuDe2("10.3. An toàn khi chạy thử"),
   gach("Không có lửa, không hút thuốc, không bật lửa gần mô hình trong lúc thử."),
   gach("Thử ở chỗ thoáng, mỗi lần chỉ xịt 1–2 giây. Lượng gas này đủ để MQ-2 báo nhưng không đủ tạo hỗn hợp cháy."),

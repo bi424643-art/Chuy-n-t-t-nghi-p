@@ -39,7 +39,7 @@ Wokwi không có động cơ DC, L298N và van điện từ nên dùng LED để
 2. **Bình thường:** LED xanh sáng, LED vàng sáng (van mở), servo ở 0° (cửa đóng), quạt tắt.
 3. **Rò gas:** bấm vào cảm biến gas, kéo thanh ppm lên cao (khoảng 5000 ppm trở lên). Hệ thống chuyển sang báo động: LED đỏ sáng, còi kêu ngắt quãng, LED xanh dương sáng (quạt chạy), servo quay 90° (mở cửa), relay nhả nên LED vàng tắt (van khóa).
 4. **Bấm RESET khi còn gas:** chỉ tắt còi, các thứ khác giữ nguyên.
-5. **Kéo ppm xuống thấp** (khoảng 400 ppm) rồi bấm RESET: hệ thống về bình thường, mở lại van.
+5. **Kéo ppm xuống thấp** (khoảng 400 ppm) trong 10 giây: còi, quạt tự tắt, cửa tự đóng, LED đỏ vẫn sáng, van vẫn khóa. Bấm RESET thì về bình thường, mở lại van.
 
 Theo dõi giá trị ADC và trạng thái trên Serial Monitor (dòng CSV `ms,adc_tho,adc_loc,trang_thai,...`). Ngưỡng báo động là ADC ≥ 2000, về bình thường khi ADC < 1880.
 

@@ -46,7 +46,7 @@ namespace {
         return "🚨 Nhắc lại: bếp VẪN CÒN GAS" + adc + ". Van gas vẫn đóng, quạt vẫn hút.";
       case LoaiSuKien::HET_GAS_CHO_RESET:
         return "✅ Nồng độ gas đã xuống dưới ngưỡng" + adc + ".\n"
-               "Hệ thống vẫn giữ đèn đỏ, van đóng, quạt chạy. Kiểm tra bếp rồi bấm nút RESET để hoạt động lại bình thường.";
+               "Đã tự tắt còi, tắt quạt và đóng cửa sổ. VAN GAS VẪN KHÓA: kiểm tra bếp rồi bấm nút RESET để mở lại.";
       case LoaiSuKien::DA_RESET:
         return "🔄 Đã RESET: đèn xanh, quạt tắt, cửa sổ đóng, van gas mở lại. Hệ thống hoạt động bình thường.";
       case LoaiSuKien::TAT_COI_CON_GAS:

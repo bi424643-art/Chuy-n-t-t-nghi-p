@@ -10,7 +10,7 @@
 enum class TrangThai : uint8_t {
   KHOI_DONG,     // Dang lam nong cam bien (den xanh nhay)
   BINH_THUONG,   // Den xanh
-  RO_GAS         // Den do. Giu nguyen cho den khi bam RESET.
+  RO_GAS         // Den do, van dong cho den khi bam RESET
 };
 
 inline const char* tenTrangThai(TrangThai t) {
@@ -33,7 +33,7 @@ enum class LoaiSuKien : uint8_t {
   SAN_SANG,             // Lam nong xong, bat dau giam sat
   PHAT_HIEN_RO_GAS,     // Vao trang thai RO GAS (do nong do hoac loi cam bien)
   NHAC_LAI_RO_GAS,
-  HET_GAS_CHO_RESET,    // Dang RO GAS nhung nong do da xuong duoi nguong: nhac bam RESET
+  HET_GAS_CHO_RESET,    // Gas da tan 10 s: tu tat coi, quat, dong cua; van dong cho RESET
   DA_RESET,             // Reset thanh cong: ve BINH THUONG
   TAT_COI_CON_GAS       // Bam RESET luc con gas / cam bien loi: chi tat coi, giu nguyen RO GAS
 };
